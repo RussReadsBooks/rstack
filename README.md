@@ -9,6 +9,7 @@ Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Theo'
 | Skill                                                                  | What it does                                                                                                                                                                                                                                        |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [how-to-ask-good-questions](skills/how-to-ask-good-questions/SKILL.md) | Decide the small stuff yourself. When a real decision needs the user, package every open question into one message with numbered questions, lettered options, the data needed to choose, and an inline recommendation. The user replies `1A 2B 3A`. |
+| [edit-with-me](skills/edit-with-me/SKILL.md) (draft) | Edit a document you wrote, in small rounds. The agent first asks who reads it, what it should do for them, and what bothers you about the draft. Each round it proposes a few numbered before-and-after edits with a reason, and writes in only the ones you approve. Pairs with `/unslop`. |
 
 ## Standing rules
 
