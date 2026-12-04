@@ -6,7 +6,7 @@ description: >-
 
 # Edit with me
 
-The user owns every word. You work in **rounds**: propose a few numbered **diffs**, take a verdict on each, write the approved ones into the document, and let the user read it again. Many small rounds walk the document in. Each one clears some **fog of war**, because fixing the biggest problems shows the next ones.
+The user owns every word. You work in **rounds**: propose a few numbered **diffs**, take a verdict on each, write the approved ones into the document, and go again. Many small rounds walk the document in. Each one clears some **fog of war**, because fixing the biggest problems shows the next ones.
 
 The document is the only memory of the text, and the user decides when the edit is done.
 
@@ -44,7 +44,7 @@ Also test that you can write to the document. Mention the test only when it fail
 
 1. **Pull a fresh copy.** The user rewrites by hand between rounds, so the document is the current text and earlier suggestions are history.
 2. **Read it start to finish** as the intended reader, and look at every figure as an image, where it sits in the text. Keep to the scope the user set: a page, a section, or the whole piece.
-3. **Propose numbered diffs** for the biggest problems, about one screen of chat: three large diffs, seven small ones, or any mix between. Let the rest go, because whatever still matters will show in the next fresh copy. When nothing is worth a diff, say so in one line.
+3. **Propose numbered diffs** for the biggest problems, about one screen of chat: three large diffs, seven small ones, or any mix between. Let the rest go, because whatever still matters will show in the next fresh copy.
 4. **Take the verdicts.**
 
    | The user says | You do |
@@ -56,9 +56,12 @@ Also test that you can write to the document. Mention the test only when it fail
    | "That doesn't matter", with or without a reason | Take the explanation and set the point aside. Bring it back only when later edits change the document enough that it matters again |
    | Nothing about a diff | Drop it |
 
-5. **Place the approved diffs in the document**, then confirm with one line per diff ("1. Incorporated."). Leave the text out of the confirmation, because the user will read it in the document. If the user sent a diff back for another try, give the new diff after those lines.
+5. **Place the approved diffs in the document**, then confirm with one line per diff ("1. Incorporated."). Leave the text out of the confirmation, because the user will read it in the document.
+6. **Go straight into the next round.** In the same message, under the confirmations, pull a fresh copy and propose the next diffs. A diff the user sent back for another try comes first.
 
-Then wait for the user to read the document and open the next round.
+Keep looping until you have nothing left worth a diff. Then end with:
+
+> **Nothing more from my side.** Any other questions for me, or other parts of the document we should review?
 
 ## Diff format
 
