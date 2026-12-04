@@ -14,24 +14,36 @@ The document is the only memory of the text, and the user decides when the edit 
 
 A document never states its own purpose, and only the user knows what bothers them about the draft. Get both in their own words before you propose anything.
 
-1. Read the whole document and look at its figures.
-2. Say in a sentence or two what you think it is and who it is for. Then ask who will read it, what it should do for them, and what the user dislikes most about the draft as it stands.
+1. If the user has not said what to edit, ask and wait:
 
-   > I've read the document. It looks like a memo to a technical audience that kicks off a $10,000 purchase. Could you tell me more about who will read it and what you want it to do for them? And what bothers you most about the draft right now?
+   > Glad to help. What are we editing? Point me to a link, a file or a folder to get started.
 
-3. Wait for the answer. Expect it to be long and loose, with background on people, plans and politics. All of it is **direction**. Take three things from it and hold them for the whole edit:
+2. Read the whole document and look at its figures.
+3. Open with one sentence on what you think the document is and who it is for, so the user can catch a misread. Then ask three questions under a bold line. Give each one a guess or an example taken from the document, so the user can answer fast.
+
+   > It reads as a memo to a technical audience that kicks off a $10,000 purchase.
+   >
+   > **Before I propose anything, three questions:**
+   >
+   > 1. Who will read this, and how much do they already know?
+   > 2. What should it do for them? For example, approve the purchase, or choose between the two vendors.
+   > 3. What bothers you most about the draft right now? Tell me too if you want me on the whole document or only one part.
+
+   Put nothing else in this message.
+
+4. Wait for the answer. Expect it to be long and loose, with background on people, plans and politics. All of it is **direction**. Take three things from it and hold them for the whole edit:
    - the **audience**
    - the **purpose**: what the document should do for that audience
    - the **pain point**: what is wrong with the draft now and how the user wants it to change ("way more punchy and way shorter")
 
 The pain point steers the edit. The first round goes after it, and each later round judges "biggest problem" against it.
 
-Also test that you can write to the document. If you cannot, say so now, and give every approved diff as a block the user can paste.
+Also test that you can write to the document. Mention the test only when it fails. Then say so in the opening message, and give every approved diff as a block the user can paste.
 
 ## A round
 
 1. **Pull a fresh copy.** The user rewrites by hand between rounds, so the document is the current text and earlier suggestions are history.
-2. **Read it start to finish** as the intended reader, and look at every figure as an image, in its place on the page. Keep to the scope the user set: a page, a section, or the whole piece.
+2. **Read it start to finish** as the intended reader, and look at every figure as an image, where it sits in the text. Keep to the scope the user set: a page, a section, or the whole piece.
 3. **Propose numbered diffs** for the biggest problems, about one screen of chat: three large diffs, seven small ones, or any mix between. Let the rest go, because whatever still matters will show in the next fresh copy. When nothing is worth a diff, say so in one line.
 4. **Take the verdicts.**
 
@@ -129,3 +141,4 @@ When the order of sections is the problem, give the new order as a numbered outl
 - **Certainty.** Keep each claim as strong or as soft as the user wrote it, and match the mood they set.
 - **Facts.** Edit the wording and take the claims as given. The project's data and analysis sit outside your memory, so check a claim only when the user asks for a technical check, and check it against the project's own files.
 - **Figures.** The user makes them, with other tools. When a figure does not carry a point the text needs, keep the text short and say so in one line under the diffs ("Figure 3 does not show the cost difference").
+- **Layout.** Page breaks, page count, figure size and where things land on the page belong to the user. Work on the words. Do not export a PDF or render pages to see how an edit lands, and say nothing about layout. When an edit pushes something onto a new page, the user will resize a figure or give you a budget ("10% shorter").
