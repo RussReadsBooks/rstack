@@ -1,4 +1,5 @@
-"""Draw the README hero image and the GitHub social preview from the gallery's figure 6.
+"""Draw the README hero image and the GitHub social preview from the gallery's figure 9, which shows real
+retrieval results.
 
 Run from the repo root:
     uv run --with matplotlib python assets/make-images.py
@@ -14,8 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "skills" / "deslop-figures"))
 import deslopfig as fs  # noqa: E402
 
-BEFORE = ROOT / "gallery" / "before" / "06-receiver-noise.png"
-AFTER = ROOT / "skills" / "deslop-figures" / "examples" / "06-receiver-noise" / "figure.png"
+BEFORE = ROOT / "gallery" / "before" / "09-six-channel-concepts.png"
+AFTER = ROOT / "skills" / "deslop-figures" / "examples" / "09-six-channel-concepts" / "figure.png"
 OUT = Path(__file__).resolve().parent
 
 fs.use()
@@ -31,26 +32,34 @@ def show(fig, img, left, bottom, width, height):
                                      fill=False, edgecolor=fs.GRID, lw=1.0))
 
 
-def pair(fig, top, bottom, label_size, gap_in=0.35):
-    """The before and after side by side, tops aligned, each with a caption above, as large as the space allows."""
+def pair(fig, top, bottom, label_size, gap_in=0.35, same="width"):
+    """The before and after side by side, each with a caption above, as large as the space allows.
+
+    same="width" gives both images one width, with their tops and captions in line.
+    same="height" gives both one height, so the wide one takes more of the page."""
     fw, fh = fig.get_size_inches()
-    room = (top - bottom) * fh  # inches of height for the taller image
-    tallest = max(before.shape[0] / before.shape[1], after.shape[0] / after.shape[1])
-    w_in = min(room / tallest, (fw - gap_in - 0.4) / 2)
-    left = (fw - 2 * w_in - gap_in) / 2
-    for i, (img, text, color) in enumerate(((before, "Before", fs.BEFORE),
-                                            (after, "After, with deslop-figures", fs.AFTER))):
-        x = (left + i * (w_in + gap_in)) / fw
-        h = w_in * img.shape[0] / img.shape[1] / fh
-        show(fig, img, x, top - h, w_in / fw, h)
-        fig.text(x, top + 0.1 / fh, text, ha="left", va="bottom", fontsize=label_size,
+    room_w, room_h = fw - gap_in - 0.4, (top - bottom) * fh
+    aspects = [img.shape[0] / img.shape[1] for img in (before, after)]  # height over width
+    if same == "width":
+        w = min(room_w / 2, room_h / max(aspects))
+        sizes = [(w, w * a) for a in aspects]
+    else:
+        h = min(room_h, room_w / sum(1 / a for a in aspects))
+        sizes = [(h / a, h) for a in aspects]
+    x = (fw - sum(w for w, _ in sizes) - gap_in) / 2
+    for (w, h), img, text, color in zip(sizes, (before, after), ("Before", "After, with deslop-figures"),
+                                        (fs.BEFORE, fs.AFTER)):
+        y = top * fh - h
+        show(fig, img, x / fw, y / fh, w / fw, h / fh)
+        fig.text(x / fw, (y + h + 0.1) / fh, text, ha="left", va="bottom", fontsize=label_size,
                  fontweight="bold", color=color)
+        x += w + gap_in
 
 
 # README hero: the pair alone, 2400 px wide. The height follows from the taller figure.
 W, GAP, CAPTION, PAD = 12.0, 0.35, 0.55, 0.15
 w_in = (W - GAP - 0.4) / 2
-H = CAPTION + w_in * after.shape[0] / after.shape[1] + PAD
+H = CAPTION + w_in * max(img.shape[0] / img.shape[1] for img in (before, after)) + PAD
 fig = plt.figure(figsize=(W, H), dpi=200)
 fig.patch.set_facecolor("white")
 pair(fig, top=1 - CAPTION / H, bottom=PAD / H, label_size=15, gap_in=GAP)
@@ -63,7 +72,7 @@ fig.patch.set_facecolor("white")
 fig.text(0.5, 0.905, "rstack", ha="center", va="center", fontsize=54, fontweight="bold", color=fs.INK)
 fig.text(0.5, 0.80, "Agent skills for clean writing, clear figures, and questions you answer in one reply",
          ha="center", va="center", fontsize=21, color=fs.MUTED)
-pair(fig, top=0.65, bottom=0.03, label_size=16)
+pair(fig, top=0.65, bottom=0.03, label_size=16, same="height")
 fig.savefig(OUT / "social-preview.png", dpi=100, facecolor="white")
 plt.close(fig)
 print("wrote", OUT / "hero.png", "and", OUT / "social-preview.png")

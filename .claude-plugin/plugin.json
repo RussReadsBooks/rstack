@@ -1,7 +1,7 @@
 {
   "name": "rstack",
   "description": "Skills that make your agent write like a person, draw figures a reader gets in one second, and ask questions you answer in one reply.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Russell Newman",
     "url": "https://russellnewman.com"
