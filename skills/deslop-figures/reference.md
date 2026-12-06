@@ -86,6 +86,7 @@ The title sits 0.36 in below the top of the page and the byline 0.67 in. On a ca
 | `fs.FAILURE` | A red, dashed, medium-weight line for a limit that marks failure: `ax.axvline(1, **fs.FAILURE)`. |
 | `fs.LIMIT`, `fs.GOAL` | The dashed line of a limit and the dotted line of a goal, for lines you draw yourself: `ax.axvline(1, **fs.GOAL)`. |
 | `fs.VERDICTS` | (fill, edge, text color, border) for the four cells of a verdict grid: good, undecided, miss, no measurement. |
+| `fs.BEFORE`, `fs.AFTER` | Red and green, for the labels over a before and an after of the same thing. |
 | `fs.PRINCIPAL_INK` | The principal line in dark ink and thinner, for a jagged curve or a figure whose colors mean real things. |
 | `fs.GROUPS["blue"]` | (edge, fill) pairs for peers: blue, green, orange, violet, teal, gold. |
 | `fs.SHADES` | Six shades of one hue, dark to light, for an ordered variable. |
