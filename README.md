@@ -14,6 +14,7 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 | --- | --- | --- |
 | [deslop-figures](skills/deslop-figures/SKILL.md) | (automatic for any figure) | Draws figures a reader understands in one second, with a matplotlib module that applies the style and checks the render. [Gallery](gallery/README.md) |
 | [deslop-writing](skills/deslop-writing/SKILL.md) | "deslop this" | Cuts the habits that mark text as AI-written: em dashes, filler, inflated words, and vague claims. |
+| [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
 | [how-to-ask-good-questions](skills/how-to-ask-good-questions/SKILL.md) | (automatic before any question) | Makes the agent decide small things itself and send every real decision in one message you answer with "1A 2B". |
 | [setup-rstack](skills/setup-rstack/SKILL.md) | "set up rstack" | Asks five questions, then writes the standing rules you pick into your agent file. Run it once after you install. |
@@ -135,6 +136,24 @@ After:
 > Builds in the new release take a third as long.
 
 Each rule has a number, a bad phrase, and its fix, so you can say "rule 9" and the agent knows what you mean. Adapted from the `unslop` skill in Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+
+</details>
+
+<details>
+<summary><strong>vomit-draft</strong>: a rough first draft from a brain dump</summary>
+
+You point the agent at your document and brain dump: figures, data, notes, and whatever is in your head, in any order. It asks who reads the piece, what they should take away, and how much to draft. Then it works alone and writes the whole draft into your document. Where your notes don't hold a piece it needs, it leaves a marker you can search for:
+
+> We built the second prototype in steel because `[TK: why the team chose steel]`. It weighs `[TK: weight]` kilograms.
+
+It ends with a short note on what it wrote:
+
+> The vomit draft is in the document. It has four sections and about 1,400 words.
+>
+> - **TKs left:** five, mostly missing reasons
+> - **Numbers I swapped:** "about 90%" became 91%, from the results table
+
+It marks a gap and keeps writing, so nothing in the draft is made up. It also takes the numbers in your files over the ones you said from memory. When you want the draft improved, say "edit with me".
 
 </details>
 

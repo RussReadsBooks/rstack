@@ -4,6 +4,7 @@ The version here matches `version` in every plugin manifest. `scripts/check.py` 
 
 ## 0.4.0 (2026-12-05)
 
+- New skill: `vomit-draft`, which writes a rough first draft of a long piece into your document from a brain dump, and marks every gap with TK.
 - `deslop-figures` 1.1. New rule M20: label a before in red and an after in green, with `fs.BEFORE` and `fs.AFTER`.
 - Install steps for Codex, GitHub Copilot, Gemini CLI, Cursor, and skills.sh, beside Claude Code. A new `gemini-extension.json` lets Gemini CLI users install with auto-update.
 - The README leads with a before-and-after figure, gives each skill the phrase that triggers it, and shows a short example of each.
