@@ -1,3 +1,43 @@
+# rstack
+
+Agent skills in the [Agent Skills](https://agentskills.io) format, shipped as one plugin for Claude Code, Codex, Copilot, Cursor, and Gemini CLI. Each skill is a folder in `skills/` with a `SKILL.md` and any files it needs. `CLAUDE.md` is a symlink to this file.
+
+## Layout
+
+- `skills/<name>/SKILL.md`: the skill. Its frontmatter `name` matches the folder.
+- `.claude-plugin/`: the plugin and marketplace manifests. Claude Code, Codex, and Copilot all read these, and the plugin directory takes its icon from `.claude-plugin/icon.png`.
+- `.cursor-plugin/plugin.json` and `gemini-extension.json`: the Cursor and Gemini CLI manifests. All three manifests share one version.
+- `gallery/`: before-and-after figures for `deslop-figures`. The "after" images live in `skills/deslop-figures/examples/`.
+- `assets/`: the README hero and the GitHub social preview. `assets/make-images.py` draws both.
+- `scripts/check.py`: the repo check. CI runs it on every push and pull request.
+
+## Add or change a skill
+
+1. Write `skills/<name>/SKILL.md`. Start the description with what the skill does, then say when to use it, in the words a user would say.
+2. Add a row to the skills table in `README.md`: the link, a phrase that triggers it, and one line on what it does. Add a short example to the README's examples section.
+3. Add the skill's one-line pitch to the list in step 3 of `skills/setup-rstack/SKILL.md`.
+4. Bump `version` in every manifest. A new skill is a minor bump, and a fix is a patch.
+5. Add the version to `CHANGELOG.md`.
+6. Run `python3 scripts/check.py` and fix what it prints.
+
+## Writing
+
+Prose in this repo, including skills, the README, and commit messages, goes through the `deslop-writing` skill. Use American spelling, sentence-case headings, and no em dashes.
+
+## Release
+
+After the version bump is merged to `main`, save the new CHANGELOG section to a file, then tag and publish:
+
+```
+gh release create v0.4.0 --target main --title "rstack 0.4.0" --notes-file notes.md
+```
+
+`gh release create` makes the tag too.
+
+## Standing rules
+
+The block below is the author's own rstack standing rules, written by `setup-rstack`. It also shows what that skill writes into a user's agent file. Leave it to the skill. Edit `skills/setup-rstack/rules/` instead.
+
 <!-- rstack:start deslop-writing questions tk voice-transcription -->
 
 <!-- Standing rules from rstack. The setup-rstack skill writes this block and overwrites any edit made inside it. Run the skill again to change the rules. -->

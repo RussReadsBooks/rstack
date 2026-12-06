@@ -2,6 +2,10 @@
 
 The version here matches `__version__` in `deslopfig/__init__.py` and the version line in SKILL.md.
 
+## 1.1
+
+- M20: label a before in red and an after in green, with the new `fs.BEFORE` and `fs.AFTER`.
+
 ## 1.0
 
 First version.
