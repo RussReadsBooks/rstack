@@ -2,7 +2,7 @@
 
 `deslop-figures` is an [Agent Skill](https://agentskills.io) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI. It tells AI coding agents how to draw publication-quality matplotlib plots, engineering tables, and box-and-arrow diagrams that a reader understands in one second.
 
-The skill grew out of engineering memos and design reviews. Every numbered rule in [SKILL.md](SKILL.md) and [parts-and-totals.md](parts-and-totals.md) traces back to principles from the data visualization books on the author's shelf, or to the author's 15 years working on aerospace hardware, where fast reading overrides strict minimalism.
+The skill grew out of engineering memos and design reviews. Every numbered rule in [SKILL.md](SKILL.md) and [parts-and-totals.md](parts-and-totals.md) traces back to principles from data visualization books on the author's shelf, or to the author's 15 years working on aerospace hardware, where accurate technical presentation of information is essential.
 
 ## Books behind the skill
 
