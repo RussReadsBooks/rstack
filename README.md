@@ -6,7 +6,7 @@ Agent skills that make your agent write like a person, draw figures a reader get
 
 I'm an aerospace engineer, and I use these every day on memos, papers, and design reviews. Each one captures a habit I want my agents to have by default, so I don't have to explain it every session.
 
-![Six panels of bar charts comparing six instrument concepts, beside the same retrieval results redrawn with deslop-figures](assets/hero.png)
+![A cluttered plot of receiver noise with error bars and a crowded legend, beside the same three receiver concepts redrawn with deslop-figures](assets/hero.png)
 
 ## Skills
 
