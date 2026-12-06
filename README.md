@@ -111,6 +111,18 @@ Install the rstack agent skills from https://github.com/RussReadsBooks/rstack us
 
 **Requirements:** `deslop-figures` needs Python 3 and matplotlib. `setup-rstack` needs Python 3, or it makes the same edit by hand.
 
+## Gallery
+
+More figures as an agent first drew them, and as `deslop-figures` redrew them.
+
+![Twilight sky spectrum, before and after](gallery/pairs/01-sky-spectrum.png)
+
+![Forward model against a real radiometer, before and after](gallery/pairs/08-model-against-measurement.png)
+
+![Six radiometer concepts against their goals, before and after](gallery/pairs/12-verdict-grid.png)
+
+See all fourteen in the [gallery](gallery/README.md).
+
 ## What each skill does
 
 <details>
