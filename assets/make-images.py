@@ -2,7 +2,7 @@
 before-and-after pair in the gallery. The hero and preview use figure 9, which shows real retrieval results.
 
 Run from the repo root:
-    uv run --with matplotlib python assets/make-images.py
+    uv run --with matplotlib --with pillow python assets/make-images.py
 """
 
 import sys
@@ -21,6 +21,15 @@ OUT = Path(__file__).resolve().parent
 
 fs.use()
 before, after = mpimg.imread(BEFORE), mpimg.imread(AFTER)
+
+
+def save(fig, path, dpi):
+    """Save as a 256-color PNG. The figures are flat colors on white, so this looks the same at a third of the size."""
+    from io import BytesIO
+    from PIL import Image
+    buf = BytesIO()
+    fig.savefig(buf, dpi=dpi, facecolor=fig.get_facecolor())
+    Image.open(buf).convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
 
 
 def show(fig, img, left, bottom, width, height):
@@ -57,14 +66,14 @@ def pair(fig, top, bottom, label_size, gap_in=0.35, same="width", imgs=None):
         x += w + gap_in
 
 
-# README hero: the pair alone, 2400 px wide. The height follows from the taller figure.
+# README hero: the pair alone, 1800 px wide. The height follows from the taller figure.
 W, GAP, CAPTION, PAD = 12.0, 0.35, 0.55, 0.15
 w_in = (W - GAP - 0.4) / 2
 H = CAPTION + w_in * max(img.shape[0] / img.shape[1] for img in (before, after)) + PAD
 fig = plt.figure(figsize=(W, H), dpi=200)
 fig.patch.set_facecolor("white")
 pair(fig, top=1 - CAPTION / H, bottom=PAD / H, label_size=15, gap_in=GAP)
-fig.savefig(OUT / "hero.png", dpi=200, facecolor="white")
+save(fig, OUT / "hero.png", dpi=150)
 plt.close(fig)
 
 # GitHub social preview: 1280 x 640, name and tagline over the pair.
@@ -85,7 +94,7 @@ fig.patches.append(plt.Rectangle((0.585, 0.297), 0.1, 0.1, transform=fig.transFi
 fig.savefig(ROOT / ".claude-plugin" / "icon.png", dpi=100, facecolor=fs.INK)
 plt.close(fig)
 
-# Gallery: one image per before-and-after pair, both figures at one height, 2400 px wide.
+# Gallery: one image per before-and-after pair, both figures at one height, 1800 px wide.
 PAIRS = ROOT / "gallery" / "pairs"
 PAIRS.mkdir(exist_ok=True)
 for path in sorted((ROOT / "gallery" / "before").glob("*.png")):
@@ -101,6 +110,6 @@ for path in sorted((ROOT / "gallery" / "before").glob("*.png")):
     fig = plt.figure(figsize=(W, H), dpi=200)
     fig.patch.set_facecolor("white")
     pair(fig, top=1 - CAPTION / H, bottom=PAD / H, label_size=15, gap_in=GAP, same=same, imgs=(b, a))
-    fig.savefig(PAIRS / path.name, dpi=200, facecolor="white")
+    save(fig, PAIRS / path.name, dpi=150)
     plt.close(fig)
 print("wrote hero, social preview, icon, and", len(list(PAIRS.glob("*.png"))), "gallery pairs")
