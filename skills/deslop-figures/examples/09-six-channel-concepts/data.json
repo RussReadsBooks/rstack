@@ -1,0 +1,1438 @@
+{
+ "scales": {
+  "P1": 7.6,
+  "P2": 85.69,
+  "P3_below": 2.59,
+  "P3_above": 6.17,
+  "P4_0": 4.52,
+  "P4_1": 5.28,
+  "P4_2": 6.44,
+  "P4_3": 6.95,
+  "P4_4": 7.12,
+  "P4_5": 7.09,
+  "P4_6": 6.95,
+  "P4_7": 6.73,
+  "P5": 416.93
+ },
+ "goals": {
+  "P1": 1.0,
+  "P2": 30.0,
+  "P3_below": null,
+  "P3_above": null,
+  "P4_0": 1.5,
+  "P4_1": 1.5,
+  "P4_2": 1.5,
+  "P4_3": 1.5,
+  "P4_4": 1.5,
+  "P4_5": 1.5,
+  "P4_6": 1.5,
+  "P4_7": 1.5,
+  "P5": 200.0
+ },
+ "rows": [
+  {
+   "product": "P1",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 0.7807273188326624,
+   "rms_error_noise_spread": 0.16782781941801722,
+   "credited": true,
+   "measurement_response": 0.964951492303756
+  },
+  {
+   "product": "P1",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 2.005684294040027,
+   "rms_error_noise_spread": 0.544077305065931,
+   "credited": true,
+   "measurement_response": 0.9836083379382196
+  },
+  {
+   "product": "P2",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 47.38949065666293,
+   "rms_error_noise_spread": 0.837460992919263,
+   "credited": false,
+   "measurement_response": 0.1540945807528731
+  },
+  {
+   "product": "P2",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 117.85903630686576,
+   "rms_error_noise_spread": 0.7801996887273783,
+   "credited": false,
+   "measurement_response": 0.12357988798989077
+  },
+  {
+   "product": "P3_below",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 1.2380943000700328,
+   "rms_error_noise_spread": 0.00868266171540163,
+   "credited": true,
+   "measurement_response": 0.7245552672932133
+  },
+  {
+   "product": "P3_below",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 1.4762385229768886,
+   "rms_error_noise_spread": 0.015441846949693085,
+   "credited": true,
+   "measurement_response": 0.7139289793394796
+  },
+  {
+   "product": "P3_above",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 1.1239996213095147,
+   "rms_error_noise_spread": 0.09875838996070169,
+   "credited": true,
+   "measurement_response": 0.8856222519871948
+  },
+  {
+   "product": "P3_above",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 2.1564521865973183,
+   "rms_error_noise_spread": 0.40039292880223537,
+   "credited": true,
+   "measurement_response": 0.9231253292584918
+  },
+  {
+   "product": "P4_0",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 2.662404171882901,
+   "rms_error_noise_spread": 0.008163113906521574,
+   "credited": true,
+   "measurement_response": 0.8637933384893185
+  },
+  {
+   "product": "P4_0",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 1.527791755920027,
+   "rms_error_noise_spread": 0.01398556805095651,
+   "credited": true,
+   "measurement_response": 0.8642817363213723
+  },
+  {
+   "product": "P4_1",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 4.286382763396343,
+   "rms_error_noise_spread": 0.007408408864998737,
+   "credited": false,
+   "measurement_response": 0.4110938667811933
+  },
+  {
+   "product": "P4_1",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 4.089480456045623,
+   "rms_error_noise_spread": 0.021998530199619757,
+   "credited": false,
+   "measurement_response": 0.41420925033950057
+  },
+  {
+   "product": "P4_2",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 5.102941469357443,
+   "rms_error_noise_spread": 0.006610472717860841,
+   "credited": false,
+   "measurement_response": 0.32682835151049017
+  },
+  {
+   "product": "P4_2",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 6.030368399825811,
+   "rms_error_noise_spread": 0.021994298886896288,
+   "credited": false,
+   "measurement_response": 0.33066270400302133
+  },
+  {
+   "product": "P4_3",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 5.372843548930931,
+   "rms_error_noise_spread": 0.017262231648167082,
+   "credited": false,
+   "measurement_response": 0.336573974911277
+  },
+  {
+   "product": "P4_3",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 6.455651280895484,
+   "rms_error_noise_spread": 0.014288569247893438,
+   "credited": false,
+   "measurement_response": 0.3396288371677639
+  },
+  {
+   "product": "P4_4",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 5.447050800047179,
+   "rms_error_noise_spread": 0.024006939460372374,
+   "credited": false,
+   "measurement_response": 0.3537058166456422
+  },
+  {
+   "product": "P4_4",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 6.252576671415808,
+   "rms_error_noise_spread": 0.008941890205519063,
+   "credited": false,
+   "measurement_response": 0.35584077198352004
+  },
+  {
+   "product": "P4_5",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 5.418017364798128,
+   "rms_error_noise_spread": 0.02753411870435335,
+   "credited": false,
+   "measurement_response": 0.3642342073572465
+  },
+  {
+   "product": "P4_5",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 5.8871750679387524,
+   "rms_error_noise_spread": 0.011456876370475755,
+   "credited": false,
+   "measurement_response": 0.3655526202529357
+  },
+  {
+   "product": "P4_6",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 5.378499849145409,
+   "rms_error_noise_spread": 0.02940479825836409,
+   "credited": false,
+   "measurement_response": 0.3655500276230843
+  },
+  {
+   "product": "P4_6",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 5.586418734846691,
+   "rms_error_noise_spread": 0.013718252325836185,
+   "credited": false,
+   "measurement_response": 0.366158418212323
+  },
+  {
+   "product": "P4_7",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 5.28408759829995,
+   "rms_error_noise_spread": 0.029792876436744185,
+   "credited": false,
+   "measurement_response": 0.3606718541329789
+  },
+  {
+   "product": "P4_7",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 5.303109111892939,
+   "rms_error_noise_spread": 0.014289638427904195,
+   "credited": false,
+   "measurement_response": 0.36064848998970117
+  },
+  {
+   "product": "P5",
+   "sky": "clear",
+   "concept": "concept-1",
+   "rms_error": 437.8589661537598,
+   "rms_error_noise_spread": 1.1929362485011723,
+   "credited": false,
+   "measurement_response": 0.19353810565686672
+  },
+  {
+   "product": "P5",
+   "sky": "cloudy",
+   "concept": "concept-1",
+   "rms_error": 646.1821182743856,
+   "rms_error_noise_spread": 1.8870284985276033,
+   "credited": false,
+   "measurement_response": 0.25267480191168673
+  },
+  {
+   "product": "P1",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 0.5941473056822497,
+   "rms_error_noise_spread": 0.19092030297896745,
+   "credited": true,
+   "measurement_response": 0.9877678559496611
+  },
+  {
+   "product": "P1",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 0.9373894161509706,
+   "rms_error_noise_spread": 0.41340854272470823,
+   "credited": true,
+   "measurement_response": 0.9928027068124315
+  },
+  {
+   "product": "P2",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 17.517856754302993,
+   "rms_error_noise_spread": 3.5349239925955893,
+   "credited": true,
+   "measurement_response": 0.9167269206510389
+  },
+  {
+   "product": "P2",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 29.430038786936038,
+   "rms_error_noise_spread": 0.7517513459925902,
+   "credited": true,
+   "measurement_response": 0.8466074734279039
+  },
+  {
+   "product": "P3_below",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 1.1123944660438942,
+   "rms_error_noise_spread": 0.019052992004939755,
+   "credited": true,
+   "measurement_response": 0.751760432243125
+  },
+  {
+   "product": "P3_below",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 2.2106277652178377,
+   "rms_error_noise_spread": 0.21283642904739236,
+   "credited": true,
+   "measurement_response": 0.8042403753434436
+  },
+  {
+   "product": "P3_above",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 1.0913833489761133,
+   "rms_error_noise_spread": 0.11164669850742301,
+   "credited": true,
+   "measurement_response": 0.9287473871976527
+  },
+  {
+   "product": "P3_above",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 1.698987050534896,
+   "rms_error_noise_spread": 0.07951787713935533,
+   "credited": true,
+   "measurement_response": 0.9145280960206814
+  },
+  {
+   "product": "P4_0",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 2.6115467009673097,
+   "rms_error_noise_spread": 0.009344079082449398,
+   "credited": true,
+   "measurement_response": 0.875971152099658
+  },
+  {
+   "product": "P4_0",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 1.5016566468544457,
+   "rms_error_noise_spread": 0.03181616487049054,
+   "credited": true,
+   "measurement_response": 0.8865655480266339
+  },
+  {
+   "product": "P4_1",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 4.243148482670753,
+   "rms_error_noise_spread": 0.009262329890416964,
+   "credited": false,
+   "measurement_response": 0.45614756960419434
+  },
+  {
+   "product": "P4_1",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 4.0407887765685775,
+   "rms_error_noise_spread": 0.06671272279847888,
+   "credited": true,
+   "measurement_response": 0.5021059600444285
+  },
+  {
+   "product": "P4_2",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 5.080047310981845,
+   "rms_error_noise_spread": 0.0051536287886161086,
+   "credited": false,
+   "measurement_response": 0.35225517527382494
+  },
+  {
+   "product": "P4_2",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 5.9678900782604245,
+   "rms_error_noise_spread": 0.05453410031774049,
+   "credited": false,
+   "measurement_response": 0.38378292275830295
+  },
+  {
+   "product": "P4_3",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 5.369714801398811,
+   "rms_error_noise_spread": 0.011587553966370871,
+   "credited": false,
+   "measurement_response": 0.34540438215331526
+  },
+  {
+   "product": "P4_3",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 6.471917987960427,
+   "rms_error_noise_spread": 0.03823536577788154,
+   "credited": false,
+   "measurement_response": 0.35908553588852926
+  },
+  {
+   "product": "P4_4",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 5.451548106120697,
+   "rms_error_noise_spread": 0.01880752248406006,
+   "credited": false,
+   "measurement_response": 0.35483889089515347
+  },
+  {
+   "product": "P4_4",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 6.371450304292696,
+   "rms_error_noise_spread": 0.029278624112547155,
+   "credited": false,
+   "measurement_response": 0.35894713990484906
+  },
+  {
+   "product": "P4_5",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 5.424085474927575,
+   "rms_error_noise_spread": 0.023156393131482492,
+   "credited": false,
+   "measurement_response": 0.3620448860113604
+  },
+  {
+   "product": "P4_5",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 6.067758691753998,
+   "rms_error_noise_spread": 0.02433639180466969,
+   "credited": false,
+   "measurement_response": 0.3612659353653675
+  },
+  {
+   "product": "P4_6",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 5.384532348870904,
+   "rms_error_noise_spread": 0.0261281040811318,
+   "credited": false,
+   "measurement_response": 0.36176490583066095
+  },
+  {
+   "product": "P4_6",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 5.774025237213244,
+   "rms_error_noise_spread": 0.02133152401337625,
+   "credited": false,
+   "measurement_response": 0.35830928521237226
+  },
+  {
+   "product": "P4_7",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 5.2887937923672546,
+   "rms_error_noise_spread": 0.027188112038212812,
+   "credited": false,
+   "measurement_response": 0.355954768786993
+  },
+  {
+   "product": "P4_7",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 5.4831531148591095,
+   "rms_error_noise_spread": 0.019675681854761085,
+   "credited": false,
+   "measurement_response": 0.3508336450106679
+  },
+  {
+   "product": "P5",
+   "sky": "clear",
+   "concept": "concept-2",
+   "rms_error": 445.3854416140937,
+   "rms_error_noise_spread": 1.9825107675060059,
+   "credited": false,
+   "measurement_response": 0.23383711377081484
+  },
+  {
+   "product": "P5",
+   "sky": "cloudy",
+   "concept": "concept-2",
+   "rms_error": 565.345103308543,
+   "rms_error_noise_spread": 5.939764816589396,
+   "credited": false,
+   "measurement_response": 0.2690290022692297
+  },
+  {
+   "product": "P1",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 0.5639655592285214,
+   "rms_error_noise_spread": 0.20859189858606375,
+   "credited": true,
+   "measurement_response": 0.9895043590560718
+  },
+  {
+   "product": "P1",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 0.6768623827031505,
+   "rms_error_noise_spread": 0.3105118403199705,
+   "credited": true,
+   "measurement_response": 0.9947794933064401
+  },
+  {
+   "product": "P2",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 9.87138358309242,
+   "rms_error_noise_spread": 2.6699312533137824,
+   "credited": true,
+   "measurement_response": 0.9665661678537534
+  },
+  {
+   "product": "P2",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 16.209258093691638,
+   "rms_error_noise_spread": 5.2166097002152085,
+   "credited": true,
+   "measurement_response": 0.947979419330461
+  },
+  {
+   "product": "P3_below",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 0.7086841295730864,
+   "rms_error_noise_spread": 0.014181699580141741,
+   "credited": true,
+   "measurement_response": 0.890869126353394
+  },
+  {
+   "product": "P3_below",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 0.804856281751006,
+   "rms_error_noise_spread": 0.02273084816518049,
+   "credited": true,
+   "measurement_response": 0.929748874602049
+  },
+  {
+   "product": "P3_above",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 0.8979498187243087,
+   "rms_error_noise_spread": 0.17601548124344507,
+   "credited": true,
+   "measurement_response": 0.9567673700457444
+  },
+  {
+   "product": "P3_above",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 1.0543093004644408,
+   "rms_error_noise_spread": 0.2513880556986388,
+   "credited": true,
+   "measurement_response": 0.96705544651439
+  },
+  {
+   "product": "P4_0",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 2.5094675366753467,
+   "rms_error_noise_spread": 0.007539958135135243,
+   "credited": true,
+   "measurement_response": 0.8879966120381583
+  },
+  {
+   "product": "P4_0",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 1.4156270364660455,
+   "rms_error_noise_spread": 0.017649771564746036,
+   "credited": true,
+   "measurement_response": 0.8993753507229271
+  },
+  {
+   "product": "P4_1",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 3.8144121228030294,
+   "rms_error_noise_spread": 0.009078029940541193,
+   "credited": true,
+   "measurement_response": 0.5397249808532053
+  },
+  {
+   "product": "P4_1",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 3.435410955473217,
+   "rms_error_noise_spread": 0.015119285118455327,
+   "credited": true,
+   "measurement_response": 0.5921002310956621
+  },
+  {
+   "product": "P4_2",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 4.3981728868993,
+   "rms_error_noise_spread": 0.008001163873611043,
+   "credited": false,
+   "measurement_response": 0.46371633306156423
+  },
+  {
+   "product": "P4_2",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 4.902450811132972,
+   "rms_error_noise_spread": 0.01171102479458071,
+   "credited": true,
+   "measurement_response": 0.5055313758114325
+  },
+  {
+   "product": "P4_3",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 4.635555614031224,
+   "rms_error_noise_spread": 0.007572270676911475,
+   "credited": false,
+   "measurement_response": 0.45359570395009574
+  },
+  {
+   "product": "P4_3",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 5.3290520458518,
+   "rms_error_noise_spread": 0.021552931696489412,
+   "credited": false,
+   "measurement_response": 0.4783262141557405
+  },
+  {
+   "product": "P4_4",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 4.743334992053929,
+   "rms_error_noise_spread": 0.007200731587480525,
+   "credited": false,
+   "measurement_response": 0.45901639365293456
+  },
+  {
+   "product": "P4_4",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 5.274366717730867,
+   "rms_error_noise_spread": 0.026765567889103038,
+   "credited": false,
+   "measurement_response": 0.47466256345061236
+  },
+  {
+   "product": "P4_5",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 4.746208079498241,
+   "rms_error_noise_spread": 0.008001177644537286,
+   "credited": false,
+   "measurement_response": 0.4665769411901938
+  },
+  {
+   "product": "P4_5",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 5.023777809652722,
+   "rms_error_noise_spread": 0.0270806050248041,
+   "credited": false,
+   "measurement_response": 0.47735952473535737
+  },
+  {
+   "product": "P4_6",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 4.728192168903247,
+   "rms_error_noise_spread": 0.009566159209231711,
+   "credited": false,
+   "measurement_response": 0.4696676800404986
+  },
+  {
+   "product": "P4_6",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 4.794427403297899,
+   "rms_error_noise_spread": 0.029431852475665633,
+   "credited": false,
+   "measurement_response": 0.4774601257979339
+  },
+  {
+   "product": "P4_7",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 4.660986754467973,
+   "rms_error_noise_spread": 0.010619393622123307,
+   "credited": false,
+   "measurement_response": 0.4691148791288976
+  },
+  {
+   "product": "P4_7",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 4.568367740737455,
+   "rms_error_noise_spread": 0.02608879184159666,
+   "credited": false,
+   "measurement_response": 0.47482485957598475
+  },
+  {
+   "product": "P5",
+   "sky": "clear",
+   "concept": "concept-3",
+   "rms_error": 408.1355997860165,
+   "rms_error_noise_spread": 2.140547291612375,
+   "credited": false,
+   "measurement_response": 0.28972843410130256
+  },
+  {
+   "product": "P5",
+   "sky": "cloudy",
+   "concept": "concept-3",
+   "rms_error": 550.4678097896506,
+   "rms_error_noise_spread": 2.7758263725357266,
+   "credited": false,
+   "measurement_response": 0.36615296011872134
+  },
+  {
+   "product": "P1",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 5.163127691057673,
+   "rms_error_noise_spread": 0.4254235073875437,
+   "credited": false,
+   "measurement_response": 0.44602964875255974
+  },
+  {
+   "product": "P1",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 5.903262608429741,
+   "rms_error_noise_spread": 0.4696683818094667,
+   "credited": false,
+   "measurement_response": 0.49734809609353187
+  },
+  {
+   "product": "P2",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 48.251604077439936,
+   "rms_error_noise_spread": 9.035461252991514,
+   "credited": false,
+   "measurement_response": 0.4552399561528328
+  },
+  {
+   "product": "P2",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 83.75693029968807,
+   "rms_error_noise_spread": 6.7847031947769985,
+   "credited": false,
+   "measurement_response": 0.47167266638394917
+  },
+  {
+   "product": "P3_below",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 1.3294495171287366,
+   "rms_error_noise_spread": 0.05279387486714176,
+   "credited": true,
+   "measurement_response": 0.6286341442232107
+  },
+  {
+   "product": "P3_below",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 1.9021213961118508,
+   "rms_error_noise_spread": 0.31499988110796145,
+   "credited": true,
+   "measurement_response": 0.6524291005988704
+  },
+  {
+   "product": "P3_above",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 4.478748996410962,
+   "rms_error_noise_spread": 0.32419051529773285,
+   "credited": false,
+   "measurement_response": 0.3121941200032464
+  },
+  {
+   "product": "P3_above",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 4.93469779661648,
+   "rms_error_noise_spread": 0.2387486100060138,
+   "credited": false,
+   "measurement_response": 0.34890554088785414
+  },
+  {
+   "product": "P4_0",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 1.1301418021746366,
+   "rms_error_noise_spread": 0.05433569443356457,
+   "credited": true,
+   "measurement_response": 0.9879855655140033
+  },
+  {
+   "product": "P4_0",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 0.6460799258556397,
+   "rms_error_noise_spread": 0.029706384199381704,
+   "credited": true,
+   "measurement_response": 0.9888430986540173
+  },
+  {
+   "product": "P4_1",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 0.5542985025709135,
+   "rms_error_noise_spread": 0.028106671157427297,
+   "credited": true,
+   "measurement_response": 0.9904631091365362
+  },
+  {
+   "product": "P4_1",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 0.8195244208513144,
+   "rms_error_noise_spread": 0.04683405107497416,
+   "credited": true,
+   "measurement_response": 0.9905387570425285
+  },
+  {
+   "product": "P4_2",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 0.7457249618989958,
+   "rms_error_noise_spread": 0.014705798574422379,
+   "credited": true,
+   "measurement_response": 0.9874420741117172
+  },
+  {
+   "product": "P4_2",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 1.1527943397853149,
+   "rms_error_noise_spread": 0.06740210818881115,
+   "credited": true,
+   "measurement_response": 0.9871016450906847
+  },
+  {
+   "product": "P4_3",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 0.75280125057127,
+   "rms_error_noise_spread": 0.022816725799882306,
+   "credited": true,
+   "measurement_response": 0.987965820074889
+  },
+  {
+   "product": "P4_3",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 1.1851962884199092,
+   "rms_error_noise_spread": 0.031696236837601956,
+   "credited": true,
+   "measurement_response": 0.9872446145027134
+  },
+  {
+   "product": "P4_4",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 0.7899641737325195,
+   "rms_error_noise_spread": 0.015948247837713782,
+   "credited": true,
+   "measurement_response": 0.9863832771879046
+  },
+  {
+   "product": "P4_4",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 1.2092764361427666,
+   "rms_error_noise_spread": 0.02764239842211493,
+   "credited": true,
+   "measurement_response": 0.9854323941052031
+  },
+  {
+   "product": "P4_5",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 0.8139723981804853,
+   "rms_error_noise_spread": 0.015053509105611906,
+   "credited": true,
+   "measurement_response": 0.9856245116749424
+  },
+  {
+   "product": "P4_5",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 1.2114752684192254,
+   "rms_error_noise_spread": 0.042059678243065675,
+   "credited": true,
+   "measurement_response": 0.9846979914893742
+  },
+  {
+   "product": "P4_6",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 0.848893407386371,
+   "rms_error_noise_spread": 0.024342277397824436,
+   "credited": true,
+   "measurement_response": 0.9835497515369128
+  },
+  {
+   "product": "P4_6",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 1.1645434255152392,
+   "rms_error_noise_spread": 0.0410015392323386,
+   "credited": true,
+   "measurement_response": 0.9827090671478217
+  },
+  {
+   "product": "P4_7",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 0.9078258717354235,
+   "rms_error_noise_spread": 0.041866511365983385,
+   "credited": true,
+   "measurement_response": 0.9809615458854672
+  },
+  {
+   "product": "P4_7",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 1.0916866121314446,
+   "rms_error_noise_spread": 0.05410963631970447,
+   "credited": true,
+   "measurement_response": 0.9801754885013984
+  },
+  {
+   "product": "P5",
+   "sky": "clear",
+   "concept": "concept-4",
+   "rms_error": 262.76021936790147,
+   "rms_error_noise_spread": 5.13400871856569,
+   "credited": true,
+   "measurement_response": 0.8618586781220884
+  },
+  {
+   "product": "P5",
+   "sky": "cloudy",
+   "concept": "concept-4",
+   "rms_error": 332.55198380361713,
+   "rms_error_noise_spread": 9.275773020543935,
+   "credited": true,
+   "measurement_response": 0.8166961146821008
+  },
+  {
+   "product": "P1",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.34950630171889785,
+   "rms_error_noise_spread": 0.09762012532028873,
+   "credited": true,
+   "measurement_response": 0.9905945021252225
+  },
+  {
+   "product": "P1",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 0.5115122800989776,
+   "rms_error_noise_spread": 0.2161169988755014,
+   "credited": true,
+   "measurement_response": 0.9951311718243863
+  },
+  {
+   "product": "P2",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 10.87349533518026,
+   "rms_error_noise_spread": 0.8630534549971128,
+   "credited": true,
+   "measurement_response": 0.9506504886186699
+  },
+  {
+   "product": "P2",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 17.174232087928978,
+   "rms_error_noise_spread": 0.7395664018691777,
+   "credited": true,
+   "measurement_response": 0.9300714162038032
+  },
+  {
+   "product": "P3_below",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 1.0180724495520805,
+   "rms_error_noise_spread": 0.02010185732778794,
+   "credited": true,
+   "measurement_response": 0.8097470098133314
+  },
+  {
+   "product": "P3_below",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.7656023859495127,
+   "rms_error_noise_spread": 0.1420080850707004,
+   "credited": true,
+   "measurement_response": 0.8402067041764762
+  },
+  {
+   "product": "P3_above",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 1.018669050048173,
+   "rms_error_noise_spread": 0.04617369626755624,
+   "credited": true,
+   "measurement_response": 0.9384612534684109
+  },
+  {
+   "product": "P3_above",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.493771937577954,
+   "rms_error_noise_spread": 0.06684883430646493,
+   "credited": true,
+   "measurement_response": 0.927748721123873
+  },
+  {
+   "product": "P4_0",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 1.120318766420267,
+   "rms_error_noise_spread": 0.05064939902293632,
+   "credited": true,
+   "measurement_response": 0.987935099936864
+  },
+  {
+   "product": "P4_0",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 0.6503131104214533,
+   "rms_error_noise_spread": 0.035684937868343605,
+   "credited": true,
+   "measurement_response": 0.9890898237731816
+  },
+  {
+   "product": "P4_1",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.5489744788864221,
+   "rms_error_noise_spread": 0.026277229800554146,
+   "credited": true,
+   "measurement_response": 0.9906065723433725
+  },
+  {
+   "product": "P4_1",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 0.8267964909268715,
+   "rms_error_noise_spread": 0.027747032670349166,
+   "credited": true,
+   "measurement_response": 0.990693331047592
+  },
+  {
+   "product": "P4_2",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.7500970765336952,
+   "rms_error_noise_spread": 0.02097499555473177,
+   "credited": true,
+   "measurement_response": 0.9876863231707387
+  },
+  {
+   "product": "P4_2",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.1632241065996471,
+   "rms_error_noise_spread": 0.0694982927816327,
+   "credited": true,
+   "measurement_response": 0.987352044556913
+  },
+  {
+   "product": "P4_3",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.7537989930597039,
+   "rms_error_noise_spread": 0.020504958921447408,
+   "credited": true,
+   "measurement_response": 0.9883315772146214
+  },
+  {
+   "product": "P4_3",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.1868461956341891,
+   "rms_error_noise_spread": 0.022895341206107783,
+   "credited": true,
+   "measurement_response": 0.9874253096246776
+  },
+  {
+   "product": "P4_4",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.7904943828152504,
+   "rms_error_noise_spread": 0.016907408386689884,
+   "credited": true,
+   "measurement_response": 0.9867980798152823
+  },
+  {
+   "product": "P4_4",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.1831959282200337,
+   "rms_error_noise_spread": 0.036914247087403755,
+   "credited": true,
+   "measurement_response": 0.9857116996322803
+  },
+  {
+   "product": "P4_5",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.8147717649904302,
+   "rms_error_noise_spread": 0.01642109591633333,
+   "credited": true,
+   "measurement_response": 0.9860432064200134
+  },
+  {
+   "product": "P4_5",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.17484824024042,
+   "rms_error_noise_spread": 0.04782515580577409,
+   "credited": true,
+   "measurement_response": 0.984927667205444
+  },
+  {
+   "product": "P4_6",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.8464471526181728,
+   "rms_error_noise_spread": 0.027085108555739184,
+   "credited": true,
+   "measurement_response": 0.9839421635356422
+  },
+  {
+   "product": "P4_6",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.139821097845716,
+   "rms_error_noise_spread": 0.04306650262354541,
+   "credited": true,
+   "measurement_response": 0.9827437617883422
+  },
+  {
+   "product": "P4_7",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 0.8987244577943727,
+   "rms_error_noise_spread": 0.039438753315533294,
+   "credited": true,
+   "measurement_response": 0.9814319629017122
+  },
+  {
+   "product": "P4_7",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 1.0793056014770332,
+   "rms_error_noise_spread": 0.0511669161214254,
+   "credited": true,
+   "measurement_response": 0.9800894473936775
+  },
+  {
+   "product": "P5",
+   "sky": "clear",
+   "concept": "concept-5",
+   "rms_error": 260.2643333011538,
+   "rms_error_noise_spread": 7.104451233009262,
+   "credited": true,
+   "measurement_response": 0.8601081319210768
+  },
+  {
+   "product": "P5",
+   "sky": "cloudy",
+   "concept": "concept-5",
+   "rms_error": 326.60751598455187,
+   "rms_error_noise_spread": 7.810540842036477,
+   "credited": true,
+   "measurement_response": 0.83312505147587
+  },
+  {
+   "product": "P1",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.34600307834522437,
+   "rms_error_noise_spread": 0.09927927545743787,
+   "credited": true,
+   "measurement_response": 0.9919768781302644
+  },
+  {
+   "product": "P1",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 0.40558152574783507,
+   "rms_error_noise_spread": 0.16772862968124172,
+   "credited": true,
+   "measurement_response": 0.9962528217895551
+  },
+  {
+   "product": "P2",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 7.1695118908563815,
+   "rms_error_noise_spread": 1.1755232405998761,
+   "credited": true,
+   "measurement_response": 0.9793582897030833
+  },
+  {
+   "product": "P2",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 11.063395437494032,
+   "rms_error_noise_spread": 3.0600590551648588,
+   "credited": true,
+   "measurement_response": 0.9785088620194906
+  },
+  {
+   "product": "P3_below",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.7087839089665834,
+   "rms_error_noise_spread": 0.015054541119797402,
+   "credited": true,
+   "measurement_response": 0.9064289005149935
+  },
+  {
+   "product": "P3_below",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 0.7266634448589622,
+   "rms_error_noise_spread": 0.015303839193377682,
+   "credited": true,
+   "measurement_response": 0.9382935507068066
+  },
+  {
+   "product": "P3_above",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.7897966702612759,
+   "rms_error_noise_spread": 0.11316948235084576,
+   "credited": true,
+   "measurement_response": 0.9651437511795361
+  },
+  {
+   "product": "P3_above",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 0.8125695008448622,
+   "rms_error_noise_spread": 0.11713871229909774,
+   "credited": true,
+   "measurement_response": 0.9734207488710492
+  },
+  {
+   "product": "P4_0",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 1.1261699926054782,
+   "rms_error_noise_spread": 0.05137643046715819,
+   "credited": true,
+   "measurement_response": 0.9879444167333372
+  },
+  {
+   "product": "P4_0",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 0.6513209196458735,
+   "rms_error_noise_spread": 0.03399321936831549,
+   "credited": true,
+   "measurement_response": 0.989135762197176
+  },
+  {
+   "product": "P4_1",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.5460101690112089,
+   "rms_error_noise_spread": 0.023602881252520944,
+   "credited": true,
+   "measurement_response": 0.9906529356724726
+  },
+  {
+   "product": "P4_1",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 0.8257605465728521,
+   "rms_error_noise_spread": 0.023181658472006705,
+   "credited": true,
+   "measurement_response": 0.9907468732133007
+  },
+  {
+   "product": "P4_2",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.7494098777987175,
+   "rms_error_noise_spread": 0.020915054143065746,
+   "credited": true,
+   "measurement_response": 0.9877839655718694
+  },
+  {
+   "product": "P4_2",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 1.1603774404397114,
+   "rms_error_noise_spread": 0.06642316752669655,
+   "credited": true,
+   "measurement_response": 0.9874184774775316
+  },
+  {
+   "product": "P4_3",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.7532187770093123,
+   "rms_error_noise_spread": 0.02066980729599939,
+   "credited": true,
+   "measurement_response": 0.9883848966984906
+  },
+  {
+   "product": "P4_3",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 1.1784796170907599,
+   "rms_error_noise_spread": 0.02508831136430483,
+   "credited": true,
+   "measurement_response": 0.9874305384812921
+  },
+  {
+   "product": "P4_4",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.7886657596334168,
+   "rms_error_noise_spread": 0.01956672817147003,
+   "credited": true,
+   "measurement_response": 0.9869722595263295
+  },
+  {
+   "product": "P4_4",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 1.1700424626804828,
+   "rms_error_noise_spread": 0.02506074322222559,
+   "credited": true,
+   "measurement_response": 0.9858944640757139
+  },
+  {
+   "product": "P4_5",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.8103512644277552,
+   "rms_error_noise_spread": 0.01514411868290666,
+   "credited": true,
+   "measurement_response": 0.9862602306159243
+  },
+  {
+   "product": "P4_5",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 1.1680879782671634,
+   "rms_error_noise_spread": 0.043100250275614635,
+   "credited": true,
+   "measurement_response": 0.9851785272030951
+  },
+  {
+   "product": "P4_6",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.8453513089325465,
+   "rms_error_noise_spread": 0.02572459072862601,
+   "credited": true,
+   "measurement_response": 0.9841375043844389
+  },
+  {
+   "product": "P4_6",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 1.1318428528187574,
+   "rms_error_noise_spread": 0.037696101314169436,
+   "credited": true,
+   "measurement_response": 0.9829749216512244
+  },
+  {
+   "product": "P4_7",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 0.9044313653410422,
+   "rms_error_noise_spread": 0.03538896020523661,
+   "credited": true,
+   "measurement_response": 0.9816572223044774
+  },
+  {
+   "product": "P4_7",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 1.0778537969253081,
+   "rms_error_noise_spread": 0.049345160787388896,
+   "credited": true,
+   "measurement_response": 0.9803725389720169
+  },
+  {
+   "product": "P5",
+   "sky": "clear",
+   "concept": "concept-6",
+   "rms_error": 259.40379691849137,
+   "rms_error_noise_spread": 3.7028676261579854,
+   "credited": true,
+   "measurement_response": 0.8606609883455185
+  },
+  {
+   "product": "P5",
+   "sky": "cloudy",
+   "concept": "concept-6",
+   "rms_error": 334.5575173166963,
+   "rms_error_noise_spread": 4.231451414571268,
+   "credited": true,
+   "measurement_response": 0.8276478677604158
+  }
+ ]
+}

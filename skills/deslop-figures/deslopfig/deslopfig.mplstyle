@@ -1,0 +1,57 @@
+# deslopfig.mplstyle
+# The part of the house style a matplotlib style sheet can carry. deslopfig.use() loads it.
+# Hex colors have no leading hash here, because a hash starts a comment in this file.
+# The module adds what a style sheet cannot: the lighter minor grid, gray units,
+# halos, end labels, the status stamp and the checks.
+
+font.family: IBM Plex Sans
+font.size: 10
+text.color: 1d2733
+mathtext.fontset: custom
+mathtext.rm: IBM Plex Sans
+mathtext.it: IBM Plex Sans
+mathtext.bf: IBM Plex Sans:bold
+mathtext.bfit: IBM Plex Sans:bold
+mathtext.cal: IBM Plex Sans
+mathtext.sf: IBM Plex Sans
+mathtext.tt: IBM Plex Sans
+mathtext.default: regular
+
+axes.edgecolor: 1d2733
+axes.linewidth: 1.1
+axes.labelcolor: 1d2733
+axes.labelsize: 11
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+axes.grid: True
+axes.grid.which: both
+# An unpainted series comes out gray. Color is a decision made per line.
+axes.prop_cycle: cycler('color', ['8a9099'])
+
+grid.color: dde0e5
+grid.linewidth: 0.8
+
+xtick.color: 1d2733
+ytick.color: 1d2733
+xtick.labelcolor: 3b4a5c
+ytick.labelcolor: 3b4a5c
+xtick.labelsize: 10
+ytick.labelsize: 10
+xtick.major.size: 4
+ytick.major.size: 4
+xtick.major.width: 1.0
+ytick.major.width: 1.0
+xtick.minor.size: 2
+ytick.minor.size: 2
+xtick.minor.width: 0.6
+ytick.minor.width: 0.6
+
+lines.linewidth: 1.5
+legend.frameon: False
+legend.fontsize: 9.5
+
+# Text is measured at the resolution it is saved at, so placed labels land where they were measured.
+figure.dpi: 200
+savefig.dpi: 200
+svg.fonttype: none

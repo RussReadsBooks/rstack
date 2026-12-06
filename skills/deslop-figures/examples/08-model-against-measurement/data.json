@@ -1,0 +1,5190 @@
+{
+ "channels_ghz": [
+  23.8,
+  31.4
+ ],
+ "launches": [
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.323812,
+   "tb23_full_k": 13.08594,
+   "tb23_measured_k": 12.32818,
+   "tb31_full_k": 12.07579,
+   "tb31_measured_k": 12.09545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.636546,
+   "tb23_full_k": 14.99033,
+   "tb23_measured_k": 14.63909,
+   "tb31_full_k": 12.68886,
+   "tb31_measured_k": 12.72364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 2.521153,
+   "tb23_full_k": 10.65458,
+   "tb23_measured_k": 10.305,
+   "tb31_full_k": 11.15351,
+   "tb31_measured_k": 11.10083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.463403,
+   "tb23_full_k": 13.27307,
+   "tb23_measured_k": 13.24,
+   "tb31_full_k": 12.08409,
+   "tb31_measured_k": 12.54182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 3.792728,
+   "tb23_full_k": 12.31147,
+   "tb23_measured_k": 12.17273,
+   "tb31_full_k": 11.48344,
+   "tb31_measured_k": 11.64182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.689304,
+   "tb23_full_k": 20.51454,
+   "tb23_measured_k": 20.21583,
+   "tb31_full_k": 14.07085,
+   "tb31_measured_k": 14.55167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.163117,
+   "tb23_full_k": 19.87506,
+   "tb23_measured_k": 19.4975,
+   "tb31_full_k": 13.61231,
+   "tb31_measured_k": 13.8825
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.51993,
+   "tb23_full_k": 19.03451,
+   "tb23_measured_k": 18.71909,
+   "tb31_full_k": 13.72918,
+   "tb31_measured_k": 14.17636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.81616,
+   "tb23_full_k": 22.18053,
+   "tb23_measured_k": 21.40083,
+   "tb31_full_k": 14.67557,
+   "tb31_measured_k": 14.97417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.66724,
+   "tb23_full_k": 26.093,
+   "tb23_measured_k": 25.79,
+   "tb31_full_k": 16.25153,
+   "tb31_measured_k": 16.74727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.81546,
+   "tb23_full_k": 26.37615,
+   "tb23_measured_k": 26.18273,
+   "tb31_full_k": 16.47888,
+   "tb31_measured_k": 17.22455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.13491,
+   "tb23_full_k": 22.46941,
+   "tb23_measured_k": 22.00867,
+   "tb31_full_k": 15.34037,
+   "tb31_measured_k": 15.792
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.34746,
+   "tb23_full_k": 22.70879,
+   "tb23_measured_k": 21.78417,
+   "tb31_full_k": 15.62149,
+   "tb31_measured_k": 15.64083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.429013,
+   "tb23_full_k": 17.32786,
+   "tb23_measured_k": 16.43333,
+   "tb31_full_k": 13.3791,
+   "tb31_measured_k": 13.36167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.578002,
+   "tb23_full_k": 20.42784,
+   "tb23_measured_k": 19.92417,
+   "tb31_full_k": 14.52568,
+   "tb31_measured_k": 14.81333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.199957,
+   "tb23_full_k": 17.11351,
+   "tb23_measured_k": 17.04083,
+   "tb31_full_k": 13.51476,
+   "tb31_measured_k": 14.04917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.04524,
+   "tb23_full_k": 20.97148,
+   "tb23_measured_k": 20.47,
+   "tb31_full_k": 14.81087,
+   "tb31_measured_k": 15.15583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.72418,
+   "tb23_full_k": 29.74788,
+   "tb23_measured_k": 29.2875,
+   "tb31_full_k": 17.64719,
+   "tb31_measured_k": 18.31
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.81033,
+   "tb23_full_k": 23.21093,
+   "tb23_measured_k": 22.7,
+   "tb31_full_k": 15.5171,
+   "tb31_measured_k": 15.97333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 25.16318,
+   "tb23_full_k": 41.33526,
+   "tb23_measured_k": 40.60167,
+   "tb31_full_k": 21.28354,
+   "tb31_measured_k": 22.08333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.884883,
+   "tb23_full_k": 19.41401,
+   "tb23_measured_k": 19.18273,
+   "tb31_full_k": 14.4627,
+   "tb31_measured_k": 14.95818
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.62103,
+   "tb23_full_k": 24.70294,
+   "tb23_measured_k": 24.34833,
+   "tb31_full_k": 16.12143,
+   "tb31_measured_k": 16.7275
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.69345,
+   "tb23_full_k": 22.05267,
+   "tb23_measured_k": 21.76545,
+   "tb31_full_k": 15.12863,
+   "tb31_measured_k": 15.71091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.27626,
+   "tb23_full_k": 19.98398,
+   "tb23_measured_k": 19.10833,
+   "tb31_full_k": 14.63287,
+   "tb31_measured_k": 14.63667
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.85928,
+   "tb23_full_k": 23.46815,
+   "tb23_measured_k": 22.87,
+   "tb31_full_k": 15.68503,
+   "tb31_measured_k": 15.73545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.26383,
+   "tb23_full_k": 22.71383,
+   "tb23_measured_k": 21.96,
+   "tb31_full_k": 15.6905,
+   "tb31_measured_k": 15.76667
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.792329,
+   "tb23_full_k": 17.93319,
+   "tb23_measured_k": 17.05667,
+   "tb31_full_k": 13.91222,
+   "tb31_measured_k": 13.76667
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.44054,
+   "tb23_full_k": 22.88867,
+   "tb23_measured_k": 22.64455,
+   "tb31_full_k": 15.10825,
+   "tb31_measured_k": 15.50182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.852333,
+   "tb23_full_k": 20.77164,
+   "tb23_measured_k": 19.93417,
+   "tb31_full_k": 14.63903,
+   "tb31_measured_k": 14.7525
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.943983,
+   "tb23_full_k": 19.51489,
+   "tb23_measured_k": 18.83917,
+   "tb31_full_k": 13.93163,
+   "tb31_measured_k": 13.97833
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.954172,
+   "tb23_full_k": 19.54469,
+   "tb23_measured_k": 18.69833,
+   "tb31_full_k": 13.83393,
+   "tb31_measured_k": 13.76917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.92147,
+   "tb23_full_k": 22.31518,
+   "tb23_measured_k": 21.65167,
+   "tb31_full_k": 14.7955,
+   "tb31_measured_k": 14.93167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.23803,
+   "tb23_full_k": 22.78486,
+   "tb23_measured_k": 22.25167,
+   "tb31_full_k": 14.81444,
+   "tb31_measured_k": 15.03917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.999699,
+   "tb23_full_k": 21.12949,
+   "tb23_measured_k": 20.91,
+   "tb31_full_k": 14.06601,
+   "tb31_measured_k": 14.34909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.284493,
+   "tb23_full_k": 20.19745,
+   "tb23_measured_k": 19.53833,
+   "tb31_full_k": 13.90537,
+   "tb31_measured_k": 13.9775
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.53962,
+   "tb23_full_k": 21.88336,
+   "tb23_measured_k": 20.96417,
+   "tb31_full_k": 14.66135,
+   "tb31_measured_k": 14.61333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.76731,
+   "tb23_full_k": 23.52652,
+   "tb23_measured_k": 22.76091,
+   "tb31_full_k": 15.34145,
+   "tb31_measured_k": 15.61
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.39252,
+   "tb23_full_k": 22.98652,
+   "tb23_measured_k": 22.08455,
+   "tb31_full_k": 15.12646,
+   "tb31_measured_k": 15.37273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.39344,
+   "tb23_full_k": 22.7283,
+   "tb23_measured_k": 21.29833,
+   "tb31_full_k": 15.64079,
+   "tb31_measured_k": 15.71167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.72179,
+   "tb23_full_k": 25.97248,
+   "tb23_measured_k": 24.80333,
+   "tb31_full_k": 16.72781,
+   "tb31_measured_k": 16.7975
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.16733,
+   "tb23_full_k": 22.62308,
+   "tb23_measured_k": 22.005,
+   "tb31_full_k": 15.51076,
+   "tb31_measured_k": 15.93917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.308796,
+   "tb23_full_k": 20.12033,
+   "tb23_measured_k": 18.83083,
+   "tb31_full_k": 14.58415,
+   "tb31_measured_k": 14.56667
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.246394,
+   "tb23_full_k": 20.04519,
+   "tb23_measured_k": 19.60091,
+   "tb31_full_k": 14.6556,
+   "tb31_measured_k": 15.09
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.829282,
+   "tb23_full_k": 18.10727,
+   "tb23_measured_k": 17.57833,
+   "tb31_full_k": 13.87466,
+   "tb31_measured_k": 14.23083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.76835,
+   "tb23_full_k": 19.42005,
+   "tb23_measured_k": 18.79455,
+   "tb31_full_k": 14.25323,
+   "tb31_measured_k": 14.59
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.19279,
+   "tb23_full_k": 22.83413,
+   "tb23_measured_k": 22.07273,
+   "tb31_full_k": 15.34895,
+   "tb31_measured_k": 15.42091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.14259,
+   "tb23_full_k": 21.11486,
+   "tb23_measured_k": 19.76364,
+   "tb31_full_k": 15.12458,
+   "tb31_measured_k": 14.84727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.509711,
+   "tb23_full_k": 14.76843,
+   "tb23_measured_k": 13.95083,
+   "tb31_full_k": 12.56916,
+   "tb31_measured_k": 12.45917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.601621,
+   "tb23_full_k": 14.88398,
+   "tb23_measured_k": 14.49333,
+   "tb31_full_k": 12.66115,
+   "tb31_measured_k": 12.68583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.442809,
+   "tb23_full_k": 14.69378,
+   "tb23_measured_k": 14.21,
+   "tb31_full_k": 12.58681,
+   "tb31_measured_k": 12.40182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.843692,
+   "tb23_full_k": 19.37427,
+   "tb23_measured_k": 18.67273,
+   "tb31_full_k": 14.12702,
+   "tb31_measured_k": 14.23364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.66507,
+   "tb23_full_k": 21.86342,
+   "tb23_measured_k": 21.13091,
+   "tb31_full_k": 14.62641,
+   "tb31_measured_k": 14.83636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.27142,
+   "tb23_full_k": 22.71101,
+   "tb23_measured_k": 21.99083,
+   "tb31_full_k": 14.91941,
+   "tb31_measured_k": 15.00083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.37748,
+   "tb23_full_k": 21.57692,
+   "tb23_measured_k": 20.69182,
+   "tb31_full_k": 14.61003,
+   "tb31_measured_k": 14.51273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.67938,
+   "tb23_full_k": 23.3891,
+   "tb23_measured_k": 22.59818,
+   "tb31_full_k": 15.34468,
+   "tb31_measured_k": 15.64273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.20689,
+   "tb23_full_k": 22.69953,
+   "tb23_measured_k": 22.27545,
+   "tb31_full_k": 14.98494,
+   "tb31_measured_k": 15.43909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.62377,
+   "tb23_full_k": 21.8698,
+   "tb23_measured_k": 21.25727,
+   "tb31_full_k": 14.64367,
+   "tb31_measured_k": 14.97091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.928725,
+   "tb23_full_k": 18.25799,
+   "tb23_measured_k": 17.66167,
+   "tb31_full_k": 13.48165,
+   "tb31_measured_k": 13.85417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.126702,
+   "tb23_full_k": 19.93911,
+   "tb23_measured_k": 19.55833,
+   "tb31_full_k": 14.12037,
+   "tb31_measured_k": 14.77333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.159124,
+   "tb23_full_k": 19.89002,
+   "tb23_measured_k": 19.30454,
+   "tb31_full_k": 14.07013,
+   "tb31_measured_k": 14.35182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.06735,
+   "tb23_full_k": 23.93364,
+   "tb23_measured_k": 23.00273,
+   "tb31_full_k": 15.49031,
+   "tb31_measured_k": 15.74364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.60972,
+   "tb23_full_k": 24.73519,
+   "tb23_measured_k": 24.15583,
+   "tb31_full_k": 15.68775,
+   "tb31_measured_k": 16.32333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 18.71102,
+   "tb23_full_k": 32.9684,
+   "tb23_measured_k": 31.75,
+   "tb31_full_k": 18.6555,
+   "tb31_measured_k": 18.82091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.0367,
+   "tb23_full_k": 26.4461,
+   "tb23_measured_k": 25.13182,
+   "tb31_full_k": 16.88414,
+   "tb31_measured_k": 16.87545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.46523,
+   "tb23_full_k": 25.72612,
+   "tb23_measured_k": 25.33091,
+   "tb31_full_k": 16.51711,
+   "tb31_measured_k": 16.83455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.64032,
+   "tb23_full_k": 23.1901,
+   "tb23_measured_k": 22.4425,
+   "tb31_full_k": 15.58194,
+   "tb31_measured_k": 15.48417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.02957,
+   "tb23_full_k": 25.09507,
+   "tb23_measured_k": 23.73273,
+   "tb31_full_k": 16.11532,
+   "tb31_measured_k": 16.26455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.55814,
+   "tb23_full_k": 25.95832,
+   "tb23_measured_k": 25.41636,
+   "tb31_full_k": 16.23411,
+   "tb31_measured_k": 16.43182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.40118,
+   "tb23_full_k": 24.52168,
+   "tb23_measured_k": 23.425,
+   "tb31_full_k": 15.71209,
+   "tb31_measured_k": 15.835
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.37385,
+   "tb23_full_k": 27.36182,
+   "tb23_measured_k": 26.88167,
+   "tb31_full_k": 16.23662,
+   "tb31_measured_k": 16.40583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.38105,
+   "tb23_full_k": 26.05379,
+   "tb23_measured_k": 25.1,
+   "tb31_full_k": 15.70176,
+   "tb31_measured_k": 15.84083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.50484,
+   "tb23_full_k": 23.49266,
+   "tb23_measured_k": 22.36091,
+   "tb31_full_k": 14.7777,
+   "tb31_measured_k": 14.69182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.29731,
+   "tb23_full_k": 24.63809,
+   "tb23_measured_k": 23.79545,
+   "tb31_full_k": 15.11933,
+   "tb31_measured_k": 15.27182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.00446,
+   "tb23_full_k": 25.52495,
+   "tb23_measured_k": 24.69583,
+   "tb31_full_k": 15.37288,
+   "tb31_measured_k": 15.56167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.90199,
+   "tb23_full_k": 28.09268,
+   "tb23_measured_k": 26.93333,
+   "tb31_full_k": 16.18015,
+   "tb31_measured_k": 16.31917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.48119,
+   "tb23_full_k": 26.14149,
+   "tb23_measured_k": 25.32333,
+   "tb31_full_k": 15.90001,
+   "tb31_measured_k": 15.915
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 15.26836,
+   "tb23_full_k": 28.51914,
+   "tb23_measured_k": 27.10909,
+   "tb31_full_k": 17.18231,
+   "tb31_measured_k": 17.24182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.2548,
+   "tb23_full_k": 27.03057,
+   "tb23_measured_k": 25.92917,
+   "tb31_full_k": 17.08981,
+   "tb31_measured_k": 17.15
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.55064,
+   "tb23_full_k": 24.75574,
+   "tb23_measured_k": 25.48667,
+   "tb31_full_k": 15.8971,
+   "tb31_measured_k": 16.97583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.53259,
+   "tb23_full_k": 27.11927,
+   "tb23_measured_k": 26.21909,
+   "tb31_full_k": 16.93135,
+   "tb31_measured_k": 17.17545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.59289,
+   "tb23_full_k": 27.14993,
+   "tb23_measured_k": 25.96364,
+   "tb31_full_k": 17.03349,
+   "tb31_measured_k": 17.01091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.52148,
+   "tb23_full_k": 27.04244,
+   "tb23_measured_k": 25.92909,
+   "tb31_full_k": 17.0779,
+   "tb31_measured_k": 17.41
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.60608,
+   "tb23_full_k": 29.86465,
+   "tb23_measured_k": 28.13455,
+   "tb31_full_k": 18.094,
+   "tb31_measured_k": 17.93
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.16416,
+   "tb23_full_k": 30.58168,
+   "tb23_measured_k": 29.97273,
+   "tb31_full_k": 18.10501,
+   "tb31_measured_k": 18.67091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.00693,
+   "tb23_full_k": 29.14354,
+   "tb23_measured_k": 27.8025,
+   "tb31_full_k": 17.80464,
+   "tb31_measured_k": 17.7125
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 15.76312,
+   "tb23_full_k": 28.90655,
+   "tb23_measured_k": 27.71455,
+   "tb31_full_k": 17.62301,
+   "tb31_measured_k": 17.62636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.10479,
+   "tb23_full_k": 29.40229,
+   "tb23_measured_k": 28.2275,
+   "tb31_full_k": 17.53195,
+   "tb31_measured_k": 17.52417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.11442,
+   "tb23_full_k": 30.8841,
+   "tb23_measured_k": 29.65,
+   "tb31_full_k": 18.27756,
+   "tb31_measured_k": 18.28818
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 15.48981,
+   "tb23_full_k": 28.67763,
+   "tb23_measured_k": 27.52,
+   "tb31_full_k": 17.64223,
+   "tb31_measured_k": 17.57364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.63481,
+   "tb23_full_k": 24.5893,
+   "tb23_measured_k": 23.35091,
+   "tb31_full_k": 16.28322,
+   "tb31_measured_k": 15.94727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.92913,
+   "tb23_full_k": 31.85101,
+   "tb23_measured_k": 31.04909,
+   "tb31_full_k": 18.56473,
+   "tb31_measured_k": 18.82091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.78664,
+   "tb23_full_k": 27.66738,
+   "tb23_measured_k": 26.02417,
+   "tb31_full_k": 17.27762,
+   "tb31_measured_k": 17.04167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 29.98237,
+   "tb23_full_k": 48.19303,
+   "tb23_measured_k": 47.05182,
+   "tb31_full_k": 23.83347,
+   "tb31_measured_k": 24.27273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.45845,
+   "tb23_full_k": 27.21422,
+   "tb23_measured_k": 26.31364,
+   "tb31_full_k": 17.24938,
+   "tb31_measured_k": 17.25364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 24.17091,
+   "tb23_full_k": 40.2521,
+   "tb23_measured_k": 38.67417,
+   "tb31_full_k": 21.40428,
+   "tb31_measured_k": 21.23833
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 28.32996,
+   "tb23_full_k": 46.0368,
+   "tb23_measured_k": 44.145,
+   "tb31_full_k": 23.23603,
+   "tb31_measured_k": 23.04083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 24.68665,
+   "tb23_full_k": 41.40836,
+   "tb23_measured_k": 40.03364,
+   "tb31_full_k": 21.51626,
+   "tb31_measured_k": 21.17545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.88312,
+   "tb23_full_k": 25.05605,
+   "tb23_measured_k": 22.96364,
+   "tb31_full_k": 15.50893,
+   "tb31_measured_k": 14.76091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.75402,
+   "tb23_full_k": 24.98544,
+   "tb23_measured_k": 24.15091,
+   "tb31_full_k": 15.48106,
+   "tb31_measured_k": 15.53455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.95765,
+   "tb23_full_k": 22.4435,
+   "tb23_measured_k": 21.16333,
+   "tb31_full_k": 15.50269,
+   "tb31_measured_k": 14.72333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.15193,
+   "tb23_full_k": 21.33249,
+   "tb23_measured_k": 20.11583,
+   "tb31_full_k": 15.04855,
+   "tb31_measured_k": 14.405
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.70017,
+   "tb23_full_k": 24.77784,
+   "tb23_measured_k": 23.935,
+   "tb31_full_k": 16.16385,
+   "tb31_measured_k": 16.14
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.39008,
+   "tb23_full_k": 21.71404,
+   "tb23_measured_k": 20.65455,
+   "tb31_full_k": 15.09545,
+   "tb31_measured_k": 14.76818
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.85195,
+   "tb23_full_k": 25.27429,
+   "tb23_measured_k": 24.45833,
+   "tb31_full_k": 15.9568,
+   "tb31_measured_k": 16.03667
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.49054,
+   "tb23_full_k": 24.66699,
+   "tb23_measured_k": 23.96917,
+   "tb31_full_k": 15.67399,
+   "tb31_measured_k": 15.9175
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.23353,
+   "tb23_full_k": 22.94981,
+   "tb23_measured_k": 21.79364,
+   "tb31_full_k": 15.50665,
+   "tb31_measured_k": 15.42909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.50707,
+   "tb23_full_k": 24.67086,
+   "tb23_measured_k": 23.72545,
+   "tb31_full_k": 16.27124,
+   "tb31_measured_k": 16.42091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.49808,
+   "tb23_full_k": 26.1156,
+   "tb23_measured_k": 24.70833,
+   "tb31_full_k": 16.32209,
+   "tb31_measured_k": 16.11833
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.33819,
+   "tb23_full_k": 27.38519,
+   "tb23_measured_k": 26.71545,
+   "tb31_full_k": 16.96569,
+   "tb31_measured_k": 17.17182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.55495,
+   "tb23_full_k": 31.96417,
+   "tb23_measured_k": 31.67909,
+   "tb31_full_k": 18.38532,
+   "tb31_measured_k": 18.92182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.06386,
+   "tb23_full_k": 31.29831,
+   "tb23_measured_k": 30.775,
+   "tb31_full_k": 18.10489,
+   "tb31_measured_k": 18.49
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.63872,
+   "tb23_full_k": 17.8192,
+   "tb23_measured_k": 17.54727,
+   "tb31_full_k": 13.75085,
+   "tb31_measured_k": 14.03364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.91898,
+   "tb23_full_k": 25.43927,
+   "tb23_measured_k": 24.80364,
+   "tb31_full_k": 16.10646,
+   "tb31_measured_k": 16.42
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.53517,
+   "tb23_full_k": 21.9259,
+   "tb23_measured_k": 21.09083,
+   "tb31_full_k": 15.20411,
+   "tb31_measured_k": 14.94833
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.13054,
+   "tb23_full_k": 31.21906,
+   "tb23_measured_k": 30.195,
+   "tb31_full_k": 17.90869,
+   "tb31_measured_k": 18.08
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 33.33335,
+   "tb23_full_k": 53.2973,
+   "tb23_measured_k": 53.40417,
+   "tb31_full_k": 24.53607,
+   "tb31_measured_k": 26.01417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 41.01462,
+   "tb23_full_k": 63.10642,
+   "tb23_measured_k": 63.70583,
+   "tb31_full_k": 27.90647,
+   "tb31_measured_k": 29.745
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 33.93613,
+   "tb23_full_k": 54.02448,
+   "tb23_measured_k": 52.41636,
+   "tb31_full_k": 24.91749,
+   "tb31_measured_k": 25.45727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 31.08199,
+   "tb23_full_k": 50.11573,
+   "tb23_measured_k": 47.89,
+   "tb31_full_k": 23.36473,
+   "tb31_measured_k": 22.595
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 35.22658,
+   "tb23_full_k": 55.51386,
+   "tb23_measured_k": 52.63818,
+   "tb31_full_k": 25.72897,
+   "tb31_measured_k": 24.73545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 43.53506,
+   "tb23_full_k": 65.59362,
+   "tb23_measured_k": 62.77667,
+   "tb31_full_k": 29.9913,
+   "tb31_measured_k": 28.88583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 27.88221,
+   "tb23_full_k": 45.90436,
+   "tb23_measured_k": 43.55545,
+   "tb31_full_k": 22.51523,
+   "tb31_measured_k": 21.83273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 22.46128,
+   "tb23_full_k": 38.84056,
+   "tb23_measured_k": 36.5425,
+   "tb31_full_k": 19.91278,
+   "tb31_measured_k": 19.0725
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 19.06356,
+   "tb23_full_k": 34.09394,
+   "tb23_measured_k": 32.49083,
+   "tb31_full_k": 18.89672,
+   "tb31_measured_k": 18.74167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.34877,
+   "tb23_full_k": 21.70052,
+   "tb23_measured_k": 19.40417,
+   "tb31_full_k": 15.2581,
+   "tb31_measured_k": 14.23083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.31592,
+   "tb23_full_k": 23.02692,
+   "tb23_measured_k": 21.99,
+   "tb31_full_k": 15.7855,
+   "tb31_measured_k": 15.20545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.22729,
+   "tb23_full_k": 25.72411,
+   "tb23_measured_k": 24.43455,
+   "tb31_full_k": 16.54813,
+   "tb31_measured_k": 15.80455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.25324,
+   "tb23_full_k": 25.82851,
+   "tb23_measured_k": 24.23455,
+   "tb31_full_k": 16.48834,
+   "tb31_measured_k": 15.92182
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.918,
+   "tb23_full_k": 24.01186,
+   "tb23_measured_k": 23.05417,
+   "tb31_full_k": 15.96504,
+   "tb31_measured_k": 15.87333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 37.55914,
+   "tb23_full_k": 58.68325,
+   "tb23_measured_k": 56.62455,
+   "tb31_full_k": 27.26418,
+   "tb31_measured_k": 27.05091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 43.01153,
+   "tb23_full_k": 65.29197,
+   "tb23_measured_k": 64.1175,
+   "tb31_full_k": 30.16799,
+   "tb31_measured_k": 30.38417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 24.55512,
+   "tb23_full_k": 41.33623,
+   "tb23_measured_k": 40.23,
+   "tb31_full_k": 21.8861,
+   "tb31_measured_k": 21.38917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 38.06029,
+   "tb23_full_k": 59.41536,
+   "tb23_measured_k": 57.11182,
+   "tb31_full_k": 27.81087,
+   "tb31_measured_k": 27.03727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 33.13821,
+   "tb23_full_k": 53.32385,
+   "tb23_measured_k": 50.97583,
+   "tb31_full_k": 25.53561,
+   "tb31_measured_k": 25.0375
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 20.55,
+   "tb23_full_k": 36.21021,
+   "tb23_measured_k": 34.8225,
+   "tb31_full_k": 19.18058,
+   "tb31_measured_k": 19.33167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 22.36314,
+   "tb23_full_k": 38.54975,
+   "tb23_measured_k": 37.30583,
+   "tb31_full_k": 19.71406,
+   "tb31_measured_k": 19.41083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 18.14734,
+   "tb23_full_k": 32.66574,
+   "tb23_measured_k": 30.7,
+   "tb31_full_k": 19.17092,
+   "tb31_measured_k": 18.4125
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.63276,
+   "tb23_full_k": 32.0229,
+   "tb23_measured_k": 30.86545,
+   "tb31_full_k": 18.86187,
+   "tb31_measured_k": 18.66455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 22.43054,
+   "tb23_full_k": 38.75727,
+   "tb23_measured_k": 37.19909,
+   "tb31_full_k": 20.8692,
+   "tb31_measured_k": 20.54545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 22.10102,
+   "tb23_full_k": 38.38925,
+   "tb23_measured_k": 36.36833,
+   "tb31_full_k": 20.49781,
+   "tb31_measured_k": 20.26667
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 18.47727,
+   "tb23_full_k": 33.49778,
+   "tb23_measured_k": 32.42909,
+   "tb31_full_k": 18.27809,
+   "tb31_measured_k": 18.87727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 20.54041,
+   "tb23_full_k": 36.3283,
+   "tb23_measured_k": 35.69636,
+   "tb31_full_k": 19.50428,
+   "tb31_measured_k": 19.85455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 23.61102,
+   "tb23_full_k": 40.66114,
+   "tb23_measured_k": 38.74667,
+   "tb31_full_k": 20.62224,
+   "tb31_measured_k": 20.37917
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 24.98106,
+   "tb23_full_k": 42.54779,
+   "tb23_measured_k": 41.95,
+   "tb31_full_k": 21.4097,
+   "tb31_measured_k": 22.0975
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 24.67239,
+   "tb23_full_k": 42.18981,
+   "tb23_measured_k": 40.63,
+   "tb31_full_k": 21.26865,
+   "tb31_measured_k": 21.11455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 24.5437,
+   "tb23_full_k": 42.06603,
+   "tb23_measured_k": 40.41818,
+   "tb31_full_k": 21.30115,
+   "tb31_measured_k": 21.20545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 24.21888,
+   "tb23_full_k": 41.66713,
+   "tb23_measured_k": 40.54667,
+   "tb31_full_k": 21.02355,
+   "tb31_measured_k": 21.5275
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 27.2449,
+   "tb23_full_k": 45.73872,
+   "tb23_measured_k": 43.68455,
+   "tb31_full_k": 22.10598,
+   "tb31_measured_k": 22.15091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 27.26892,
+   "tb23_full_k": 45.83198,
+   "tb23_measured_k": 44.09545,
+   "tb31_full_k": 22.09339,
+   "tb31_measured_k": 22.07091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 32.88474,
+   "tb23_full_k": 52.92321,
+   "tb23_measured_k": 51.23667,
+   "tb31_full_k": 25.05448,
+   "tb31_measured_k": 24.32167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 28.79777,
+   "tb23_full_k": 47.6367,
+   "tb23_measured_k": 46.91545,
+   "tb31_full_k": 22.75808,
+   "tb31_measured_k": 23.15727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 19.3406,
+   "tb23_full_k": 34.10896,
+   "tb23_measured_k": 31.91083,
+   "tb31_full_k": 20.17628,
+   "tb31_measured_k": 19.01833
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.30965,
+   "tb23_full_k": 31.35949,
+   "tb23_measured_k": 29.87917,
+   "tb31_full_k": 18.83954,
+   "tb31_measured_k": 18.56333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.06393,
+   "tb23_full_k": 31.04543,
+   "tb23_measured_k": 29.82917,
+   "tb31_full_k": 18.50641,
+   "tb31_measured_k": 18.23083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.55959,
+   "tb23_full_k": 31.79458,
+   "tb23_measured_k": 30.45,
+   "tb31_full_k": 18.39854,
+   "tb31_measured_k": 18.21909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 38.02723,
+   "tb23_full_k": 59.29573,
+   "tb23_measured_k": 58.07727,
+   "tb31_full_k": 27.41821,
+   "tb31_measured_k": 28.09273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 38.66394,
+   "tb23_full_k": 60.1011,
+   "tb23_measured_k": 58.76091,
+   "tb31_full_k": 27.88512,
+   "tb31_measured_k": 28.16091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 31.29562,
+   "tb23_full_k": 50.22633,
+   "tb23_measured_k": 47.91667,
+   "tb31_full_k": 24.22388,
+   "tb31_measured_k": 23.63583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.07325,
+   "tb23_full_k": 31.11897,
+   "tb23_measured_k": 29.31636,
+   "tb31_full_k": 18.48899,
+   "tb31_measured_k": 17.91909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 15.13857,
+   "tb23_full_k": 28.4646,
+   "tb23_measured_k": 26.92833,
+   "tb31_full_k": 17.35481,
+   "tb31_measured_k": 17.12417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.17206,
+   "tb23_full_k": 31.20494,
+   "tb23_measured_k": 29.84818,
+   "tb31_full_k": 18.51984,
+   "tb31_measured_k": 18.56455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 21.24281,
+   "tb23_full_k": 36.80178,
+   "tb23_measured_k": 34.57,
+   "tb31_full_k": 20.26714,
+   "tb31_measured_k": 19.51167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 21.44197,
+   "tb23_full_k": 37.08104,
+   "tb23_measured_k": 35.79333,
+   "tb31_full_k": 20.54868,
+   "tb31_measured_k": 20.51167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.02109,
+   "tb23_full_k": 30.80632,
+   "tb23_measured_k": 29.39727,
+   "tb31_full_k": 18.33808,
+   "tb31_measured_k": 18.04091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.98369,
+   "tb23_full_k": 30.80268,
+   "tb23_measured_k": 29.17917,
+   "tb31_full_k": 18.55156,
+   "tb31_measured_k": 18.32
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.89687,
+   "tb23_full_k": 31.96403,
+   "tb23_measured_k": 30.00273,
+   "tb31_full_k": 19.45051,
+   "tb31_measured_k": 18.69
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.21075,
+   "tb23_full_k": 31.11305,
+   "tb23_measured_k": 30.32727,
+   "tb31_full_k": 18.94985,
+   "tb31_measured_k": 18.74091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.61177,
+   "tb23_full_k": 30.12422,
+   "tb23_measured_k": 28.13583,
+   "tb31_full_k": 18.57891,
+   "tb31_measured_k": 18.00083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 15.67401,
+   "tb23_full_k": 29.18951,
+   "tb23_measured_k": 27.56545,
+   "tb31_full_k": 17.55564,
+   "tb31_measured_k": 17.23909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.31072,
+   "tb23_full_k": 31.37664,
+   "tb23_measured_k": 29.63273,
+   "tb31_full_k": 18.65811,
+   "tb31_measured_k": 18.27455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 19.46491,
+   "tb23_full_k": 34.4859,
+   "tb23_measured_k": 32.41818,
+   "tb31_full_k": 19.04558,
+   "tb31_measured_k": 18.11727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.86196,
+   "tb23_full_k": 32.3566,
+   "tb23_measured_k": 31.01583,
+   "tb31_full_k": 18.39396,
+   "tb31_measured_k": 18.13
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 18.38531,
+   "tb23_full_k": 32.9924,
+   "tb23_measured_k": 31.67455,
+   "tb31_full_k": 19.24763,
+   "tb31_measured_k": 19.14
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.90431,
+   "tb23_full_k": 28.12731,
+   "tb23_measured_k": 26.46545,
+   "tb31_full_k": 17.48362,
+   "tb31_measured_k": 16.83636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.405597,
+   "tb23_full_k": 20.42744,
+   "tb23_measured_k": 19.495,
+   "tb31_full_k": 14.69444,
+   "tb31_measured_k": 14.855
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.675778,
+   "tb23_full_k": 20.59201,
+   "tb23_measured_k": 19.785,
+   "tb31_full_k": 14.58944,
+   "tb31_measured_k": 14.64417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.57951,
+   "tb23_full_k": 30.42836,
+   "tb23_measured_k": 29.93167,
+   "tb31_full_k": 18.04297,
+   "tb31_measured_k": 18.61
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 19.35843,
+   "tb23_full_k": 33.85001,
+   "tb23_measured_k": 32.17667,
+   "tb31_full_k": 19.75466,
+   "tb31_measured_k": 19.21083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 19.791,
+   "tb23_full_k": 34.588,
+   "tb23_measured_k": 32.96667,
+   "tb31_full_k": 19.22654,
+   "tb31_measured_k": 18.98167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 17.89865,
+   "tb23_full_k": 32.37176,
+   "tb23_measured_k": 31.18917,
+   "tb31_full_k": 18.30364,
+   "tb31_measured_k": 18.3125
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.383129,
+   "tb23_full_k": 14.7349,
+   "tb23_measured_k": 14.1625,
+   "tb31_full_k": 12.38812,
+   "tb31_measured_k": 12.56167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 2.941624,
+   "tb23_full_k": 11.19735,
+   "tb23_measured_k": 10.91,
+   "tb31_full_k": 11.0881,
+   "tb31_measured_k": 10.90636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.000885,
+   "tb23_full_k": 14.16798,
+   "tb23_measured_k": 14.10818,
+   "tb31_full_k": 12.12775,
+   "tb31_measured_k": 12.68364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.324728,
+   "tb23_full_k": 13.26113,
+   "tb23_measured_k": 12.52083,
+   "tb31_full_k": 11.60773,
+   "tb31_measured_k": 11.39333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.706657,
+   "tb23_full_k": 13.77615,
+   "tb23_measured_k": 13.34909,
+   "tb31_full_k": 11.78039,
+   "tb31_measured_k": 12.22909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.760371,
+   "tb23_full_k": 13.79169,
+   "tb23_measured_k": 13.23818,
+   "tb31_full_k": 11.6851,
+   "tb31_measured_k": 11.47455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 6.223221,
+   "tb23_full_k": 15.94215,
+   "tb23_measured_k": 15.53909,
+   "tb31_full_k": 12.35374,
+   "tb31_measured_k": 12.62364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.933141,
+   "tb23_full_k": 15.56349,
+   "tb23_measured_k": 14.9675,
+   "tb31_full_k": 12.45137,
+   "tb31_measured_k": 12.43
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.313426,
+   "tb23_full_k": 17.56997,
+   "tb23_measured_k": 16.61,
+   "tb31_full_k": 13.01925,
+   "tb31_measured_k": 12.79583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.82659,
+   "tb23_full_k": 22.40107,
+   "tb23_measured_k": 21.50167,
+   "tb31_full_k": 15.06478,
+   "tb31_measured_k": 14.8225
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.388526,
+   "tb23_full_k": 13.32854,
+   "tb23_measured_k": 12.51909,
+   "tb31_full_k": 11.86773,
+   "tb31_measured_k": 11.21636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.813893,
+   "tb23_full_k": 15.33496,
+   "tb23_measured_k": 14.77833,
+   "tb31_full_k": 12.6761,
+   "tb31_measured_k": 12.43167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.697983,
+   "tb23_full_k": 13.6907,
+   "tb23_measured_k": 12.57091,
+   "tb31_full_k": 11.70869,
+   "tb31_measured_k": 10.92727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 4.930923,
+   "tb23_full_k": 14.1034,
+   "tb23_measured_k": 13.17833,
+   "tb31_full_k": 11.91885,
+   "tb31_measured_k": 11.33083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.081267,
+   "tb23_full_k": 17.15063,
+   "tb23_measured_k": 16.44,
+   "tb31_full_k": 12.76772,
+   "tb31_measured_k": 12.45083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.284657,
+   "tb23_full_k": 18.87429,
+   "tb23_measured_k": 17.93636,
+   "tb31_full_k": 13.35569,
+   "tb31_measured_k": 13.04364
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.492325,
+   "tb23_full_k": 19.0937,
+   "tb23_measured_k": 18.15091,
+   "tb31_full_k": 13.51378,
+   "tb31_measured_k": 13.00091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.364037,
+   "tb23_full_k": 20.28634,
+   "tb23_measured_k": 18.95,
+   "tb31_full_k": 13.7833,
+   "tb31_measured_k": 13.2475
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 6.828563,
+   "tb23_full_k": 16.8342,
+   "tb23_measured_k": 16.35167,
+   "tb31_full_k": 12.91208,
+   "tb31_measured_k": 12.61083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.076262,
+   "tb23_full_k": 17.14434,
+   "tb23_measured_k": 16.32,
+   "tb31_full_k": 13.16999,
+   "tb31_measured_k": 12.62667
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.02754,
+   "tb23_full_k": 17.14931,
+   "tb23_measured_k": 16.39182,
+   "tb31_full_k": 13.13513,
+   "tb31_measured_k": 12.71273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.548146,
+   "tb23_full_k": 14.96389,
+   "tb23_measured_k": 14.28182,
+   "tb31_full_k": 12.26288,
+   "tb31_measured_k": 11.55273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.982443,
+   "tb23_full_k": 19.65053,
+   "tb23_measured_k": 19.08636,
+   "tb31_full_k": 13.49497,
+   "tb31_measured_k": 13.22636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 6.631813,
+   "tb23_full_k": 16.29089,
+   "tb23_measured_k": 15.415,
+   "tb31_full_k": 12.76754,
+   "tb31_measured_k": 11.92417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.06456,
+   "tb23_full_k": 19.6617,
+   "tb23_measured_k": 18.9425,
+   "tb31_full_k": 13.80878,
+   "tb31_measured_k": 13.45583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.375562,
+   "tb23_full_k": 17.39366,
+   "tb23_measured_k": 16.50909,
+   "tb31_full_k": 13.02259,
+   "tb31_measured_k": 12.30545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.56778,
+   "tb23_full_k": 23.30804,
+   "tb23_measured_k": 22.46455,
+   "tb31_full_k": 15.00594,
+   "tb31_measured_k": 14.44818
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.61466,
+   "tb23_full_k": 30.54405,
+   "tb23_measured_k": 30.96364,
+   "tb31_full_k": 16.93411,
+   "tb31_measured_k": 17.01727
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.898735,
+   "tb23_full_k": 21.12491,
+   "tb23_measured_k": 20.18909,
+   "tb31_full_k": 13.9057,
+   "tb31_measured_k": 13.66909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 6.378749,
+   "tb23_full_k": 16.1979,
+   "tb23_measured_k": 15.24818,
+   "tb31_full_k": 12.29828,
+   "tb31_measured_k": 11.84818
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.017181,
+   "tb23_full_k": 17.10282,
+   "tb23_measured_k": 16.04583,
+   "tb31_full_k": 12.57813,
+   "tb31_measured_k": 12.38417
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 6.576458,
+   "tb23_full_k": 16.37368,
+   "tb23_measured_k": 15.22727,
+   "tb31_full_k": 12.28388,
+   "tb31_measured_k": 11.70909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.501772,
+   "tb23_full_k": 14.90258,
+   "tb23_measured_k": 14.03364,
+   "tb31_full_k": 12.21385,
+   "tb31_measured_k": 11.67091
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.900294,
+   "tb23_full_k": 15.41121,
+   "tb23_measured_k": 14.61273,
+   "tb31_full_k": 12.30157,
+   "tb31_measured_k": 11.92
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.120576,
+   "tb23_full_k": 18.51442,
+   "tb23_measured_k": 17.55455,
+   "tb31_full_k": 13.19083,
+   "tb31_measured_k": 12.85273
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 7.014448,
+   "tb23_full_k": 16.94382,
+   "tb23_measured_k": 15.86167,
+   "tb31_full_k": 12.50081,
+   "tb31_measured_k": 12.19833
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.81319,
+   "tb23_full_k": 24.92162,
+   "tb23_measured_k": 24.13167,
+   "tb31_full_k": 14.55789,
+   "tb31_measured_k": 14.55083
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 21.76068,
+   "tb23_full_k": 36.88625,
+   "tb23_measured_k": 34.82,
+   "tb31_full_k": 20.57073,
+   "tb31_measured_k": 19.99909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 19.31889,
+   "tb23_full_k": 33.58389,
+   "tb23_measured_k": 32.99636,
+   "tb31_full_k": 19.36573,
+   "tb31_measured_k": 19.46545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 14.82562,
+   "tb23_full_k": 27.57239,
+   "tb23_measured_k": 27.28917,
+   "tb31_full_k": 17.54019,
+   "tb31_measured_k": 17.18
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.92123,
+   "tb23_full_k": 22.34413,
+   "tb23_measured_k": 21.41,
+   "tb31_full_k": 15.22683,
+   "tb31_measured_k": 15.15545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.351086,
+   "tb23_full_k": 14.66102,
+   "tb23_measured_k": 14.30083,
+   "tb31_full_k": 12.58109,
+   "tb31_measured_k": 12.48333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.861825,
+   "tb23_full_k": 19.33566,
+   "tb23_measured_k": 18.945,
+   "tb31_full_k": 14.17959,
+   "tb31_measured_k": 13.47167
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 5.761071,
+   "tb23_full_k": 15.17586,
+   "tb23_measured_k": 14.5175,
+   "tb31_full_k": 12.52424,
+   "tb31_measured_k": 12.2275
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.799,
+   "tb23_full_k": 23.62199,
+   "tb23_measured_k": 22.80727,
+   "tb31_full_k": 15.2098,
+   "tb31_measured_k": 14.83
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.389317,
+   "tb23_full_k": 19.01946,
+   "tb23_measured_k": 18.53083,
+   "tb31_full_k": 13.65235,
+   "tb31_measured_k": 13.32583
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.47934,
+   "tb23_full_k": 24.43525,
+   "tb23_measured_k": 23.97364,
+   "tb31_full_k": 16.27369,
+   "tb31_measured_k": 16.16909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.835053,
+   "tb23_full_k": 19.36849,
+   "tb23_measured_k": 17.74333,
+   "tb31_full_k": 14.03489,
+   "tb31_measured_k": 13.52
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.48998,
+   "tb23_full_k": 21.67328,
+   "tb23_measured_k": 20.82364,
+   "tb31_full_k": 14.45817,
+   "tb31_measured_k": 14.01636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.99268,
+   "tb23_full_k": 23.7821,
+   "tb23_measured_k": 23.11545,
+   "tb31_full_k": 14.94184,
+   "tb31_measured_k": 14.93545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 15.01707,
+   "tb23_full_k": 27.97611,
+   "tb23_measured_k": 27.40667,
+   "tb31_full_k": 16.58913,
+   "tb31_measured_k": 16.5025
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 13.3614,
+   "tb23_full_k": 25.96308,
+   "tb23_measured_k": 24.6975,
+   "tb31_full_k": 15.37274,
+   "tb31_measured_k": 15.32
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.85236,
+   "tb23_full_k": 25.22317,
+   "tb23_measured_k": 24.31727,
+   "tb31_full_k": 15.15634,
+   "tb31_measured_k": 15.16636
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.41144,
+   "tb23_full_k": 23.17884,
+   "tb23_measured_k": 22.09818,
+   "tb31_full_k": 14.4686,
+   "tb31_measured_k": 14.19909
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.40738,
+   "tb23_full_k": 24.49891,
+   "tb23_measured_k": 23.65636,
+   "tb31_full_k": 15.09087,
+   "tb31_measured_k": 15.04455
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.07273,
+   "tb23_full_k": 24.06748,
+   "tb23_measured_k": 23.26455,
+   "tb31_full_k": 15.18206,
+   "tb31_measured_k": 15.3
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 10.34776,
+   "tb23_full_k": 21.69901,
+   "tb23_measured_k": 20.724,
+   "tb31_full_k": 14.45322,
+   "tb31_measured_k": 14.208
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 16.70372,
+   "tb23_full_k": 30.11987,
+   "tb23_measured_k": 28.91,
+   "tb31_full_k": 17.49165,
+   "tb31_measured_k": 17.49
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 12.8527,
+   "tb23_full_k": 24.79487,
+   "tb23_measured_k": 23.4625,
+   "tb31_full_k": 16.3277,
+   "tb31_measured_k": 16.16333
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.869703,
+   "tb23_full_k": 20.87622,
+   "tb23_measured_k": 19.765,
+   "tb31_full_k": 14.71794,
+   "tb31_measured_k": 14.34
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 8.994948,
+   "tb23_full_k": 19.67497,
+   "tb23_measured_k": 18.52182,
+   "tb31_full_k": 14.35051,
+   "tb31_measured_k": 14.00545
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 11.47252,
+   "tb23_full_k": 23.10575,
+   "tb23_measured_k": 22.205,
+   "tb31_full_k": 15.65795,
+   "tb31_measured_k": 15.6675
+  },
+  {
+   "site": "epc",
+   "precipitable_water_mm": 9.870604,
+   "tb23_full_k": 20.9334,
+   "tb23_measured_k": 20.33364,
+   "tb31_full_k": 14.54586,
+   "tb31_measured_k": 14.29364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.34024,
+   "tb23_full_k": 21.1876,
+   "tb23_measured_k": 20.87182,
+   "tb31_full_k": 14.00521,
+   "tb31_measured_k": 14.15818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.42973,
+   "tb23_full_k": 25.51363,
+   "tb23_measured_k": 24.77727,
+   "tb31_full_k": 15.66091,
+   "tb31_measured_k": 15.55
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.936933,
+   "tb23_full_k": 11.00703,
+   "tb23_measured_k": 10.95,
+   "tb31_full_k": 11.19688,
+   "tb31_measured_k": 10.91545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.91144,
+   "tb23_full_k": 10.96868,
+   "tb23_measured_k": 10.83636,
+   "tb31_full_k": 11.00715,
+   "tb31_measured_k": 10.81
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.950221,
+   "tb23_full_k": 10.94616,
+   "tb23_measured_k": 11.07909,
+   "tb31_full_k": 10.92271,
+   "tb31_measured_k": 10.81909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.02554,
+   "tb23_full_k": 22.23099,
+   "tb23_measured_k": 22.03,
+   "tb31_full_k": 13.87797,
+   "tb31_measured_k": 13.86545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.19916,
+   "tb23_full_k": 36.23162,
+   "tb23_measured_k": 35.75364,
+   "tb31_full_k": 18.0112,
+   "tb31_measured_k": 18.03273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.759016,
+   "tb23_full_k": 14.84986,
+   "tb23_measured_k": 14.37545,
+   "tb31_full_k": 12.00302,
+   "tb31_measured_k": 11.79909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.751436,
+   "tb23_full_k": 14.95354,
+   "tb23_measured_k": 14.37273,
+   "tb31_full_k": 12.08396,
+   "tb31_measured_k": 12.18636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.354719,
+   "tb23_full_k": 17.21468,
+   "tb23_measured_k": 17.00167,
+   "tb31_full_k": 12.76997,
+   "tb31_measured_k": 12.63583
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.141392,
+   "tb23_full_k": 19.66327,
+   "tb23_measured_k": 20.11364,
+   "tb31_full_k": 13.29151,
+   "tb31_measured_k": 13.28455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.413958,
+   "tb23_full_k": 18.68121,
+   "tb23_measured_k": 18.79091,
+   "tb31_full_k": 13.06247,
+   "tb31_measured_k": 13.45818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.285372,
+   "tb23_full_k": 14.21774,
+   "tb23_measured_k": 13.96364,
+   "tb31_full_k": 11.74604,
+   "tb31_measured_k": 11.57545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.854641,
+   "tb23_full_k": 17.73328,
+   "tb23_measured_k": 17.34909,
+   "tb31_full_k": 12.53036,
+   "tb31_measured_k": 12.89727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.14818,
+   "tb23_full_k": 16.85392,
+   "tb23_measured_k": 16.45,
+   "tb31_full_k": 12.32271,
+   "tb31_measured_k": 12.329
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.920887,
+   "tb23_full_k": 17.8827,
+   "tb23_measured_k": 17.74545,
+   "tb31_full_k": 12.64089,
+   "tb31_measured_k": 12.72
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.225595,
+   "tb23_full_k": 19.69049,
+   "tb23_measured_k": 18.98818,
+   "tb31_full_k": 13.31248,
+   "tb31_measured_k": 13.14273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.18848,
+   "tb23_full_k": 21.05356,
+   "tb23_measured_k": 20.64818,
+   "tb31_full_k": 13.69977,
+   "tb31_measured_k": 13.69364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.33167,
+   "tb23_full_k": 23.94506,
+   "tb23_measured_k": 23.53636,
+   "tb31_full_k": 15.21275,
+   "tb31_measured_k": 15.04909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.48793,
+   "tb23_full_k": 21.59533,
+   "tb23_measured_k": 21.29,
+   "tb31_full_k": 14.11317,
+   "tb31_measured_k": 14.22182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.629496,
+   "tb23_full_k": 20.54832,
+   "tb23_measured_k": 20.216,
+   "tb31_full_k": 13.67828,
+   "tb31_measured_k": 13.709
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.8232,
+   "tb23_full_k": 23.56213,
+   "tb23_measured_k": 23.93727,
+   "tb31_full_k": 14.71083,
+   "tb31_measured_k": 14.75909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.43375,
+   "tb23_full_k": 21.27483,
+   "tb23_measured_k": 21.02909,
+   "tb31_full_k": 13.94016,
+   "tb31_measured_k": 13.95818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.3897,
+   "tb23_full_k": 21.19636,
+   "tb23_measured_k": 20.99091,
+   "tb31_full_k": 14.55953,
+   "tb31_measured_k": 14.53455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.234658,
+   "tb23_full_k": 16.78838,
+   "tb23_measured_k": 16.6225,
+   "tb31_full_k": 12.6944,
+   "tb31_measured_k": 12.49917
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.178372,
+   "tb23_full_k": 19.55071,
+   "tb23_measured_k": 19.17091,
+   "tb31_full_k": 13.48438,
+   "tb31_measured_k": 13.18
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.06881,
+   "tb23_full_k": 34.51787,
+   "tb23_measured_k": 33.67091,
+   "tb31_full_k": 18.39204,
+   "tb31_measured_k": 18.22273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.145601,
+   "tb23_full_k": 19.589,
+   "tb23_measured_k": 19.85273,
+   "tb31_full_k": 13.60208,
+   "tb31_measured_k": 14.28818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.41471,
+   "tb23_full_k": 21.35298,
+   "tb23_measured_k": 20.90091,
+   "tb31_full_k": 14.45877,
+   "tb31_measured_k": 14.47455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.31572,
+   "tb23_full_k": 23.96743,
+   "tb23_measured_k": 23.493,
+   "tb31_full_k": 15.25004,
+   "tb31_measured_k": 15.252
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.59229,
+   "tb23_full_k": 32.70056,
+   "tb23_measured_k": 32.51545,
+   "tb31_full_k": 17.68354,
+   "tb31_measured_k": 17.40545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.198413,
+   "tb23_full_k": 14.0226,
+   "tb23_measured_k": 13.88909,
+   "tb31_full_k": 11.89464,
+   "tb31_measured_k": 11.87
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.254572,
+   "tb23_full_k": 15.52487,
+   "tb23_measured_k": 14.90727,
+   "tb31_full_k": 12.36263,
+   "tb31_measured_k": 12.38091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.728767,
+   "tb23_full_k": 13.45806,
+   "tb23_measured_k": 13.38,
+   "tb31_full_k": 11.77885,
+   "tb31_measured_k": 11.66909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.931118,
+   "tb23_full_k": 10.99242,
+   "tb23_measured_k": 10.306,
+   "tb31_full_k": 11.24838,
+   "tb31_measured_k": 10.823
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.84917,
+   "tb23_full_k": 10.91457,
+   "tb23_measured_k": 10.61917,
+   "tb31_full_k": 11.22701,
+   "tb31_measured_k": 10.8575
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.496163,
+   "tb23_full_k": 10.4021,
+   "tb23_measured_k": 10.13909,
+   "tb31_full_k": 10.84234,
+   "tb31_measured_k": 10.42182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.274236,
+   "tb23_full_k": 15.65852,
+   "tb23_measured_k": 15.65091,
+   "tb31_full_k": 12.41786,
+   "tb31_measured_k": 12.52091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.32452,
+   "tb23_full_k": 37.67885,
+   "tb23_measured_k": 37.80818,
+   "tb31_full_k": 19.39619,
+   "tb31_measured_k": 19.41727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.58598,
+   "tb23_full_k": 35.55656,
+   "tb23_measured_k": 35.35818,
+   "tb31_full_k": 18.62623,
+   "tb31_measured_k": 18.42364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.37059,
+   "tb23_full_k": 21.18898,
+   "tb23_measured_k": 21.21091,
+   "tb31_full_k": 14.32393,
+   "tb31_measured_k": 14.52545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.765362,
+   "tb23_full_k": 16.29028,
+   "tb23_measured_k": 16.03818,
+   "tb31_full_k": 12.49045,
+   "tb31_measured_k": 12.77364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.089278,
+   "tb23_full_k": 19.44023,
+   "tb23_measured_k": 19.85636,
+   "tb31_full_k": 13.5279,
+   "tb31_measured_k": 13.90545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.179969,
+   "tb23_full_k": 19.49032,
+   "tb23_measured_k": 19.38636,
+   "tb31_full_k": 13.53447,
+   "tb31_measured_k": 13.34545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.387953,
+   "tb23_full_k": 18.59161,
+   "tb23_measured_k": 18.63667,
+   "tb31_full_k": 13.36509,
+   "tb31_measured_k": 13.41833
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.593067,
+   "tb23_full_k": 14.64598,
+   "tb23_measured_k": 14.5175,
+   "tb31_full_k": 12.45016,
+   "tb31_measured_k": 12.25333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.437448,
+   "tb23_full_k": 18.64616,
+   "tb23_measured_k": 18.36273,
+   "tb31_full_k": 13.10117,
+   "tb31_measured_k": 13.15727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.20323,
+   "tb23_full_k": 25.43862,
+   "tb23_measured_k": 25.49273,
+   "tb31_full_k": 15.642,
+   "tb31_measured_k": 15.72273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.050636,
+   "tb23_full_k": 13.94653,
+   "tb23_measured_k": 14.23909,
+   "tb31_full_k": 11.40803,
+   "tb31_measured_k": 11.70545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.277594,
+   "tb23_full_k": 17.07904,
+   "tb23_measured_k": 16.96833,
+   "tb31_full_k": 12.69224,
+   "tb31_measured_k": 13.0025
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.12833,
+   "tb23_full_k": 15.47007,
+   "tb23_measured_k": 15.05636,
+   "tb31_full_k": 12.24526,
+   "tb31_measured_k": 11.89273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.04293,
+   "tb23_full_k": 21.01892,
+   "tb23_measured_k": 20.72083,
+   "tb31_full_k": 13.67338,
+   "tb31_measured_k": 13.64417
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.279969,
+   "tb23_full_k": 14.17928,
+   "tb23_measured_k": 13.96667,
+   "tb31_full_k": 12.00367,
+   "tb31_measured_k": 11.9625
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.468517,
+   "tb23_full_k": 14.44934,
+   "tb23_measured_k": 14.37727,
+   "tb31_full_k": 11.84579,
+   "tb31_measured_k": 12.03636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.52298,
+   "tb23_full_k": 16.06397,
+   "tb23_measured_k": 16.24818,
+   "tb31_full_k": 12.41627,
+   "tb31_measured_k": 12.34
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.848728,
+   "tb23_full_k": 13.7196,
+   "tb23_measured_k": 13.7625,
+   "tb31_full_k": 11.81416,
+   "tb31_measured_k": 12.0375
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.75831,
+   "tb23_full_k": 13.61331,
+   "tb23_measured_k": 13.80417,
+   "tb31_full_k": 11.57096,
+   "tb31_measured_k": 11.5075
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.736427,
+   "tb23_full_k": 16.36657,
+   "tb23_measured_k": 16.53273,
+   "tb31_full_k": 12.30395,
+   "tb31_measured_k": 12.50545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.449263,
+   "tb23_full_k": 17.47259,
+   "tb23_measured_k": 17.63333,
+   "tb31_full_k": 12.6656,
+   "tb31_measured_k": 12.82583
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.321278,
+   "tb23_full_k": 18.62635,
+   "tb23_measured_k": 18.46727,
+   "tb31_full_k": 13.09744,
+   "tb31_measured_k": 13.01455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.01621,
+   "tb23_full_k": 22.31532,
+   "tb23_measured_k": 22.12182,
+   "tb31_full_k": 14.28178,
+   "tb31_measured_k": 14.14636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.5562,
+   "tb23_full_k": 34.16394,
+   "tb23_measured_k": 33.75636,
+   "tb31_full_k": 18.79581,
+   "tb31_measured_k": 18.81364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.02666,
+   "tb23_full_k": 22.43077,
+   "tb23_measured_k": 22.38636,
+   "tb31_full_k": 14.88421,
+   "tb31_measured_k": 14.93727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.016442,
+   "tb23_full_k": 18.29821,
+   "tb23_measured_k": 18.61455,
+   "tb31_full_k": 13.0705,
+   "tb31_measured_k": 13.41909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.30314,
+   "tb23_full_k": 22.8728,
+   "tb23_measured_k": 22.22636,
+   "tb31_full_k": 14.68078,
+   "tb31_measured_k": 14.37
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.30839,
+   "tb23_full_k": 37.94082,
+   "tb23_measured_k": 37.70545,
+   "tb31_full_k": 19.29135,
+   "tb31_measured_k": 19.26727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.979493,
+   "tb23_full_k": 16.60246,
+   "tb23_measured_k": 16.35273,
+   "tb31_full_k": 12.85693,
+   "tb31_measured_k": 12.76182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.569877,
+   "tb23_full_k": 14.73061,
+   "tb23_measured_k": 14.48818,
+   "tb31_full_k": 11.9153,
+   "tb31_measured_k": 11.80818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.811561,
+   "tb23_full_k": 15.07902,
+   "tb23_measured_k": 15.00636,
+   "tb31_full_k": 11.98199,
+   "tb31_measured_k": 12.05727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.64444,
+   "tb23_full_k": 24.73464,
+   "tb23_measured_k": 24.41727,
+   "tb31_full_k": 14.97342,
+   "tb31_measured_k": 14.79182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.62254,
+   "tb23_full_k": 33.05799,
+   "tb23_measured_k": 32.74091,
+   "tb31_full_k": 17.63604,
+   "tb31_measured_k": 17.71
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.67735,
+   "tb23_full_k": 24.70167,
+   "tb23_measured_k": 24.45833,
+   "tb31_full_k": 15.17305,
+   "tb31_measured_k": 15.15
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.11019,
+   "tb23_full_k": 16.85495,
+   "tb23_measured_k": 17.13,
+   "tb31_full_k": 12.39693,
+   "tb31_measured_k": 12.49455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.102648,
+   "tb23_full_k": 16.80312,
+   "tb23_measured_k": 16.514,
+   "tb31_full_k": 12.38381,
+   "tb31_measured_k": 12.574
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.017116,
+   "tb23_full_k": 16.72133,
+   "tb23_measured_k": 16.67167,
+   "tb31_full_k": 12.73766,
+   "tb31_measured_k": 12.6
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.20353,
+   "tb23_full_k": 22.24621,
+   "tb23_measured_k": 21.96364,
+   "tb31_full_k": 14.30307,
+   "tb31_measured_k": 14.36364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.865402,
+   "tb23_full_k": 20.55538,
+   "tb23_measured_k": 20.28,
+   "tb31_full_k": 13.89461,
+   "tb31_measured_k": 13.87091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 16.12758,
+   "tb23_full_k": 29.31774,
+   "tb23_measured_k": 29.53333,
+   "tb31_full_k": 16.29343,
+   "tb31_measured_k": 16.63167
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.66662,
+   "tb23_full_k": 21.7689,
+   "tb23_measured_k": 21.81455,
+   "tb31_full_k": 13.72901,
+   "tb31_measured_k": 14.02455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.19823,
+   "tb23_full_k": 22.94937,
+   "tb23_measured_k": 23.28,
+   "tb31_full_k": 13.94429,
+   "tb31_measured_k": 14.65091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 23.3964,
+   "tb23_full_k": 39.81464,
+   "tb23_measured_k": 38.6825,
+   "tb31_full_k": 20.5654,
+   "tb31_measured_k": 20.36583
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 28.47709,
+   "tb23_full_k": 46.21664,
+   "tb23_measured_k": 45.50182,
+   "tb31_full_k": 22.81825,
+   "tb31_measured_k": 22.82545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.04729,
+   "tb23_full_k": 37.65461,
+   "tb23_measured_k": 37.18727,
+   "tb31_full_k": 20.12318,
+   "tb31_measured_k": 20.22455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.78627,
+   "tb23_full_k": 23.303,
+   "tb23_measured_k": 23.01,
+   "tb31_full_k": 14.98634,
+   "tb31_measured_k": 14.91455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.68878,
+   "tb23_full_k": 24.71948,
+   "tb23_measured_k": 24.31,
+   "tb31_full_k": 15.70674,
+   "tb31_measured_k": 15.76182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.68656,
+   "tb23_full_k": 23.28139,
+   "tb23_measured_k": 22.76917,
+   "tb31_full_k": 15.22928,
+   "tb31_measured_k": 15.035
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.05572,
+   "tb23_full_k": 46.7139,
+   "tb23_measured_k": 45.83545,
+   "tb31_full_k": 22.9967,
+   "tb31_measured_k": 22.96273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 31.66657,
+   "tb23_full_k": 50.1465,
+   "tb23_measured_k": 49.63455,
+   "tb31_full_k": 24.4471,
+   "tb31_measured_k": 24.74727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.94504,
+   "tb23_full_k": 47.84828,
+   "tb23_measured_k": 47.21545,
+   "tb31_full_k": 23.14386,
+   "tb31_measured_k": 23.16455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.33273,
+   "tb23_full_k": 47.22624,
+   "tb23_measured_k": 47.13636,
+   "tb31_full_k": 23.00768,
+   "tb31_measured_k": 23.45182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.60415,
+   "tb23_full_k": 51.97669,
+   "tb23_measured_k": 51.48917,
+   "tb31_full_k": 25.07399,
+   "tb31_measured_k": 25.15333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 25.77067,
+   "tb23_full_k": 42.72659,
+   "tb23_measured_k": 42.56091,
+   "tb31_full_k": 21.42859,
+   "tb31_measured_k": 21.46455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 31.3047,
+   "tb23_full_k": 50.21643,
+   "tb23_measured_k": 49.69727,
+   "tb31_full_k": 24.2941,
+   "tb31_measured_k": 24.30727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.40582,
+   "tb23_full_k": 47.76461,
+   "tb23_measured_k": 46.63091,
+   "tb31_full_k": 23.49641,
+   "tb31_measured_k": 23.54727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 31.52233,
+   "tb23_full_k": 50.52464,
+   "tb23_measured_k": 49.95545,
+   "tb31_full_k": 24.10696,
+   "tb31_measured_k": 24.03
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.77475,
+   "tb23_full_k": 37.52258,
+   "tb23_measured_k": 36.68,
+   "tb31_full_k": 19.8465,
+   "tb31_measured_k": 19.49091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.11793,
+   "tb23_full_k": 38.00486,
+   "tb23_measured_k": 36.9975,
+   "tb31_full_k": 20.18022,
+   "tb31_measured_k": 19.94833
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 28.07557,
+   "tb23_full_k": 45.97162,
+   "tb23_measured_k": 45.36455,
+   "tb31_full_k": 21.81636,
+   "tb31_measured_k": 21.76273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.62403,
+   "tb23_full_k": 34.97547,
+   "tb23_measured_k": 35.07,
+   "tb31_full_k": 18.49415,
+   "tb31_measured_k": 18.54545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.85416,
+   "tb23_full_k": 39.53566,
+   "tb23_measured_k": 38.74909,
+   "tb31_full_k": 19.7279,
+   "tb31_measured_k": 19.42455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.19881,
+   "tb23_full_k": 43.96693,
+   "tb23_measured_k": 43.43,
+   "tb31_full_k": 20.80406,
+   "tb31_measured_k": 20.64182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 37.48087,
+   "tb23_full_k": 58.69681,
+   "tb23_measured_k": 58.56364,
+   "tb31_full_k": 27.10495,
+   "tb31_measured_k": 27.46455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 37.59406,
+   "tb23_full_k": 58.42467,
+   "tb23_measured_k": 58.45917,
+   "tb31_full_k": 26.65561,
+   "tb31_measured_k": 26.63167
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 38.89919,
+   "tb23_full_k": 60.16546,
+   "tb23_measured_k": 60.40091,
+   "tb31_full_k": 27.97789,
+   "tb31_measured_k": 28.29091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 31.53014,
+   "tb23_full_k": 50.55215,
+   "tb23_measured_k": 50.24364,
+   "tb31_full_k": 23.8777,
+   "tb31_measured_k": 23.88545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.65965,
+   "tb23_full_k": 48.12328,
+   "tb23_measured_k": 46.71545,
+   "tb31_full_k": 23.53053,
+   "tb31_measured_k": 23.26091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 31.82116,
+   "tb23_full_k": 51.14584,
+   "tb23_measured_k": 51.20909,
+   "tb31_full_k": 24.4715,
+   "tb31_measured_k": 24.57636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 42.53824,
+   "tb23_full_k": 64.82454,
+   "tb23_measured_k": 63.92818,
+   "tb31_full_k": 30.26243,
+   "tb31_measured_k": 30.17909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 31.4162,
+   "tb23_full_k": 50.85152,
+   "tb23_measured_k": 50.26818,
+   "tb31_full_k": 22.82976,
+   "tb31_measured_k": 22.63545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 31.68417,
+   "tb23_full_k": 50.86869,
+   "tb23_measured_k": 50.25727,
+   "tb31_full_k": 24.45626,
+   "tb31_measured_k": 24.20273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.86703,
+   "tb23_full_k": 48.85735,
+   "tb23_measured_k": 48.335,
+   "tb31_full_k": 23.56185,
+   "tb31_measured_k": 23.373
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 34.66924,
+   "tb23_full_k": 55.03881,
+   "tb23_measured_k": 55.02455,
+   "tb31_full_k": 24.55763,
+   "tb31_measured_k": 24.39
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.40538,
+   "tb23_full_k": 52.18343,
+   "tb23_measured_k": 51.60167,
+   "tb31_full_k": 23.39876,
+   "tb31_measured_k": 23.2975
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 37.05436,
+   "tb23_full_k": 57.87257,
+   "tb23_measured_k": 56.94182,
+   "tb31_full_k": 25.51069,
+   "tb31_measured_k": 25.20091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 38.59751,
+   "tb23_full_k": 60.09886,
+   "tb23_measured_k": 59.64546,
+   "tb31_full_k": 26.49213,
+   "tb31_measured_k": 26.65
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 38.17821,
+   "tb23_full_k": 59.59862,
+   "tb23_measured_k": 59.48636,
+   "tb31_full_k": 26.75607,
+   "tb31_measured_k": 26.62273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 35.9624,
+   "tb23_full_k": 56.60635,
+   "tb23_measured_k": 56.20833,
+   "tb31_full_k": 25.7677,
+   "tb31_measured_k": 25.52333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 34.69767,
+   "tb23_full_k": 54.87377,
+   "tb23_measured_k": 54.57182,
+   "tb31_full_k": 25.4538,
+   "tb31_measured_k": 25.18182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 36.10545,
+   "tb23_full_k": 56.82627,
+   "tb23_measured_k": 56.50083,
+   "tb31_full_k": 26.03951,
+   "tb31_measured_k": 26.00833
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 37.64031,
+   "tb23_full_k": 58.95114,
+   "tb23_measured_k": 58.16273,
+   "tb31_full_k": 26.90518,
+   "tb31_measured_k": 26.60727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 39.2402,
+   "tb23_full_k": 60.56809,
+   "tb23_measured_k": 59.48133,
+   "tb31_full_k": 27.51817,
+   "tb31_measured_k": 27.25667
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 45.00278,
+   "tb23_full_k": 67.9398,
+   "tb23_measured_k": 67.12636,
+   "tb31_full_k": 29.84858,
+   "tb31_measured_k": 30.03182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 30.21332,
+   "tb23_full_k": 49.35253,
+   "tb23_measured_k": 49.58364,
+   "tb31_full_k": 24.1861,
+   "tb31_measured_k": 23.99182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.51148,
+   "tb23_full_k": 44.52267,
+   "tb23_measured_k": 43.85818,
+   "tb31_full_k": 21.86462,
+   "tb31_measured_k": 21.54182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 33.03453,
+   "tb23_full_k": 52.84586,
+   "tb23_measured_k": 51.95583,
+   "tb31_full_k": 24.41746,
+   "tb31_measured_k": 24.29917
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.40939,
+   "tb23_full_k": 48.49245,
+   "tb23_measured_k": 47.63909,
+   "tb31_full_k": 23.91819,
+   "tb31_measured_k": 23.75909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 38.69318,
+   "tb23_full_k": 60.30465,
+   "tb23_measured_k": 60.11364,
+   "tb31_full_k": 28.24895,
+   "tb31_measured_k": 28.56
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.67601,
+   "tb23_full_k": 52.62782,
+   "tb23_measured_k": 52.66182,
+   "tb31_full_k": 25.34261,
+   "tb31_measured_k": 25.48818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 38.89207,
+   "tb23_full_k": 60.57553,
+   "tb23_measured_k": 60.067,
+   "tb31_full_k": 28.69913,
+   "tb31_measured_k": 28.622
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 36.85715,
+   "tb23_full_k": 57.98399,
+   "tb23_measured_k": 58.42,
+   "tb31_full_k": 27.06453,
+   "tb31_measured_k": 27.26455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 37.39921,
+   "tb23_full_k": 58.78357,
+   "tb23_measured_k": 58.02545,
+   "tb31_full_k": 27.36259,
+   "tb31_measured_k": 27.30455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 37.52768,
+   "tb23_full_k": 58.80111,
+   "tb23_measured_k": 58.73583,
+   "tb31_full_k": 27.37412,
+   "tb31_measured_k": 27.55
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 38.64873,
+   "tb23_full_k": 60.34083,
+   "tb23_measured_k": 61.22909,
+   "tb31_full_k": 28.051,
+   "tb31_measured_k": 28.73636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 40.03421,
+   "tb23_full_k": 62.234,
+   "tb23_measured_k": 63.04091,
+   "tb31_full_k": 27.28808,
+   "tb31_measured_k": 27.90818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 41.67259,
+   "tb23_full_k": 64.20885,
+   "tb23_measured_k": 65.52933,
+   "tb31_full_k": 28.4904,
+   "tb31_measured_k": 29.38333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 24.15585,
+   "tb23_full_k": 40.99954,
+   "tb23_measured_k": 40.84417,
+   "tb31_full_k": 20.8179,
+   "tb31_measured_k": 20.90833
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 24.61872,
+   "tb23_full_k": 41.35097,
+   "tb23_measured_k": 41.02636,
+   "tb31_full_k": 21.60351,
+   "tb31_measured_k": 21.81182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 23.91978,
+   "tb23_full_k": 40.3133,
+   "tb23_measured_k": 40.3,
+   "tb31_full_k": 20.97362,
+   "tb31_measured_k": 21.35909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 34.30074,
+   "tb23_full_k": 53.93848,
+   "tb23_measured_k": 54.57273,
+   "tb31_full_k": 25.2056,
+   "tb31_measured_k": 25.63818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 27.5857,
+   "tb23_full_k": 45.59562,
+   "tb23_measured_k": 45.40545,
+   "tb31_full_k": 22.82693,
+   "tb31_measured_k": 22.85364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.58599,
+   "tb23_full_k": 48.14392,
+   "tb23_measured_k": 47.60909,
+   "tb31_full_k": 23.63515,
+   "tb31_measured_k": 23.48273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 27.62349,
+   "tb23_full_k": 45.50499,
+   "tb23_measured_k": 44.67182,
+   "tb31_full_k": 22.84612,
+   "tb31_measured_k": 22.70545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.64665,
+   "tb23_full_k": 37.76103,
+   "tb23_measured_k": 36.80273,
+   "tb31_full_k": 20.01116,
+   "tb31_measured_k": 20.04545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.55145,
+   "tb23_full_k": 38.89088,
+   "tb23_measured_k": 38.61364,
+   "tb31_full_k": 20.83136,
+   "tb31_measured_k": 20.52091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.81761,
+   "tb23_full_k": 36.501,
+   "tb23_measured_k": 36.3,
+   "tb31_full_k": 19.85552,
+   "tb31_measured_k": 19.72727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.7129,
+   "tb23_full_k": 35.21832,
+   "tb23_measured_k": 35.21636,
+   "tb31_full_k": 19.07435,
+   "tb31_measured_k": 19.38273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.36685,
+   "tb23_full_k": 33.16435,
+   "tb23_measured_k": 32.22091,
+   "tb31_full_k": 18.5726,
+   "tb31_measured_k": 18.29455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.42396,
+   "tb23_full_k": 33.28376,
+   "tb23_measured_k": 32.60364,
+   "tb31_full_k": 18.64449,
+   "tb31_measured_k": 18.45182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.06315,
+   "tb23_full_k": 31.35846,
+   "tb23_measured_k": 31.23,
+   "tb31_full_k": 17.8592,
+   "tb31_measured_k": 18.02545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.36914,
+   "tb23_full_k": 31.76124,
+   "tb23_measured_k": 31.19273,
+   "tb31_full_k": 18.00827,
+   "tb31_measured_k": 17.96273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.78305,
+   "tb23_full_k": 32.41182,
+   "tb23_measured_k": 32.11818,
+   "tb31_full_k": 18.18393,
+   "tb31_measured_k": 18.26364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.83454,
+   "tb23_full_k": 29.71862,
+   "tb23_measured_k": 29.84182,
+   "tb31_full_k": 17.03209,
+   "tb31_measured_k": 17.13818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.60131,
+   "tb23_full_k": 37.45138,
+   "tb23_measured_k": 37.58583,
+   "tb31_full_k": 19.62104,
+   "tb31_measured_k": 19.75583
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 28.28867,
+   "tb23_full_k": 46.4644,
+   "tb23_measured_k": 45.44364,
+   "tb31_full_k": 22.05157,
+   "tb31_measured_k": 21.58636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.11994,
+   "tb23_full_k": 47.35427,
+   "tb23_measured_k": 46.51636,
+   "tb31_full_k": 22.3607,
+   "tb31_measured_k": 22.23182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.41788,
+   "tb23_full_k": 52.27628,
+   "tb23_measured_k": 51.526,
+   "tb31_full_k": 23.52429,
+   "tb31_measured_k": 23.536
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 35.68436,
+   "tb23_full_k": 56.58945,
+   "tb23_measured_k": 56.83636,
+   "tb31_full_k": 25.47064,
+   "tb31_measured_k": 25.85
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 23.66217,
+   "tb23_full_k": 40.56501,
+   "tb23_measured_k": 40.21909,
+   "tb31_full_k": 19.73798,
+   "tb31_measured_k": 19.76273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 23.71532,
+   "tb23_full_k": 40.50017,
+   "tb23_measured_k": 40.63636,
+   "tb31_full_k": 20.19621,
+   "tb31_measured_k": 20.20273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 23.17937,
+   "tb23_full_k": 39.61159,
+   "tb23_measured_k": 39.35273,
+   "tb31_full_k": 20.16214,
+   "tb31_measured_k": 20.13818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.37348,
+   "tb23_full_k": 38.68237,
+   "tb23_measured_k": 39.025,
+   "tb31_full_k": 19.12673,
+   "tb31_measured_k": 19.465
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.31696,
+   "tb23_full_k": 37.25126,
+   "tb23_measured_k": 37.24364,
+   "tb31_full_k": 18.63439,
+   "tb31_measured_k": 18.49455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 23.38059,
+   "tb23_full_k": 40.04574,
+   "tb23_measured_k": 39.78273,
+   "tb31_full_k": 19.73022,
+   "tb31_measured_k": 19.89273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 24.84673,
+   "tb23_full_k": 41.99593,
+   "tb23_measured_k": 41.42727,
+   "tb31_full_k": 20.57248,
+   "tb31_measured_k": 20.65455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.42241,
+   "tb23_full_k": 44.05137,
+   "tb23_measured_k": 43.77167,
+   "tb31_full_k": 21.44592,
+   "tb31_measured_k": 21.765
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.26881,
+   "tb23_full_k": 38.45105,
+   "tb23_measured_k": 37.81545,
+   "tb31_full_k": 20.00226,
+   "tb31_measured_k": 19.51545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.71196,
+   "tb23_full_k": 36.27477,
+   "tb23_measured_k": 36.40727,
+   "tb31_full_k": 19.32276,
+   "tb31_measured_k": 19.35364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.20335,
+   "tb23_full_k": 35.47781,
+   "tb23_measured_k": 35.09455,
+   "tb31_full_k": 18.85319,
+   "tb31_measured_k": 19.27091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.61281,
+   "tb23_full_k": 38.67319,
+   "tb23_measured_k": 37.65636,
+   "tb31_full_k": 19.4684,
+   "tb31_measured_k": 19.05
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.6393,
+   "tb23_full_k": 36.15309,
+   "tb23_measured_k": 36.58364,
+   "tb31_full_k": 17.93344,
+   "tb31_measured_k": 18.47364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.65527,
+   "tb23_full_k": 36.13748,
+   "tb23_measured_k": 36.27182,
+   "tb31_full_k": 18.15505,
+   "tb31_measured_k": 18.25
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.9624,
+   "tb23_full_k": 36.45821,
+   "tb23_measured_k": 36.28818,
+   "tb31_full_k": 18.33965,
+   "tb31_measured_k": 18.40364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.91511,
+   "tb23_full_k": 38.92741,
+   "tb23_measured_k": 39.11273,
+   "tb31_full_k": 19.32408,
+   "tb31_measured_k": 19.56909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 28.29101,
+   "tb23_full_k": 46.13075,
+   "tb23_measured_k": 45.98364,
+   "tb31_full_k": 21.35902,
+   "tb31_measured_k": 21.65455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 30.20483,
+   "tb23_full_k": 48.69673,
+   "tb23_measured_k": 47.61545,
+   "tb31_full_k": 22.54493,
+   "tb31_measured_k": 22.14545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.62803,
+   "tb23_full_k": 43.66107,
+   "tb23_measured_k": 43.0375,
+   "tb31_full_k": 22.49987,
+   "tb31_measured_k": 22.305
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 27.66307,
+   "tb23_full_k": 44.94329,
+   "tb23_measured_k": 44.43818,
+   "tb31_full_k": 22.63716,
+   "tb31_measured_k": 22.72091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 28.98302,
+   "tb23_full_k": 46.52205,
+   "tb23_measured_k": 46.45455,
+   "tb31_full_k": 23.07023,
+   "tb31_measured_k": 23.42091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.71047,
+   "tb23_full_k": 34.64884,
+   "tb23_measured_k": 34.30818,
+   "tb31_full_k": 19.10881,
+   "tb31_measured_k": 19.00727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.3366,
+   "tb23_full_k": 34.15063,
+   "tb23_measured_k": 34.00455,
+   "tb31_full_k": 18.88016,
+   "tb31_measured_k": 19.05
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.23635,
+   "tb23_full_k": 35.61677,
+   "tb23_measured_k": 34.52364,
+   "tb31_full_k": 19.20585,
+   "tb31_measured_k": 19.23455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.13225,
+   "tb23_full_k": 51.46114,
+   "tb23_measured_k": 51.55455,
+   "tb31_full_k": 23.96335,
+   "tb31_measured_k": 24.80909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 29.1871,
+   "tb23_full_k": 47.63124,
+   "tb23_measured_k": 46.43417,
+   "tb31_full_k": 22.70515,
+   "tb31_measured_k": 22.30167
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.82961,
+   "tb23_full_k": 52.25717,
+   "tb23_measured_k": 52.04909,
+   "tb31_full_k": 24.33347,
+   "tb31_measured_k": 24.18636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 36.12448,
+   "tb23_full_k": 56.27918,
+   "tb23_measured_k": 55.11909,
+   "tb31_full_k": 26.58146,
+   "tb31_measured_k": 26.43182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 35.12454,
+   "tb23_full_k": 54.96778,
+   "tb23_measured_k": 54.17455,
+   "tb31_full_k": 26.0527,
+   "tb31_measured_k": 25.86909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 35.80974,
+   "tb23_full_k": 55.88496,
+   "tb23_measured_k": 55.63091,
+   "tb31_full_k": 26.57813,
+   "tb31_measured_k": 26.57818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 41.6847,
+   "tb23_full_k": 63.79021,
+   "tb23_measured_k": 63.83769,
+   "tb31_full_k": 29.47978,
+   "tb31_measured_k": 29.82615
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.1516,
+   "tb23_full_k": 35.39548,
+   "tb23_measured_k": 35.51727,
+   "tb31_full_k": 18.79439,
+   "tb31_measured_k": 19.17727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.05626,
+   "tb23_full_k": 36.65892,
+   "tb23_measured_k": 36.457,
+   "tb31_full_k": 19.38718,
+   "tb31_measured_k": 19.398
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.53065,
+   "tb23_full_k": 34.50092,
+   "tb23_measured_k": 33.89545,
+   "tb31_full_k": 18.66132,
+   "tb31_measured_k": 19.07
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.6945,
+   "tb23_full_k": 33.54176,
+   "tb23_measured_k": 33.91182,
+   "tb31_full_k": 18.05705,
+   "tb31_measured_k": 18.15727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.52907,
+   "tb23_full_k": 31.87035,
+   "tb23_measured_k": 31.48545,
+   "tb31_full_k": 17.49369,
+   "tb31_measured_k": 17.52364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.36608,
+   "tb23_full_k": 34.28478,
+   "tb23_measured_k": 33.87545,
+   "tb31_full_k": 18.30941,
+   "tb31_measured_k": 18.13727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.51336,
+   "tb23_full_k": 33.09923,
+   "tb23_measured_k": 32.53,
+   "tb31_full_k": 17.83681,
+   "tb31_measured_k": 17.52333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.80515,
+   "tb23_full_k": 29.44074,
+   "tb23_measured_k": 28.93091,
+   "tb31_full_k": 16.02618,
+   "tb31_measured_k": 15.92727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 24.19207,
+   "tb23_full_k": 40.74157,
+   "tb23_measured_k": 40.27909,
+   "tb31_full_k": 19.78153,
+   "tb31_measured_k": 19.58091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.95875,
+   "tb23_full_k": 44.93353,
+   "tb23_measured_k": 44.48182,
+   "tb31_full_k": 21.56949,
+   "tb31_measured_k": 21.73
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 28.09141,
+   "tb23_full_k": 46.42325,
+   "tb23_measured_k": 46.39364,
+   "tb31_full_k": 22.49511,
+   "tb31_measured_k": 22.68273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 27.76495,
+   "tb23_full_k": 45.91767,
+   "tb23_measured_k": 45.30454,
+   "tb31_full_k": 22.43417,
+   "tb31_measured_k": 22.02545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 25.5672,
+   "tb23_full_k": 42.96865,
+   "tb23_measured_k": 42.80182,
+   "tb31_full_k": 21.46804,
+   "tb31_measured_k": 21.25
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 24.48085,
+   "tb23_full_k": 41.47365,
+   "tb23_measured_k": 40.99545,
+   "tb31_full_k": 20.94701,
+   "tb31_measured_k": 21.00636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 27.46002,
+   "tb23_full_k": 45.61311,
+   "tb23_measured_k": 44.59364,
+   "tb31_full_k": 22.45835,
+   "tb31_measured_k": 22.42091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 25.56143,
+   "tb23_full_k": 42.91323,
+   "tb23_measured_k": 43.29,
+   "tb31_full_k": 21.53099,
+   "tb31_measured_k": 21.48636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 27.9692,
+   "tb23_full_k": 46.10629,
+   "tb23_measured_k": 44.96182,
+   "tb31_full_k": 23.22782,
+   "tb31_measured_k": 22.86182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 33.54635,
+   "tb23_full_k": 53.29011,
+   "tb23_measured_k": 52.22583,
+   "tb31_full_k": 24.85364,
+   "tb31_measured_k": 24.57333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.83036,
+   "tb23_full_k": 52.33193,
+   "tb23_measured_k": 51.99818,
+   "tb31_full_k": 24.82509,
+   "tb31_measured_k": 24.85091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 32.53206,
+   "tb23_full_k": 51.9899,
+   "tb23_measured_k": 50.85,
+   "tb31_full_k": 25.06879,
+   "tb31_measured_k": 24.84636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 23.35577,
+   "tb23_full_k": 39.64053,
+   "tb23_measured_k": 39.749,
+   "tb31_full_k": 20.46059,
+   "tb31_measured_k": 20.52
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.07901,
+   "tb23_full_k": 33.78751,
+   "tb23_measured_k": 33.313,
+   "tb31_full_k": 18.39943,
+   "tb31_measured_k": 18.259
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 24.01022,
+   "tb23_full_k": 40.51888,
+   "tb23_measured_k": 39.62818,
+   "tb31_full_k": 20.48433,
+   "tb31_measured_k": 20.39364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 25.95874,
+   "tb23_full_k": 43.00438,
+   "tb23_measured_k": 42.69636,
+   "tb31_full_k": 21.45062,
+   "tb31_measured_k": 21.35455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 25.57656,
+   "tb23_full_k": 42.44213,
+   "tb23_measured_k": 42.42182,
+   "tb31_full_k": 21.11964,
+   "tb31_measured_k": 21.38364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.39811,
+   "tb23_full_k": 43.51256,
+   "tb23_measured_k": 42.83,
+   "tb31_full_k": 21.3882,
+   "tb31_measured_k": 21.53636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 28.40861,
+   "tb23_full_k": 46.21278,
+   "tb23_measured_k": 45.895,
+   "tb31_full_k": 22.63487,
+   "tb31_measured_k": 22.7275
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 30.82541,
+   "tb23_full_k": 49.71118,
+   "tb23_measured_k": 49.03545,
+   "tb31_full_k": 23.69972,
+   "tb31_measured_k": 23.70727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 30.96646,
+   "tb23_full_k": 49.76051,
+   "tb23_measured_k": 49.51667,
+   "tb31_full_k": 23.73743,
+   "tb31_measured_k": 23.83833
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 33.24623,
+   "tb23_full_k": 52.85946,
+   "tb23_measured_k": 52.26636,
+   "tb31_full_k": 25.25523,
+   "tb31_measured_k": 25.07545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.22058,
+   "tb23_full_k": 32.56533,
+   "tb23_measured_k": 32.37182,
+   "tb31_full_k": 17.85487,
+   "tb31_measured_k": 17.95364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.45164,
+   "tb23_full_k": 27.3087,
+   "tb23_measured_k": 26.75455,
+   "tb31_full_k": 15.59298,
+   "tb31_measured_k": 15.78545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.84295,
+   "tb23_full_k": 24.96248,
+   "tb23_measured_k": 24.08364,
+   "tb31_full_k": 14.98474,
+   "tb31_measured_k": 15.13455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.420352,
+   "tb23_full_k": 17.30159,
+   "tb23_measured_k": 16.87182,
+   "tb31_full_k": 12.80675,
+   "tb31_measured_k": 12.91273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.87029,
+   "tb23_full_k": 26.45234,
+   "tb23_measured_k": 26.14364,
+   "tb31_full_k": 15.57211,
+   "tb31_measured_k": 15.57727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.53319,
+   "tb23_full_k": 26.02443,
+   "tb23_measured_k": 25.75909,
+   "tb31_full_k": 15.44053,
+   "tb31_measured_k": 15.21182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.18087,
+   "tb23_full_k": 28.42581,
+   "tb23_measured_k": 28.03167,
+   "tb31_full_k": 16.20347,
+   "tb31_measured_k": 15.655
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.60631,
+   "tb23_full_k": 29.01359,
+   "tb23_measured_k": 28.28818,
+   "tb31_full_k": 16.25765,
+   "tb31_measured_k": 15.61545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.62314,
+   "tb23_full_k": 31.7441,
+   "tb23_measured_k": 31.30727,
+   "tb31_full_k": 17.33048,
+   "tb31_measured_k": 17.22
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.68137,
+   "tb23_full_k": 31.78551,
+   "tb23_measured_k": 31.36,
+   "tb31_full_k": 17.23053,
+   "tb31_measured_k": 16.995
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 16.24903,
+   "tb23_full_k": 29.88638,
+   "tb23_measured_k": 29.83455,
+   "tb31_full_k": 16.53694,
+   "tb31_measured_k": 17.11818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 16.35979,
+   "tb23_full_k": 30.03359,
+   "tb23_measured_k": 29.84182,
+   "tb31_full_k": 16.58897,
+   "tb31_measured_k": 16.04182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.58842,
+   "tb23_full_k": 31.69013,
+   "tb23_measured_k": 31.44818,
+   "tb31_full_k": 17.2823,
+   "tb31_measured_k": 17.04364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.1729,
+   "tb23_full_k": 36.66138,
+   "tb23_measured_k": 35.80727,
+   "tb31_full_k": 18.85813,
+   "tb31_measured_k": 18.73818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 19.83443,
+   "tb23_full_k": 34.86894,
+   "tb23_measured_k": 33.43364,
+   "tb31_full_k": 18.19447,
+   "tb31_measured_k": 17.41727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.11298,
+   "tb23_full_k": 36.68038,
+   "tb23_measured_k": 36.37273,
+   "tb31_full_k": 19.12528,
+   "tb31_measured_k": 19.07909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 22.11045,
+   "tb23_full_k": 37.9205,
+   "tb23_measured_k": 37.14909,
+   "tb31_full_k": 19.87692,
+   "tb31_measured_k": 19.41273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.28233,
+   "tb23_full_k": 35.3502,
+   "tb23_measured_k": 34.35455,
+   "tb31_full_k": 19.38672,
+   "tb31_measured_k": 19.07909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 27.78229,
+   "tb23_full_k": 45.45864,
+   "tb23_measured_k": 44.73909,
+   "tb31_full_k": 22.81857,
+   "tb31_measured_k": 22.46818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.7239,
+   "tb23_full_k": 44.18042,
+   "tb23_measured_k": 42.74909,
+   "tb31_full_k": 22.1853,
+   "tb31_measured_k": 21.56182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 16.07311,
+   "tb23_full_k": 29.28604,
+   "tb23_measured_k": 28.83273,
+   "tb31_full_k": 16.57886,
+   "tb31_measured_k": 16.16273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.09635,
+   "tb23_full_k": 23.75158,
+   "tb23_measured_k": 23.82167,
+   "tb31_full_k": 15.07229,
+   "tb31_measured_k": 15.395
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.73653,
+   "tb23_full_k": 21.83734,
+   "tb23_measured_k": 21.52818,
+   "tb31_full_k": 14.55384,
+   "tb31_measured_k": 14.91545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.98739,
+   "tb23_full_k": 22.13124,
+   "tb23_measured_k": 21.94545,
+   "tb31_full_k": 14.66603,
+   "tb31_measured_k": 14.78636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.94474,
+   "tb23_full_k": 23.4465,
+   "tb23_measured_k": 22.74455,
+   "tb31_full_k": 15.10629,
+   "tb31_measured_k": 14.96364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.24556,
+   "tb23_full_k": 21.08408,
+   "tb23_measured_k": 24.93364,
+   "tb31_full_k": 14.27159,
+   "tb31_measured_k": 15.47727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.01958,
+   "tb23_full_k": 22.25127,
+   "tb23_measured_k": 22.09909,
+   "tb31_full_k": 14.69313,
+   "tb31_measured_k": 15.00636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.35655,
+   "tb23_full_k": 21.30685,
+   "tb23_measured_k": 20.96455,
+   "tb31_full_k": 14.48641,
+   "tb31_measured_k": 14.61545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.472718,
+   "tb23_full_k": 18.66322,
+   "tb23_measured_k": 18.42273,
+   "tb31_full_k": 13.66729,
+   "tb31_measured_k": 13.46727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.347248,
+   "tb23_full_k": 18.47873,
+   "tb23_measured_k": 18.41091,
+   "tb31_full_k": 13.60895,
+   "tb31_measured_k": 13.44091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.739977,
+   "tb23_full_k": 20.428,
+   "tb23_measured_k": 20.13909,
+   "tb31_full_k": 14.05925,
+   "tb31_measured_k": 13.66818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.925824,
+   "tb23_full_k": 20.79766,
+   "tb23_measured_k": 20.22182,
+   "tb31_full_k": 14.03821,
+   "tb31_measured_k": 13.45273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.308166,
+   "tb23_full_k": 19.90783,
+   "tb23_measured_k": 19.69909,
+   "tb31_full_k": 13.48341,
+   "tb31_measured_k": 13.54818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.388772,
+   "tb23_full_k": 18.61543,
+   "tb23_measured_k": 18.51636,
+   "tb31_full_k": 12.94178,
+   "tb31_measured_k": 13.20727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.368903,
+   "tb23_full_k": 20.03087,
+   "tb23_measured_k": 19.42667,
+   "tb31_full_k": 13.32502,
+   "tb31_measured_k": 13.2775
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.28861,
+   "tb23_full_k": 31.1331,
+   "tb23_measured_k": 30.46273,
+   "tb31_full_k": 16.8297,
+   "tb31_measured_k": 16.40636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.1086,
+   "tb23_full_k": 30.99612,
+   "tb23_measured_k": 30.68727,
+   "tb31_full_k": 16.73465,
+   "tb31_measured_k": 16.80909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.73895,
+   "tb23_full_k": 31.84976,
+   "tb23_measured_k": 31.32667,
+   "tb31_full_k": 16.98498,
+   "tb31_measured_k": 16.95333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.93829,
+   "tb23_full_k": 32.19751,
+   "tb23_measured_k": 31.61818,
+   "tb31_full_k": 17.08723,
+   "tb31_measured_k": 17.05364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.84044,
+   "tb23_full_k": 32.01521,
+   "tb23_measured_k": 31.32091,
+   "tb31_full_k": 16.89247,
+   "tb31_measured_k": 16.69364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.73414,
+   "tb23_full_k": 35.91147,
+   "tb23_measured_k": 34.77273,
+   "tb31_full_k": 18.25253,
+   "tb31_measured_k": 17.87364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.72215,
+   "tb23_full_k": 35.77802,
+   "tb23_measured_k": 34.30818,
+   "tb31_full_k": 18.23106,
+   "tb31_measured_k": 17.60182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.28331,
+   "tb23_full_k": 32.67275,
+   "tb23_measured_k": 32.23545,
+   "tb31_full_k": 16.91636,
+   "tb31_measured_k": 17.25545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.33466,
+   "tb23_full_k": 31.49164,
+   "tb23_measured_k": 30.947,
+   "tb31_full_k": 16.66371,
+   "tb31_measured_k": 16.384
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 16.95242,
+   "tb23_full_k": 30.97191,
+   "tb23_measured_k": 30.76727,
+   "tb31_full_k": 16.61741,
+   "tb31_measured_k": 16.76727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 16.75117,
+   "tb23_full_k": 30.67505,
+   "tb23_measured_k": 30.14,
+   "tb31_full_k": 16.60143,
+   "tb31_measured_k": 16.64917
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.42943,
+   "tb23_full_k": 25.98728,
+   "tb23_measured_k": 25.427,
+   "tb31_full_k": 15.41856,
+   "tb31_measured_k": 15.395
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.76777,
+   "tb23_full_k": 25.07377,
+   "tb23_measured_k": 24.851,
+   "tb31_full_k": 15.07632,
+   "tb31_measured_k": 15.31
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.56259,
+   "tb23_full_k": 26.2892,
+   "tb23_measured_k": 25.935,
+   "tb31_full_k": 15.12903,
+   "tb31_measured_k": 15.28417
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.54329,
+   "tb23_full_k": 27.67861,
+   "tb23_measured_k": 27.279,
+   "tb31_full_k": 15.45301,
+   "tb31_measured_k": 15.41
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.40057,
+   "tb23_full_k": 27.47886,
+   "tb23_measured_k": 27.27636,
+   "tb31_full_k": 15.39713,
+   "tb31_measured_k": 15.36273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.96032,
+   "tb23_full_k": 29.63438,
+   "tb23_measured_k": 29.51727,
+   "tb31_full_k": 16.08643,
+   "tb31_measured_k": 16.15818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.41522,
+   "tb23_full_k": 28.76994,
+   "tb23_measured_k": 28.32273,
+   "tb31_full_k": 15.67227,
+   "tb31_measured_k": 15.56
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.77055,
+   "tb23_full_k": 27.79251,
+   "tb23_measured_k": 27.53182,
+   "tb31_full_k": 15.49918,
+   "tb31_measured_k": 15.26727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.69195,
+   "tb23_full_k": 29.04741,
+   "tb23_measured_k": 28.85182,
+   "tb31_full_k": 15.87079,
+   "tb31_measured_k": 15.75909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.16463,
+   "tb23_full_k": 31.31672,
+   "tb23_measured_k": 30.69727,
+   "tb31_full_k": 16.7317,
+   "tb31_measured_k": 16.13273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.99176,
+   "tb23_full_k": 32.31511,
+   "tb23_measured_k": 31.80455,
+   "tb31_full_k": 17.39226,
+   "tb31_measured_k": 17.20364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.39416,
+   "tb23_full_k": 37.0058,
+   "tb23_measured_k": 36.48273,
+   "tb31_full_k": 18.89916,
+   "tb31_measured_k": 18.82818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 26.23986,
+   "tb23_full_k": 43.42554,
+   "tb23_measured_k": 42.89091,
+   "tb31_full_k": 22.11441,
+   "tb31_measured_k": 21.97182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.18906,
+   "tb23_full_k": 35.4662,
+   "tb23_measured_k": 35.09545,
+   "tb31_full_k": 18.92172,
+   "tb31_measured_k": 18.89455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 21.73634,
+   "tb23_full_k": 37.52071,
+   "tb23_measured_k": 37.57455,
+   "tb31_full_k": 20.15184,
+   "tb31_measured_k": 20.38636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.024052,
+   "tb23_full_k": 12.4505,
+   "tb23_measured_k": 12.06091,
+   "tb31_full_k": 11.68562,
+   "tb31_measured_k": 11.78909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.391327,
+   "tb23_full_k": 12.96801,
+   "tb23_measured_k": 13.41364,
+   "tb31_full_k": 11.74794,
+   "tb31_measured_k": 12.39636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.217154,
+   "tb23_full_k": 12.74412,
+   "tb23_measured_k": 12.762,
+   "tb31_full_k": 11.66676,
+   "tb31_measured_k": 11.936
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 3.996814,
+   "tb23_full_k": 12.46642,
+   "tb23_measured_k": 12.61909,
+   "tb31_full_k": 11.54713,
+   "tb31_measured_k": 11.77182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.669704,
+   "tb23_full_k": 13.40133,
+   "tb23_measured_k": 13.35091,
+   "tb31_full_k": 11.73093,
+   "tb31_measured_k": 11.41364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.146108,
+   "tb23_full_k": 14.07454,
+   "tb23_measured_k": 13.66455,
+   "tb31_full_k": 12.08326,
+   "tb31_measured_k": 11.90182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.984906,
+   "tb23_full_k": 19.47985,
+   "tb23_measured_k": 18.96909,
+   "tb31_full_k": 13.45133,
+   "tb31_measured_k": 13.52818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.448744,
+   "tb23_full_k": 19.98469,
+   "tb23_measured_k": 19.55,
+   "tb31_full_k": 13.50147,
+   "tb31_measured_k": 13.59273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.37531,
+   "tb23_full_k": 22.86403,
+   "tb23_measured_k": 22.74091,
+   "tb31_full_k": 14.39124,
+   "tb31_measured_k": 14.52727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 16.21544,
+   "tb23_full_k": 29.59843,
+   "tb23_measured_k": 28.8625,
+   "tb31_full_k": 16.2304,
+   "tb31_measured_k": 15.835
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.62413,
+   "tb23_full_k": 23.45843,
+   "tb23_measured_k": 22.68182,
+   "tb31_full_k": 14.55723,
+   "tb31_measured_k": 14.18182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.44412,
+   "tb23_full_k": 23.24717,
+   "tb23_measured_k": 23.13818,
+   "tb31_full_k": 14.76355,
+   "tb31_measured_k": 14.51545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.672947,
+   "tb23_full_k": 19.25258,
+   "tb23_measured_k": 19.26909,
+   "tb31_full_k": 12.97058,
+   "tb31_measured_k": 13.16182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.461523,
+   "tb23_full_k": 18.61616,
+   "tb23_measured_k": 18.32909,
+   "tb31_full_k": 12.90581,
+   "tb31_measured_k": 13.05636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.374255,
+   "tb23_full_k": 17.24978,
+   "tb23_measured_k": 16.79167,
+   "tb31_full_k": 12.826,
+   "tb31_measured_k": 12.78
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.13391,
+   "tb23_full_k": 22.42723,
+   "tb23_measured_k": 22.16818,
+   "tb31_full_k": 14.25553,
+   "tb31_measured_k": 14.48909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.33647,
+   "tb23_full_k": 24.19689,
+   "tb23_measured_k": 23.80364,
+   "tb31_full_k": 15.36616,
+   "tb31_measured_k": 15.23818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.6934,
+   "tb23_full_k": 24.79114,
+   "tb23_measured_k": 24.69545,
+   "tb31_full_k": 15.56472,
+   "tb31_measured_k": 15.58727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.42573,
+   "tb23_full_k": 25.73015,
+   "tb23_measured_k": 25.44545,
+   "tb31_full_k": 15.96317,
+   "tb31_measured_k": 16.06727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.13171,
+   "tb23_full_k": 23.90439,
+   "tb23_measured_k": 23.30636,
+   "tb31_full_k": 15.20173,
+   "tb31_measured_k": 14.99455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.39965,
+   "tb23_full_k": 23.0034,
+   "tb23_measured_k": 23.12583,
+   "tb31_full_k": 14.67126,
+   "tb31_measured_k": 14.7625
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.21165,
+   "tb23_full_k": 28.17725,
+   "tb23_measured_k": 27.54727,
+   "tb31_full_k": 16.47276,
+   "tb31_measured_k": 16.35545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.0162,
+   "tb23_full_k": 27.88005,
+   "tb23_measured_k": 27.78909,
+   "tb31_full_k": 16.59139,
+   "tb31_measured_k": 16.60636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 17.58189,
+   "tb23_full_k": 31.36025,
+   "tb23_measured_k": 30.74167,
+   "tb31_full_k": 17.50877,
+   "tb31_measured_k": 17.25
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.09148,
+   "tb23_full_k": 25.32246,
+   "tb23_measured_k": 25.13273,
+   "tb31_full_k": 15.41482,
+   "tb31_measured_k": 15.43
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.291404,
+   "tb23_full_k": 17.09722,
+   "tb23_measured_k": 17.14273,
+   "tb31_full_k": 12.57881,
+   "tb31_measured_k": 12.22091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.520052,
+   "tb23_full_k": 18.80622,
+   "tb23_measured_k": 18.45818,
+   "tb31_full_k": 13.10009,
+   "tb31_measured_k": 12.46909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.484481,
+   "tb23_full_k": 20.15014,
+   "tb23_measured_k": 19.95182,
+   "tb31_full_k": 13.52154,
+   "tb31_measured_k": 13.39273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.670404,
+   "tb23_full_k": 19.06699,
+   "tb23_measured_k": 19.07909,
+   "tb31_full_k": 13.04223,
+   "tb31_measured_k": 13.27091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.892511,
+   "tb23_full_k": 20.69569,
+   "tb23_measured_k": 20.21545,
+   "tb31_full_k": 13.55926,
+   "tb31_measured_k": 13.11727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.15643,
+   "tb23_full_k": 25.03009,
+   "tb23_measured_k": 24.5575,
+   "tb31_full_k": 15.27039,
+   "tb31_measured_k": 15.58167
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.76973,
+   "tb23_full_k": 24.37922,
+   "tb23_measured_k": 23.95545,
+   "tb31_full_k": 15.00638,
+   "tb31_measured_k": 15.14909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.73562,
+   "tb23_full_k": 23.09874,
+   "tb23_measured_k": 22.81455,
+   "tb31_full_k": 14.83855,
+   "tb31_measured_k": 14.94636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.334964,
+   "tb23_full_k": 12.87036,
+   "tb23_measured_k": 12.96818,
+   "tb31_full_k": 11.76193,
+   "tb31_measured_k": 12.24
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.604235,
+   "tb23_full_k": 16.04148,
+   "tb23_measured_k": 15.45455,
+   "tb31_full_k": 12.69874,
+   "tb31_measured_k": 12.54273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.430997,
+   "tb23_full_k": 15.803,
+   "tb23_measured_k": 15.20091,
+   "tb31_full_k": 12.5721,
+   "tb31_measured_k": 12.14909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.345443,
+   "tb23_full_k": 15.78077,
+   "tb23_measured_k": 15.50455,
+   "tb31_full_k": 12.7193,
+   "tb31_measured_k": 12.67727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.708633,
+   "tb23_full_k": 14.84871,
+   "tb23_measured_k": 14.82,
+   "tb31_full_k": 12.34097,
+   "tb31_measured_k": 12.30273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.388709,
+   "tb23_full_k": 17.23114,
+   "tb23_measured_k": 17.40636,
+   "tb31_full_k": 12.98265,
+   "tb31_measured_k": 13.32
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.500011,
+   "tb23_full_k": 15.93006,
+   "tb23_measured_k": 15.51833,
+   "tb31_full_k": 12.39471,
+   "tb31_measured_k": 12.0775
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 20.89605,
+   "tb23_full_k": 35.72214,
+   "tb23_measured_k": 35.32182,
+   "tb31_full_k": 19.00156,
+   "tb31_measured_k": 19.44545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.806097,
+   "tb23_full_k": 17.6766,
+   "tb23_measured_k": 17.74273,
+   "tb31_full_k": 13.1161,
+   "tb31_measured_k": 13.24727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.448987,
+   "tb23_full_k": 14.43784,
+   "tb23_measured_k": 14.27417,
+   "tb31_full_k": 12.09325,
+   "tb31_measured_k": 11.99167
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.597628,
+   "tb23_full_k": 20.36394,
+   "tb23_measured_k": 20.41583,
+   "tb31_full_k": 13.65619,
+   "tb31_measured_k": 13.80333
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.174,
+   "tb23_full_k": 23.90588,
+   "tb23_measured_k": 23.55545,
+   "tb31_full_k": 14.77522,
+   "tb31_measured_k": 14.61364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.6921,
+   "tb23_full_k": 26.08431,
+   "tb23_measured_k": 25.77545,
+   "tb31_full_k": 15.4599,
+   "tb31_measured_k": 15.69273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.69194,
+   "tb23_full_k": 27.48579,
+   "tb23_measured_k": 27.07364,
+   "tb31_full_k": 15.93267,
+   "tb31_measured_k": 16.14
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 15.6345,
+   "tb23_full_k": 28.83105,
+   "tb23_measured_k": 28.39182,
+   "tb31_full_k": 16.39567,
+   "tb31_measured_k": 16.31636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.88545,
+   "tb23_full_k": 23.77334,
+   "tb23_measured_k": 23.99,
+   "tb31_full_k": 14.76566,
+   "tb31_measured_k": 15.06273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.28383,
+   "tb23_full_k": 22.72789,
+   "tb23_measured_k": 22.37364,
+   "tb31_full_k": 14.45846,
+   "tb31_measured_k": 14.24818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.52394,
+   "tb23_full_k": 24.59616,
+   "tb23_measured_k": 24.54167,
+   "tb31_full_k": 15.4533,
+   "tb31_measured_k": 15.39
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.72938,
+   "tb23_full_k": 27.36087,
+   "tb23_measured_k": 27.13727,
+   "tb31_full_k": 16.50576,
+   "tb31_measured_k": 16.28818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.448658,
+   "tb23_full_k": 17.16262,
+   "tb23_measured_k": 17.14182,
+   "tb31_full_k": 13.08371,
+   "tb31_measured_k": 13.27909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.483261,
+   "tb23_full_k": 10.37054,
+   "tb23_measured_k": 10.2225,
+   "tb31_full_k": 10.85276,
+   "tb31_measured_k": 10.65583
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.236592,
+   "tb23_full_k": 18.29579,
+   "tb23_measured_k": 18.49727,
+   "tb31_full_k": 12.92912,
+   "tb31_measured_k": 13.42636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.04183,
+   "tb23_full_k": 23.66063,
+   "tb23_measured_k": 23.466,
+   "tb31_full_k": 14.61829,
+   "tb31_measured_k": 14.813
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.84166,
+   "tb23_full_k": 23.3654,
+   "tb23_measured_k": 23.19273,
+   "tb31_full_k": 14.52873,
+   "tb31_measured_k": 14.86727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.76363,
+   "tb23_full_k": 23.19921,
+   "tb23_measured_k": 22.86909,
+   "tb31_full_k": 14.49504,
+   "tb31_measured_k": 14.92636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.31848,
+   "tb23_full_k": 22.55486,
+   "tb23_measured_k": 22.08182,
+   "tb31_full_k": 14.36268,
+   "tb31_measured_k": 14.29091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.271528,
+   "tb23_full_k": 17.04127,
+   "tb23_measured_k": 16.81091,
+   "tb31_full_k": 12.88948,
+   "tb31_measured_k": 12.72364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.326702,
+   "tb23_full_k": 18.59344,
+   "tb23_measured_k": 18.20091,
+   "tb31_full_k": 13.1813,
+   "tb31_measured_k": 12.77455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.21663,
+   "tb23_full_k": 19.78865,
+   "tb23_measured_k": 19.52909,
+   "tb31_full_k": 13.64579,
+   "tb31_measured_k": 13.76455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.064475,
+   "tb23_full_k": 19.52022,
+   "tb23_measured_k": 19.19455,
+   "tb31_full_k": 13.51498,
+   "tb31_measured_k": 13.53
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.730346,
+   "tb23_full_k": 17.71468,
+   "tb23_measured_k": 17.65909,
+   "tb31_full_k": 12.87903,
+   "tb31_measured_k": 13.22273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.71128,
+   "tb23_full_k": 27.22431,
+   "tb23_measured_k": 26.33182,
+   "tb31_full_k": 15.68581,
+   "tb31_measured_k": 15.83545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.91305,
+   "tb23_full_k": 27.54073,
+   "tb23_measured_k": 27.409,
+   "tb31_full_k": 15.83455,
+   "tb31_measured_k": 16.152
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.50884,
+   "tb23_full_k": 23.09297,
+   "tb23_measured_k": 23.46727,
+   "tb31_full_k": 14.79749,
+   "tb31_measured_k": 15.09545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.870061,
+   "tb23_full_k": 17.54393,
+   "tb23_measured_k": 17.71909,
+   "tb31_full_k": 13.11055,
+   "tb31_measured_k": 13.34273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.449085,
+   "tb23_full_k": 18.30177,
+   "tb23_measured_k": 18.58182,
+   "tb31_full_k": 13.14441,
+   "tb31_measured_k": 13.53273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.203732,
+   "tb23_full_k": 18.09712,
+   "tb23_measured_k": 18.26,
+   "tb31_full_k": 13.54334,
+   "tb31_measured_k": 14.16636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.692348,
+   "tb23_full_k": 17.58617,
+   "tb23_measured_k": 17.57636,
+   "tb31_full_k": 13.00239,
+   "tb31_measured_k": 13.45818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.606626,
+   "tb23_full_k": 17.40762,
+   "tb23_measured_k": 17.11818,
+   "tb31_full_k": 12.92625,
+   "tb31_measured_k": 12.91636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.63371,
+   "tb23_full_k": 22.94974,
+   "tb23_measured_k": 22.45909,
+   "tb31_full_k": 14.87654,
+   "tb31_measured_k": 14.88364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.861048,
+   "tb23_full_k": 17.78298,
+   "tb23_measured_k": 17.63833,
+   "tb31_full_k": 13.25488,
+   "tb31_measured_k": 13.235
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.283202,
+   "tb23_full_k": 18.38619,
+   "tb23_measured_k": 18.38909,
+   "tb31_full_k": 13.35866,
+   "tb31_measured_k": 13.63091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.267079,
+   "tb23_full_k": 18.26066,
+   "tb23_measured_k": 17.62182,
+   "tb31_full_k": 13.24237,
+   "tb31_measured_k": 13.0
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 2.735227,
+   "tb23_full_k": 10.6554,
+   "tb23_measured_k": 10.91364,
+   "tb31_full_k": 10.9389,
+   "tb31_measured_k": 11.32273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.933964,
+   "tb23_full_k": 13.69188,
+   "tb23_measured_k": 13.68909,
+   "tb31_full_k": 11.87047,
+   "tb31_measured_k": 12.02727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.283449,
+   "tb23_full_k": 16.86253,
+   "tb23_measured_k": 16.69182,
+   "tb31_full_k": 12.69774,
+   "tb31_measured_k": 12.85182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 3.856487,
+   "tb23_full_k": 12.05784,
+   "tb23_measured_k": 11.96727,
+   "tb31_full_k": 11.24519,
+   "tb31_measured_k": 11.41727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.373057,
+   "tb23_full_k": 15.67584,
+   "tb23_measured_k": 15.32182,
+   "tb31_full_k": 12.17377,
+   "tb31_measured_k": 12.06364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 3.51348,
+   "tb23_full_k": 11.67027,
+   "tb23_measured_k": 11.28727,
+   "tb31_full_k": 10.93294,
+   "tb31_measured_k": 11.04545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.528741,
+   "tb23_full_k": 15.86784,
+   "tb23_measured_k": 15.63636,
+   "tb31_full_k": 12.04415,
+   "tb31_measured_k": 12.16545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 3.753128,
+   "tb23_full_k": 11.94441,
+   "tb23_measured_k": 11.66,
+   "tb31_full_k": 11.35526,
+   "tb31_measured_k": 11.07364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 3.988836,
+   "tb23_full_k": 12.33239,
+   "tb23_measured_k": 12.52667,
+   "tb31_full_k": 11.39381,
+   "tb31_measured_k": 11.95833
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 5.044171,
+   "tb23_full_k": 13.94547,
+   "tb23_measured_k": 14.04,
+   "tb31_full_k": 11.87489,
+   "tb31_measured_k": 11.98273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 1.347728,
+   "tb23_full_k": 8.864986,
+   "tb23_measured_k": 8.747273,
+   "tb31_full_k": 10.56351,
+   "tb31_measured_k": 10.57636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 3.871608,
+   "tb23_full_k": 12.25348,
+   "tb23_measured_k": 12.49455,
+   "tb31_full_k": 11.13413,
+   "tb31_measured_k": 11.24091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 4.777526,
+   "tb23_full_k": 13.52829,
+   "tb23_measured_k": 13.77909,
+   "tb31_full_k": 11.46814,
+   "tb31_measured_k": 11.79182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.102828,
+   "tb23_full_k": 15.29176,
+   "tb23_measured_k": 15.87455,
+   "tb31_full_k": 11.88275,
+   "tb31_measured_k": 12.41727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.17383,
+   "tb23_full_k": 21.02,
+   "tb23_measured_k": 21.13,
+   "tb31_full_k": 13.49231,
+   "tb31_measured_k": 14.04364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.070345,
+   "tb23_full_k": 19.37402,
+   "tb23_measured_k": 19.29818,
+   "tb31_full_k": 13.14654,
+   "tb31_measured_k": 13.43455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.661528,
+   "tb23_full_k": 16.19093,
+   "tb23_measured_k": 15.64909,
+   "tb31_full_k": 12.4862,
+   "tb31_measured_k": 12.18818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.4372,
+   "tb23_full_k": 21.37389,
+   "tb23_measured_k": 21.09,
+   "tb31_full_k": 13.96329,
+   "tb31_measured_k": 13.98364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.667862,
+   "tb23_full_k": 20.38326,
+   "tb23_measured_k": 20.31545,
+   "tb31_full_k": 13.62591,
+   "tb31_measured_k": 13.87273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.666872,
+   "tb23_full_k": 20.24821,
+   "tb23_measured_k": 20.52,
+   "tb31_full_k": 14.08762,
+   "tb31_measured_k": 14.53091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 7.873381,
+   "tb23_full_k": 17.87245,
+   "tb23_measured_k": 17.71727,
+   "tb31_full_k": 13.28828,
+   "tb31_measured_k": 13.01545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.38493,
+   "tb23_full_k": 24.29388,
+   "tb23_measured_k": 24.22273,
+   "tb31_full_k": 15.02238,
+   "tb31_measured_k": 15.44455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.82885,
+   "tb23_full_k": 24.90361,
+   "tb23_measured_k": 24.88818,
+   "tb31_full_k": 15.31237,
+   "tb31_measured_k": 15.80364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 12.81133,
+   "tb23_full_k": 24.87355,
+   "tb23_measured_k": 24.48,
+   "tb31_full_k": 15.39355,
+   "tb31_measured_k": 15.55455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 13.45777,
+   "tb23_full_k": 25.73089,
+   "tb23_measured_k": 25.7925,
+   "tb31_full_k": 15.41771,
+   "tb31_measured_k": 15.40167
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.20556,
+   "tb23_full_k": 22.61885,
+   "tb23_measured_k": 22.2,
+   "tb31_full_k": 14.9252,
+   "tb31_measured_k": 14.65909
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.82667,
+   "tb23_full_k": 22.11209,
+   "tb23_measured_k": 21.8375,
+   "tb31_full_k": 14.74707,
+   "tb31_measured_k": 14.47583
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.732537,
+   "tb23_full_k": 20.59754,
+   "tb23_measured_k": 20.81727,
+   "tb31_full_k": 14.13963,
+   "tb31_measured_k": 14.67545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.13262,
+   "tb23_full_k": 22.5582,
+   "tb23_measured_k": 22.79909,
+   "tb31_full_k": 14.88633,
+   "tb31_measured_k": 15.33455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.214369,
+   "tb23_full_k": 19.84729,
+   "tb23_measured_k": 20.04091,
+   "tb31_full_k": 13.56798,
+   "tb31_measured_k": 13.58636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 18.00416,
+   "tb23_full_k": 31.88171,
+   "tb23_measured_k": 31.3475,
+   "tb31_full_k": 17.61989,
+   "tb31_measured_k": 17.435
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.628209,
+   "tb23_full_k": 18.96085,
+   "tb23_measured_k": 18.96909,
+   "tb31_full_k": 13.41508,
+   "tb31_measured_k": 13.68182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.31054,
+   "tb23_full_k": 21.17688,
+   "tb23_measured_k": 20.76182,
+   "tb31_full_k": 14.03373,
+   "tb31_measured_k": 13.87455
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.941877,
+   "tb23_full_k": 20.61802,
+   "tb23_measured_k": 20.29091,
+   "tb31_full_k": 13.44158,
+   "tb31_measured_k": 13.58545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.944431,
+   "tb23_full_k": 19.22009,
+   "tb23_measured_k": 18.58455,
+   "tb31_full_k": 13.15976,
+   "tb31_measured_k": 12.94091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.417879,
+   "tb23_full_k": 18.7407,
+   "tb23_measured_k": 18.81455,
+   "tb31_full_k": 13.25514,
+   "tb31_measured_k": 13.21545
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 6.944481,
+   "tb23_full_k": 16.5938,
+   "tb23_measured_k": 16.21182,
+   "tb31_full_k": 12.41675,
+   "tb31_measured_k": 12.45364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.737692,
+   "tb23_full_k": 19.0543,
+   "tb23_measured_k": 18.74273,
+   "tb31_full_k": 13.27849,
+   "tb31_measured_k": 13.22273
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.796932,
+   "tb23_full_k": 19.09911,
+   "tb23_measured_k": 18.57091,
+   "tb31_full_k": 13.33915,
+   "tb31_measured_k": 13.23818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.155622,
+   "tb23_full_k": 19.52244,
+   "tb23_measured_k": 19.32182,
+   "tb31_full_k": 13.50394,
+   "tb31_measured_k": 13.82364
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 14.18656,
+   "tb23_full_k": 26.23472,
+   "tb23_measured_k": 25.84364,
+   "tb31_full_k": 15.78982,
+   "tb31_measured_k": 16.11182
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 8.952152,
+   "tb23_full_k": 19.10119,
+   "tb23_measured_k": 19.12091,
+   "tb31_full_k": 13.58977,
+   "tb31_measured_k": 13.40091
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 9.262148,
+   "tb23_full_k": 19.79496,
+   "tb23_measured_k": 19.19636,
+   "tb31_full_k": 13.61089,
+   "tb31_measured_k": 13.16636
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.15338,
+   "tb23_full_k": 22.4985,
+   "tb23_measured_k": 22.29182,
+   "tb31_full_k": 14.69206,
+   "tb31_measured_k": 14.90818
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 10.68845,
+   "tb23_full_k": 21.84719,
+   "tb23_measured_k": 21.47091,
+   "tb31_full_k": 14.47869,
+   "tb31_measured_k": 14.61727
+  },
+  {
+   "site": "sgp",
+   "precipitable_water_mm": 11.51638,
+   "tb23_full_k": 23.05607,
+   "tb23_measured_k": 22.79273,
+   "tb31_full_k": 14.77172,
+   "tb31_measured_k": 14.57
+  }
+ ],
+ "statistics": {
+  "tb23_epc": {
+   "count": 243,
+   "bias_k": 0.9916570781893006,
+   "std_k": 0.5689240459386585,
+   "rms_k": 1.142683830573765,
+   "bias_standard_error_k": 0.0364964945634595
+  },
+  "tb23_sgp": {
+   "count": 401,
+   "bias_k": 0.2834146209476308,
+   "std_k": 0.4319072431157712,
+   "rms_k": 0.5161419546479465,
+   "bias_standard_error_k": 0.021568418462007917
+  },
+  "tb31_epc": {
+   "count": 243,
+   "bias_k": 0.05330687242798351,
+   "std_k": 0.4280050050231758,
+   "rms_k": 0.43043704036778274,
+   "bias_standard_error_k": 0.02745653387384863
+  },
+  "tb31_sgp": {
+   "count": 401,
+   "bias_k": -0.012008379052369038,
+   "std_k": 0.27065226423792577,
+   "rms_k": 0.2705811788938231,
+   "bias_standard_error_k": 0.013515729096510639
+  }
+ }
+}
