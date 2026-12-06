@@ -39,6 +39,7 @@ Send the message below and keep its wording, with the path of the file from step
 > rstack is installed. You now have these skills:
 >
 > - **deslop-figures** draws figures a reader understands in one second.
+> - **slop-figures** is a manual-only (`/slop-figures`) anti-Tufte joke skill that turns ordinary figures into chart crimes.
 > - **deslop-writing** removes the habits that mark writing as AI-made.
 > - **how-to-ask-good-questions** sends you questions you can answer with "1A 2B".
 > - **vomit-draft** gets a rough first draft onto the page from your notes and figures.

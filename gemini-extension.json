@@ -1,5 +1,5 @@
 {
   "name": "rstack",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Agent skills that make your agent write like a person, draw Tufte-inspired matplotlib figures a reader gets in one second, and ask questions you answer in one reply."
 }

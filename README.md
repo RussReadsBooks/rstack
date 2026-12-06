@@ -13,6 +13,7 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 | Skill | Say | What it does |
 | --- | --- | --- |
 | [deslop-figures](skills/deslop-figures/SKILL.md) | (automatic for any figure) | Draws Tufte- and Few-inspired publication-quality matplotlib plots, tables, and diagrams a reader understands in one second, with a Python module that enforces the style and checks the render. [Gallery](gallery/README.md), [Influences](skills/deslop-figures/influences.md) |
+| [slop-figures](skills/slop-figures/SKILL.md) | `/slop-figures` (manual only) | Anti-Tufte and anti-Few chart-crime skill that turns ordinary matplotlib plots, tables, and diagrams into unreadable chartjunk, with a Python module that enforces the clutter and checks the render. [Gallery](skills/slop-figures/examples/README.md), [Influences](skills/slop-figures/influences.md) |
 | [deslop-writing](skills/deslop-writing/SKILL.md) | "deslop this" | Cuts the habits that mark text as AI-written: em dashes, filler, inflated words, and vague claims. |
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
@@ -109,7 +110,7 @@ Install the rstack agent skills from https://github.com/RussReadsBooks/rstack us
 
 </details>
 
-**Requirements:** `deslop-figures` needs Python 3 and matplotlib. `setup-rstack` needs Python 3, or it makes the same edit by hand.
+**Requirements:** `deslop-figures` and `slop-figures` need Python 3 and matplotlib. `setup-rstack` needs Python 3, or it makes the same edit by hand.
 
 ## Gallery
 
@@ -133,6 +134,21 @@ This skill draws publication-quality scientific and engineering figures in Pytho
 The rules come from Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, and Alberto Cairo's *How Charts Lie*. Unlike prompt-only Tufte skills, it ships `deslopfig`, a drop-in matplotlib module and style sheet that enforces the layout and runs `fs.check` to catch overlapping text, wasted space, and missing source tags before you see the plot.
 
 See all fourteen pairs in the [gallery](gallery/README.md) and the rule-by-rule reading list in [influences.md](skills/deslop-figures/influences.md).
+
+Needs Python 3 and matplotlib.
+
+</details>
+
+<details>
+<summary><strong>slop-figures</strong>: anti-Tufte matplotlib chart crimes a reader cannot understand in ten minutes</summary>
+
+This manual-only skill (`disable-model-invocation: true`, invoke with `/slop-figures`) takes ordinary scientific and engineering figures in Python and matplotlib and ruins their presentation while keeping the underlying data real. Titles shout in ALL CAPS Papyrus inside yellow boxes. Direct labels move into opaque shadowed legends parked over the data. Clean dot plots become cross-hatched fake-3D rainbow bar charts, budget shares become tilted 3D exploded rainbow pies, linear trends become scaled 3D snowmen, and dark dashed gridlines sit on top of every curve.
+
+The rules systematically invert Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, and Alberto Cairo's *How Charts Lie*. Unlike prompt-only bad-chart skills, it ships `slopfig`, a drop-in matplotlib module and style sheet that enforces the clutter and runs an inverted `sf.check` to catch accidental readability before you see the plot.
+
+![Honest linear growth beside scaled snowmen](skills/slop-figures/examples/pairs/01-snowman-pair.png)
+
+See all ten before-and-after pairs in the [gallery](skills/slop-figures/examples/README.md) and the rule-by-rule reading list in [influences.md](skills/slop-figures/influences.md).
 
 Needs Python 3 and matplotlib.
 

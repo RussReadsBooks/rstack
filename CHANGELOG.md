@@ -2,6 +2,12 @@
 
 The version here matches `version` in every plugin manifest. `scripts/check.py` fails when they differ.
 
+## 0.5.0 (2026-12-06)
+
+- New manual-only skill (`disable-model-invocation: true`): `slop-figures` 1.0, an anti-Tufte and anti-Few parody of `deslop-figures` that takes ordinary, respectable figures and ruins their presentation while keeping the underlying data real.
+- Ships the `slopfig` matplotlib module and `slopfig.mplstyle` style sheet (Papyrus/Comic Sans/Courier font salad, rainbow palettes, moire cross-hatching, fake-3D bars, tilted 3D exploded pies, scaled 3D snowmen, boxed legends over data, and an inverted `sf.check` render checker that flags accidental readability).
+- Added ten before-and-after pairs in `skills/slop-figures/examples/` (eight built from real `deslop-figures` examples plus linear-to-snowman and budget-to-3D-pie pairs) and `skills/slop-figures/influences.md`, mirroring `deslop-figures/influences.md` book by book.
+
 ## 0.4.1 (2026-12-06)
 
 - Added `skills/deslop-figures/influences.md`, which maps the rules of `deslop-figures` to the books behind it: all seven of Edward Tufte's visual design books, Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, and related classics by Cleveland, Wilke, Knaflic, Cairo, Bertin, and Munzner.

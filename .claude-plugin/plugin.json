@@ -1,7 +1,7 @@
 {
   "name": "rstack",
   "description": "Agent skills that make your agent write like a person, draw Tufte-inspired matplotlib figures a reader gets in one second, and ask questions you answer in one reply.",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "author": {
     "name": "Russell Newman",
     "url": "https://russellnewman.com"
@@ -20,6 +20,9 @@
     "scientific-figures",
     "publication-figures",
     "charts",
+    "chart-crimes",
+    "chartjunk",
+    "anti-tufte",
     "figures",
     "writing",
     "editing",
