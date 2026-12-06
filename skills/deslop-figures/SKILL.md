@@ -8,7 +8,7 @@ description: >-
 
 Figures a reader understands in one second.
 
-Version 1.0. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
+Version 1.1. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
 
 The goal is a figure so clear that a person who looks at it for one second knows what it is about, and after a few more seconds draws a sound conclusion from it. The title tells them what they are looking at. The lines, dots, scales and labels lead them to the conclusion, so no sentence on the figure has to state it. When a reader cannot find the conclusion that fast, redraw the figure.
 
@@ -77,6 +77,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **M17** In a plot of rows, tie each label to its marks with `fs.row_guides`. With one mark per row, a faint line runs from the label to the mark. With several marks per row, faint lines between the rows make each row a lane.
 - **M18** Put panels that get compared on one shared scale. When their values differ by more than ten times, make it a log scale. Name any point left off the scale in the footnote.
 - **M19** Sort rows and series by the quantity that matters. Keep an order that already means something, such as time, size, or a numbered sequence.
+- **M20** When you set a before beside an after, such as an old figure and its redraw, label the before in red with `fs.BEFORE` and the after in green with `fs.AFTER`. The colors go on the two labels only, and the content under them keeps its own colors. This is the one use of red outside a failure line (M8).
 
 ## Honesty
 

@@ -20,7 +20,7 @@ from matplotlib.text import Text
 from matplotlib.ticker import AutoMinorLocator, FuncFormatter, LogLocator, MaxNLocator, NullFormatter, NullLocator
 from matplotlib.transforms import offset_copy
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 FONT = "IBM Plex Sans"
 WIDTH = 7.2  # inches. Every figure is designed at this width; height is free.
@@ -71,6 +71,8 @@ VERDICTS = {
     "miss": ("#f3dc86", "#dcc25a", INK, "-"),
     "no measurement": ((0.86, 0.32, 0.30, 0.22), RED, MUTED, (0, (3, 2))),
 }
+# Before and after: the labels over two versions of the same thing, red for the old one and green for the new.
+BEFORE, AFTER = RED, GROUPS["green"][0]
 
 # Type scale, points
 T_TITLE, T_BYLINE, T_PANEL, T_AXIS, T_LABEL, T_TICK, T_SMALL, T_FOOT = 16, 11.5, 10.5, 11, 10.5, 10, 9.5, 8.5

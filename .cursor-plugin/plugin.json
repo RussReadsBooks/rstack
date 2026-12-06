@@ -1,13 +1,22 @@
 {
 	"name": "rstack",
 	"displayName": "rstack",
-	"version": "0.3.0",
-	"description": "Russell Newman's agent skills.",
+	"version": "0.4.0",
+	"description": "Skills that make your agent write like a person, draw figures a reader gets in one second, and ask questions you answer in one reply.",
 	"author": {
 		"name": "Russell Newman"
 	},
 	"homepage": "https://github.com/RussReadsBooks/rstack",
 	"repository": "https://github.com/RussReadsBooks/rstack",
 	"license": "MIT",
-	"skills": "./skills/"
+	"skills": "./skills/",
+	"keywords": [
+		"writing",
+		"editing",
+		"figures",
+		"matplotlib",
+		"data-visualization",
+		"questions",
+		"ai-writing"
+	]
 }

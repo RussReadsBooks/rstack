@@ -1,11 +1,25 @@
 {
   "name": "rstack",
-  "owner": { "name": "Russell Newman" },
+  "description": "Russell Newman's agent skills for writing, figures, and questions.",
+  "owner": {
+    "name": "Russell Newman"
+  },
   "plugins": [
     {
       "name": "rstack",
       "source": "./",
-      "description": "Russell Newman's agent skills."
+      "description": "Skills that make your agent write like a person, draw figures a reader gets in one second, and ask questions you answer in one reply.",
+      "homepage": "https://github.com/RussReadsBooks/rstack",
+      "category": "productivity",
+      "keywords": [
+        "writing",
+        "editing",
+        "figures",
+        "matplotlib",
+        "data-visualization",
+        "questions",
+        "ai-writing"
+      ]
     }
   ]
 }

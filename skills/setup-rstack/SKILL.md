@@ -41,6 +41,7 @@ Send the message below and keep its wording, with the path of the file from step
 > - **deslop-figures** draws figures a reader understands in one second.
 > - **deslop-writing** removes the habits that mark writing as AI-made.
 > - **how-to-ask-good-questions** sends you questions you can answer with "1A 2B".
+> - **vomit-draft** gets a rough first draft onto the page from your notes and figures.
 > - **edit-with-me** helps edit your document with you, a few approved changes at a time.
 >
 > rstack also has five standing rules, short instructions your agent reads at the start of every session. Pick the ones you want. They go into `~/.claude/CLAUDE.md`, and nothing else in that file changes.
