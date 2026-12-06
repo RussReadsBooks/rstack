@@ -1,6 +1,6 @@
 """Draw the README hero image, the GitHub social preview, and one labeled image for each before-and-after pair in the
-gallery, branded with the rstack logo in assets/logo/. The hero and preview use figure 9, which shows real retrieval
-results.
+gallery, branded with the rstack logo in assets/logo/. The hero uses figure 9 (real retrieval results); the social
+preview uses figure 6 (receiver noise), framed in two equal cards.
 
 Run from the repo root:
     uv run --with matplotlib --with pillow python assets/make-images.py
@@ -18,6 +18,8 @@ import deslopfig as fs  # noqa: E402
 
 BEFORE = ROOT / "gallery" / "before" / "09-six-channel-concepts.png"
 AFTER = ROOT / "skills" / "deslop-figures" / "examples" / "09-six-channel-concepts" / "figure.png"
+SOCIAL_BEFORE = ROOT / "gallery" / "before" / "06-receiver-noise.png"
+SOCIAL_AFTER = ROOT / "skills" / "deslop-figures" / "examples" / "06-receiver-noise" / "figure.png"
 OUT = Path(__file__).resolve().parent
 MARK = mpimg.imread(OUT / "logo" / "rstack-mark.png")
 LOGO = mpimg.imread(OUT / "logo" / "rstack-logo.png")
@@ -26,6 +28,7 @@ URL = "github.com/RussReadsBooks/rstack"
 
 fs.use()
 before, after = mpimg.imread(BEFORE), mpimg.imread(AFTER)
+social_before, social_after = mpimg.imread(SOCIAL_BEFORE), mpimg.imread(SOCIAL_AFTER)
 
 
 def save(fig, path, dpi):
@@ -109,7 +112,7 @@ def pair_image(b, a, path, same=None):
 # README hero
 pair_image(before, after, OUT / "hero.png", same="width")
 
-# GitHub social preview: 1280 x 640, logo and tagline over the pair.
+# GitHub social preview: 1280 x 640, logo and tagline over two equal cards (figure 6, receiver noise).
 FW, FH = 12.8, 6.4
 fig = plt.figure(figsize=(FW, FH), dpi=100)
 fig.patch.set_facecolor("white")
@@ -118,7 +121,26 @@ logo_w = logo_h * LOGO.shape[1] / LOGO.shape[0]
 show(fig, LOGO, (FW - logo_w) / 2 / FW, 0.805, logo_w / FW, logo_h / FH, border=False)
 fig.text(0.5, 0.745, "Clean writing, clear figures, and questions you answer in one reply",
          ha="center", va="center", fontsize=20, color=fs.MUTED)
-pair(fig, top=0.625, bottom=0.03, label_size=16, same="height")
+
+gap_in, bottom_in, top_in = 0.36, 0.24, 4.02
+card_h = top_in - bottom_in
+# Size both cards to the taller aspect ratio so each image fits inside an identical frame with no cropping.
+tallest = max(img.shape[0] / img.shape[1] for img in (social_before, social_after))
+card_w = min((FW - gap_in - 0.8) / 2, card_h / tallest)
+card_h = card_w * tallest
+x = (FW - 2 * card_w - gap_in) / 2
+for img, text, color in zip((social_before, social_after), ("Before", "After, with deslop-figures"),
+                            (fs.BEFORE, fs.AFTER)):
+    a = img.shape[0] / img.shape[1]
+    iw, ih = card_w, card_w * a
+    iy = bottom_in + (card_h - ih) / 2
+    show(fig, img, x / FW, iy / FH, iw / FW, ih / FH, border=False)
+    fig.patches.append(plt.Rectangle((x / FW, bottom_in / FH), card_w / FW, card_h / FH, transform=fig.transFigure,
+                                     fill=False, edgecolor=fs.GRID, lw=1.0))
+    fig.text(x / FW, (bottom_in + card_h + 0.1) / FH, text, ha="left", va="bottom", fontsize=16,
+             fontweight="bold", color=color)
+    x += card_w + gap_in
+
 fig.savefig(OUT / "social-preview.png", dpi=100, facecolor="white")
 plt.close(fig)
 
