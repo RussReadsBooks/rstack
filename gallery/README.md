@@ -1,6 +1,6 @@
 # Before and after
 
-A reader should know what a figure is about in one second, and draw a sound conclusion a few seconds later. The [deslop-figures](../skills/deslop-figures/SKILL.md) skill redraws figures to pass that test. Each pair shows a figure as an agent first drew it, and the same data redrawn by the skill.
+A reader should know what a figure is about in one second, and draw a sound conclusion a few seconds later. The [deslop-figures](../skills/deslop-figures/SKILL.md) skill redraws matplotlib plots, tables, and diagrams to pass that test with Edward Tufte's data-ink principles, Stephen Few's dot plots and tables, and chart-honesty rules from Darrell Huff and Gerald Everett Jones. Each pair shows a figure as an AI agent first drew it, and the same data redrawn by the skill. See [influences.md](../skills/deslop-figures/influences.md) for the full reading list.
 
 ## 1. Sky spectrum and channels
 

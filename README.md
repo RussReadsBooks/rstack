@@ -12,7 +12,7 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 
 | Skill | Say | What it does |
 | --- | --- | --- |
-| [deslop-figures](skills/deslop-figures/SKILL.md) | (automatic for any figure) | Draws figures a reader understands in one second, with a matplotlib module that applies the style and checks the render. [Gallery](gallery/README.md) |
+| [deslop-figures](skills/deslop-figures/SKILL.md) | (automatic for any figure) | Draws Tufte- and Few-inspired publication-quality matplotlib plots, tables, and diagrams a reader understands in one second, with a Python module that enforces the style and checks the render. [Gallery](gallery/README.md), [Influences](skills/deslop-figures/influences.md) |
 | [deslop-writing](skills/deslop-writing/SKILL.md) | "deslop this" | Cuts the habits that mark text as AI-written: em dashes, filler, inflated words, and vague claims. |
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
@@ -113,7 +113,7 @@ Install the rstack agent skills from https://github.com/RussReadsBooks/rstack us
 
 ## Gallery
 
-More figures as an agent first drew them, and as `deslop-figures` redrew them.
+More figures as an AI agent first drew them, then redrawn with `deslop-figures` using Edward Tufte's data-ink principles, Stephen Few's dot plots and tables, and direct labeling.
 
 ![Twilight sky spectrum, before and after](gallery/pairs/01-sky-spectrum.png)
 
@@ -126,11 +126,13 @@ See all fourteen in the [gallery](gallery/README.md).
 ## What each skill does
 
 <details>
-<summary><strong>deslop-figures</strong>: a figure a reader understands in one second</summary>
+<summary><strong>deslop-figures</strong>: Edward Tufte-inspired matplotlib figures a reader understands in one second</summary>
 
-The title names the subject. Labels sit on the data, not in a legend. The figure is gray plus one accent color, every number sits beside something to compare it with, and a footer says where the numbers came from. The skill ships `deslopfig`, a matplotlib module that applies the style and checks the render for overlapping text, wasted space, and a missing source tag.
+This skill draws publication-quality scientific and engineering figures in Python and matplotlib. The title names the subject rather than a slide-deck claim. Labels sit on the data, not in a legend. Bar charts become Cleveland-style dot plots on shared scales. The palette is gray plus one accent color, every number sits beside a requirement or comparison, and a footer stamps where the numbers came from.
 
-See all fourteen pairs in the [gallery](gallery/README.md).
+The rules come from Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, and Alberto Cairo's *How Charts Lie*. Unlike prompt-only Tufte skills, it ships `deslopfig`, a drop-in matplotlib module and style sheet that enforces the layout and runs `fs.check` to catch overlapping text, wasted space, and missing source tags before you see the plot.
+
+See all fourteen pairs in the [gallery](gallery/README.md) and the rule-by-rule reading list in [influences.md](skills/deslop-figures/influences.md).
 
 Needs Python 3 and matplotlib.
 

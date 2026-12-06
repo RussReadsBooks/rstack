@@ -1,8 +1,8 @@
 {
 	"name": "rstack",
 	"displayName": "rstack",
-	"version": "0.4.0",
-	"description": "Skills that make your agent write like a person, draw figures a reader gets in one second, and ask questions you answer in one reply.",
+	"version": "0.4.1",
+	"description": "Agent skills that make your agent write like a person, draw Tufte-inspired matplotlib figures a reader gets in one second, and ask questions you answer in one reply.",
 	"author": {
 		"name": "Russell Newman"
 	},
@@ -12,12 +12,20 @@
 	"logo": "assets/logo/rstack-mark-square.svg",
 	"skills": "./skills/",
 	"keywords": [
+		"agent-skills",
+		"edward-tufte",
+		"tufte",
+		"stephen-few",
+		"data-visualization",
+		"dataviz",
+		"matplotlib",
+		"scientific-figures",
+		"publication-figures",
+		"charts",
+		"figures",
 		"writing",
 		"editing",
-		"figures",
-		"matplotlib",
-		"data-visualization",
-		"questions",
-		"ai-writing"
+		"ai-writing",
+		"questions"
 	]
 }
