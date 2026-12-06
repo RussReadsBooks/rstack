@@ -9,6 +9,7 @@
 	"homepage": "https://github.com/RussReadsBooks/rstack",
 	"repository": "https://github.com/RussReadsBooks/rstack",
 	"license": "MIT",
+	"logo": "assets/logo/rstack-mark-square.svg",
 	"skills": "./skills/",
 	"keywords": [
 		"writing",

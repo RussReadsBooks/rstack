@@ -8,7 +8,7 @@ Agent skills in the [Agent Skills](https://agentskills.io) format, shipped as on
 - `.claude-plugin/`: the plugin and marketplace manifests. Claude Code, Codex, and Copilot all read these, and the plugin directory takes its icon from `.claude-plugin/icon.png`.
 - `.cursor-plugin/plugin.json` and `gemini-extension.json`: the Cursor and Gemini CLI manifests. All three manifests share one version.
 - `gallery/`: before-and-after figures for `deslop-figures`. The "after" images live in `skills/deslop-figures/examples/`.
-- `assets/`: the README hero and the GitHub social preview. `assets/make-images.py` draws both.
+- `assets/`: the rstack logo in `assets/logo/`, the README hero, and the GitHub social preview. `assets/make-images.py` draws the hero, social preview, and gallery pairs.
 - `scripts/check.py`: the repo check. CI runs it on every push and pull request.
 
 ## Add or change a skill

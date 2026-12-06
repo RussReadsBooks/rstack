@@ -1,4 +1,4 @@
-# rstack
+<h1><img src="assets/logo/rstack-logo.svg" alt="rstack agent skills" width="320"></h1>
 
 [![check](https://github.com/RussReadsBooks/rstack/actions/workflows/check.yml/badge.svg)](https://github.com/RussReadsBooks/rstack/actions/workflows/check.yml)
 

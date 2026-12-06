@@ -1,5 +1,6 @@
-"""Draw the README hero image, the GitHub social preview, the plugin icon, and one labeled image for each
-before-and-after pair in the gallery. The hero and preview use figure 9, which shows real retrieval results.
+"""Draw the README hero image, the GitHub social preview, and one labeled image for each before-and-after pair in the
+gallery, branded with the rstack logo in assets/logo/. The hero and preview use figure 9, which shows real retrieval
+results.
 
 Run from the repo root:
     uv run --with matplotlib --with pillow python assets/make-images.py
@@ -18,6 +19,10 @@ import deslopfig as fs  # noqa: E402
 BEFORE = ROOT / "gallery" / "before" / "09-six-channel-concepts.png"
 AFTER = ROOT / "skills" / "deslop-figures" / "examples" / "09-six-channel-concepts" / "figure.png"
 OUT = Path(__file__).resolve().parent
+MARK = mpimg.imread(OUT / "logo" / "rstack-mark.png")
+LOGO = mpimg.imread(OUT / "logo" / "rstack-logo.png")
+BRAND_BLUE = "#2970FF"
+URL = "github.com/RussReadsBooks/rstack"
 
 fs.use()
 before, after = mpimg.imread(BEFORE), mpimg.imread(AFTER)
@@ -32,13 +37,14 @@ def save(fig, path, dpi):
     Image.open(buf).convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
 
 
-def show(fig, img, left, bottom, width, height):
-    """Put an image on the figure in figure fractions, with a hairline around it so its white page reads as a card."""
+def show(fig, img, left, bottom, width, height, border=True):
+    """Put an image on the figure in figure fractions, optionally framed with a hairline."""
     ax = fig.add_axes([left, bottom, width, height])
     ax.imshow(img, interpolation="lanczos")
     ax.axis("off")
-    fig.patches.append(plt.Rectangle((left, bottom), width, height, transform=fig.transFigure,
-                                     fill=False, edgecolor=fs.GRID, lw=1.0))
+    if border:
+        fig.patches.append(plt.Rectangle((left, bottom), width, height, transform=fig.transFigure,
+                                         fill=False, edgecolor=fs.GRID, lw=1.0))
 
 
 def pair(fig, top, bottom, label_size, gap_in=0.35, same="width", imgs=None):
@@ -66,32 +72,19 @@ def pair(fig, top, bottom, label_size, gap_in=0.35, same="width", imgs=None):
         x += w + gap_in
 
 
-ICON = ROOT / ".claude-plugin" / "icon.png"
-URL = "github.com/RussReadsBooks/rstack"
-
-# Plugin icon: 1024 px square, for the plugin directory listing. Drawn first, because the brand strip uses it.
-fig = plt.figure(figsize=(10.24, 10.24), dpi=100)
-fig.patch.set_facecolor(fs.INK)
-fig.text(0.425, 0.53, "r", ha="center", va="center", fontsize=620, fontweight="bold", color="white")
-fig.patches.append(plt.Rectangle((0.585, 0.297), 0.1, 0.1, transform=fig.transFigure, color=fs.ACCENT))
-fig.savefig(ICON, dpi=100, facecolor=fs.INK)
-plt.close(fig)
-icon = mpimg.imread(ICON)
-
-W, GAP, CAPTION, PAD, BRAND = 12.0, 0.35, 0.55, 0.3, 0.62  # inches
+W, GAP, CAPTION, PAD, BRAND = 12.0, 0.35, 0.55, 0.3, 0.64  # inches
 
 
 def brand(fig):
-    """The strip along the bottom: a hairline, the icon and name on the left, the address on the right."""
+    """The strip along the bottom: a hairline, the rstack mark and name on the left, the address on the right."""
     fw, fh = fig.get_size_inches()
-    side, mid, mark = 0.2, BRAND / 2, 0.36
+    side, mid, mark_h = 0.2, BRAND / 2, 0.40
+    mark_w = mark_h * MARK.shape[1] / MARK.shape[0]
     fig.add_artist(plt.Line2D([side / fw, 1 - side / fw], [BRAND / fh] * 2, color=fs.GRID, lw=1.0))
-    ax = fig.add_axes([side / fw, (mid - mark / 2) / fh, mark / fw, mark / fh])
-    ax.imshow(icon, interpolation="lanczos")
-    ax.axis("off")
-    x = side + mark + 0.14
-    fig.text(x / fw, mid / fh, "rstack", ha="left", va="center", fontsize=17, fontweight="bold", color=fs.INK)
-    x += fs.measure("rstack", size=17, bold=True)[0] + 0.15
+    show(fig, MARK, side / fw, (mid - mark_h / 2) / fh, mark_w / fw, mark_h / fh, border=False)
+    x = side + mark_w + 0.12
+    fig.text(x / fw, mid / fh, "rstack", ha="left", va="center", fontsize=17, fontweight="bold", color=BRAND_BLUE)
+    x += fs.measure("rstack", size=17, bold=True)[0] + 0.16
     fig.text(x / fw, mid / fh, "Agent skills for clean writing and clear figures", ha="left", va="center",
              fontsize=13, color=fs.MUTED)
     fig.text(1 - side / fw, mid / fh, URL, ha="right", va="center", fontsize=13, color=fs.INK)
@@ -116,13 +109,16 @@ def pair_image(b, a, path, same=None):
 # README hero
 pair_image(before, after, OUT / "hero.png", same="width")
 
-# GitHub social preview: 1280 x 640, name and tagline over the pair.
-fig = plt.figure(figsize=(12.8, 6.4), dpi=100)
+# GitHub social preview: 1280 x 640, logo and tagline over the pair.
+FW, FH = 12.8, 6.4
+fig = plt.figure(figsize=(FW, FH), dpi=100)
 fig.patch.set_facecolor("white")
-fig.text(0.5, 0.905, "rstack", ha="center", va="center", fontsize=54, fontweight="bold", color=fs.INK)
-fig.text(0.5, 0.80, "Agent skills for clean writing, clear figures, and questions you answer in one reply",
-         ha="center", va="center", fontsize=21, color=fs.MUTED)
-pair(fig, top=0.65, bottom=0.03, label_size=16, same="height")
+logo_h = 1.02
+logo_w = logo_h * LOGO.shape[1] / LOGO.shape[0]
+show(fig, LOGO, (FW - logo_w) / 2 / FW, 0.805, logo_w / FW, logo_h / FH, border=False)
+fig.text(0.5, 0.745, "Clean writing, clear figures, and questions you answer in one reply",
+         ha="center", va="center", fontsize=20, color=fs.MUTED)
+pair(fig, top=0.625, bottom=0.03, label_size=16, same="height")
 fig.savefig(OUT / "social-preview.png", dpi=100, facecolor="white")
 plt.close(fig)
 
@@ -133,4 +129,4 @@ for path in sorted((ROOT / "gallery" / "before").glob("*.png")):
     b = mpimg.imread(path)
     a = mpimg.imread(ROOT / "skills" / "deslop-figures" / "examples" / path.stem / "figure.png")
     pair_image(b, a, PAIRS / path.name)
-print("wrote icon, hero, social preview, and", len(list(PAIRS.glob("*.png"))), "gallery pairs")
+print("wrote hero, social preview, and", len(list(PAIRS.glob("*.png"))), "gallery pairs")
