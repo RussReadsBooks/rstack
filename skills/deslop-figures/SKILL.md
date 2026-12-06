@@ -52,7 +52,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **W5** Names are plain words. A code follows in gray parentheses only when the document uses that code, as in "Peak load (R4)".
 - **W6** A footnote is one gray line of at most two short sentences, and only when it changes how the plot is read. Example: "One load case, at room temperature."
 - **W7** Every other word on the figure has to say something the marks do not. Cut a legend that repeats the colors, a label that repeats the axis, and a subtitle that lists settings.
-- **W8** Run every word on the figure through `/unslop` before you render: the title, byline, labels, and footnote.
+- **W8** Run every word on the figure through the `deslop-writing` skill before you render: the title, byline, labels, and footnote.
 - **W9** You set every line break. Titles and labels sit on one line. Widen the box before you wrap. Break longer text by hand into lines of near-equal length.
 - **W10** Only when the user asks for the conclusion to be spelled out, as on a slide, state it in a pale box with a curved arrow using `fs.note`.
 
