@@ -1,7 +1,7 @@
 {
   "name": "rstack",
   "description": "Russell Newman's agent skills.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "author": { "name": "Russell Newman" },
   "license": "MIT"
 }
