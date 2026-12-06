@@ -2,6 +2,11 @@
 
 The version here matches `version` in every plugin manifest. `scripts/check.py` fails when they differ.
 
+## 0.4.1 (2026-12-06)
+
+- Added `skills/deslop-figures/influences.md`, which maps the rules of `deslop-figures` to the books behind it: all seven of Edward Tufte's visual design books, Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, and related classics by Cleveland, Wilke, Knaflic, Cairo, Bertin, and Munzner.
+- Updated the `deslop-figures` frontmatter description, `README.md`, `gallery/README.md`, and plugin manifest descriptions and keywords for discoverability across GitHub, plugin marketplaces, `skills.sh`, and search engines.
+
 ## 0.4.0 (2026-12-06)
 
 - New skill: `vomit-draft`, which writes a rough first draft of a long piece into your document from a brain dump, and marks every gap with TK.

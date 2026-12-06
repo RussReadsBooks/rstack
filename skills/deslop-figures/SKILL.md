@@ -1,7 +1,7 @@
 ---
 name: deslop-figures
 description: >-
-  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, a diagram, a table drawn as a picture, or a quick sketch to explain something. The user rejects any figure made without it.
+  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, a diagram, a table drawn as a picture, or a quick sketch to explain something. Enforces Edward Tufte, Stephen Few, and publication-quality matplotlib standards: direct labeling, no chartjunk, dot plots over bar charts, honest scales, and automated layout checks. The user rejects any figure made without it.
 ---
 
 # Deslop Figures
@@ -28,7 +28,7 @@ This skill overrides the bundled `dataviz` skill wherever the two differ. Each r
 - Tag every figure with where its numbers came from.
 - Put as much on one page as stays clear.
 
-Where these rules are silent, follow Edward Tufte's *The Visual Display of Quantitative Information*. Where the two differ, these rules win.
+Where these rules are silent, follow Edward Tufte's *The Visual Display of Quantitative Information* and Stephen Few's *Show Me the Numbers*. Where the books and these rules differ, these rules win. See [influences.md](influences.md) for the books and chart-honesty principles behind these rules.
 
 ## Steps
 
