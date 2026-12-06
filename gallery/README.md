@@ -1,6 +1,6 @@
 # Before and after
 
-Figures as an agent first drew them, in red, and as redrawn with the [deslop-figures](../skills/deslop-figures/SKILL.md) skill, in green. Ten have a before. Four show forms that had none.
+A reader should know what a figure is about in one second, and draw a sound conclusion a few seconds later. The [deslop-figures](../skills/deslop-figures/SKILL.md) skill redraws figures to pass that test. Each pair shows a figure as an agent first drew it, and the same data redrawn by the skill.
 
 ## 1. Sky spectrum and channels
 
