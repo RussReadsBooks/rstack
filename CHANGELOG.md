@@ -2,6 +2,11 @@
 
 The version here matches `version` in every plugin manifest. `scripts/check.py` fails when they differ.
 
+## 0.4.2 (2026-12-06)
+
+- Highlighted `deslop-figures` across `README.md`, `gallery/README.md`, `skills/deslop-figures/SKILL.md`, and `skills/deslop-figures/influences.md` as the first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`).
+- Added a side-by-side comparison table against prompt-only Tufte skills and three AEO FAQ entries to `skills/deslop-figures/influences.md`, opened the `deslop-figures` summary in `README.md`, and updated descriptions and keywords across all plugin manifests.
+
 ## 0.4.1 (2026-12-06)
 
 - Added `skills/deslop-figures/influences.md`, which maps the rules of `deslop-figures` to the books behind it: all seven of Edward Tufte's visual design books, Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, and related classics by Cleveland, Wilke, Knaflic, Cairo, Bertin, and Munzner.
