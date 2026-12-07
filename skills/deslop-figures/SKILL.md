@@ -1,7 +1,7 @@
 ---
 name: deslop-figures
 description: >-
-  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, a diagram, a table drawn as a picture, or a quick sketch to explain something. Enforces Edward Tufte, Stephen Few, and publication-quality matplotlib standards: direct labeling, no chartjunk, dot plots over bar charts, honest scales, and automated layout checks. The user rejects any figure made without it.
+  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, a diagram, a table drawn as a picture, or a quick sketch to explain something. Enforces Edward Tufte-inspired, publication-quality matplotlib standards with bundled IBM Plex Sans fonts, a drop-in Python plotting library (deslopfig), direct labeling, no chartjunk, dot plots over bar charts, honest scales, and an automated render checker. The user rejects any figure made without it.
 ---
 
 # Deslop Figures

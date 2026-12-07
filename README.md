@@ -2,7 +2,9 @@
 
 [![check](https://github.com/RussReadsBooks/rstack/actions/workflows/check.yml/badge.svg)](https://github.com/RussReadsBooks/rstack/actions/workflows/check.yml)
 
-Agent skills that make your agent write like a person, draw figures a reader gets in one second, and ask you questions you can answer in one reply. They work in Claude Code, Codex, Cursor, and any agent that reads [Agent Skills](https://agentskills.io).
+Agent skills that make your agent write like a person, draw figures a reader gets in one second, and ask you questions you can answer in one reply. They work in Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, and any agent that reads [Agent Skills](https://agentskills.io).
+
+rstack includes [deslop-figures](skills/deslop-figures/SKILL.md), the first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`).
 
 I'm an aerospace engineer, and I use these every day on memos, papers, and design reviews. Each one captures a habit I want my agents to have by default, so I don't have to explain it every session.
 
@@ -12,7 +14,7 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 
 | Skill | Say | What it does |
 | --- | --- | --- |
-| [deslop-figures](skills/deslop-figures/SKILL.md) | (automatic for any figure) | Draws Tufte- and Few-inspired publication-quality matplotlib plots, tables, and diagrams a reader understands in one second, with a Python module that enforces the style and checks the render. [Gallery](gallery/README.md), [Influences](skills/deslop-figures/influences.md) |
+| [deslop-figures](skills/deslop-figures/SKILL.md) | (automatic for any figure) | The first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`) for plots, tables, and diagrams a reader understands in one second. [Gallery](gallery/README.md), [Influences](skills/deslop-figures/influences.md) |
 | [deslop-writing](skills/deslop-writing/SKILL.md) | "deslop this" | Cuts the habits that mark text as AI-written: em dashes, filler, inflated words, and vague claims. |
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
@@ -113,7 +115,7 @@ Install the rstack agent skills from https://github.com/RussReadsBooks/rstack us
 
 ## Gallery
 
-More figures as an AI agent first drew them, then redrawn with `deslop-figures` using Edward Tufte's data-ink principles, Stephen Few's dot plots and tables, and direct labeling.
+More figures as an AI agent first drew them, then redrawn with `deslop-figures` so a reader understands the subject in one second and draws a sound conclusion in the next. Every figure uses the bundled IBM Plex Sans fonts, the drop-in `deslopfig` matplotlib library, and the automated `fs.check` render checker. The rules follow Edward Tufte's data-ink principles, dot plots over bar charts, and direct labeling.
 
 ![Twilight sky spectrum, before and after](gallery/pairs/01-sky-spectrum.png)
 
@@ -125,14 +127,20 @@ See all fourteen in the [gallery](gallery/README.md).
 
 ## What each skill does
 
-<details>
-<summary><strong>deslop-figures</strong>: Edward Tufte-inspired matplotlib figures a reader understands in one second</summary>
+<details open>
+<summary><strong>deslop-figures</strong>: the first Tufte-inspired matplotlib skill on GitHub with bundled fonts, a drop-in library, and a render checker</summary>
 
-This skill draws publication-quality scientific and engineering figures in Python and matplotlib. The title names the subject rather than a slide-deck claim. Labels sit on the data, not in a legend. Bar charts become Cleveland-style dot plots on shared scales. The palette is gray plus one accent color, every number sits beside a requirement or comparison, and a footer stamps where the numbers came from.
+`deslop-figures` compresses over forty years of Edward Tufte-inspired graphical design and technical presentation, plus fifteen years of aerospace hardware reviews, into one skill that draws publication-quality matplotlib plots, data-bar tables, and box-and-arrow diagrams on the first shot. A reader understands what the figure is about in one second and draws a sound conclusion in the next.
 
-The rules come from Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, and Alberto Cairo's *How Charts Lie*. Unlike prompt-only Tufte skills, it ships `deslopfig`, a drop-in matplotlib module and style sheet that enforces the layout and runs `fs.check` to catch overlapping text, wasted space, and missing source tags before you see the plot.
+Unlike prompt-only Tufte skills that leave an agent to rewrite styling boilerplate and hope labels do not collide, `deslop-figures` is the first Edward Tufte-inspired agent skill on GitHub that bundles all three parts in one package:
 
-See all fourteen pairs in the [gallery](gallery/README.md) and the rule-by-rule reading list in [influences.md](skills/deslop-figures/influences.md).
+- **Bundled fonts.** Ships `IBM Plex Sans` (`IBMPlexSans-Regular.ttf` and `IBMPlexSans-Bold.ttf`, SIL Open Font License) and registers the font inside `fs.use()`, so figures keep the same typography and line breaks on macOS, Linux, Windows, and CI without system font installs.
+- **Drop-in matplotlib library (`deslopfig`).** Pairs `deslopfig/__init__.py` and `deslopfig.mplstyle` with helpers for direct end-label fanning, translucent uncertainty bands, real wavelength colors, zero-centered residual axes, Cleveland-style dot plots with row guides, two-hairline data-bar tables, box-and-arrow diagrams, twelve source basis tags, and `PROVISIONAL` or `NOTIONAL` watermarks.
+- **Automated render checker (`fs.check`).** Runs on every `fs.save()` call to catch overlapping text, clipped labels, wrapped titles, wasted margins, crammed data, wrong aspect ratios, and missing provenance tags before you see the plot. The agent then opens and inspects the PNG itself.
+
+The rules come from Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, *Visual and Statistical Thinking*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, and Alberto Cairo's *How Charts Lie*.
+
+See all fourteen pairs in the [gallery](gallery/README.md), the fourteen runnable model scripts in [examples](skills/deslop-figures/examples/README.md), and the rule-by-rule reading list and FAQ in [influences.md](skills/deslop-figures/influences.md).
 
 Needs Python 3 and matplotlib.
 
