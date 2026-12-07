@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="349.2pt" viewBox="0 0 518.4 349.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T09:15:27.357814</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 349.2 
+L 518.4 349.2 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 147.6 130.32 
+L 280.8 130.32 
+L 280.8 98.64 
+L 147.6 98.64 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #e3edf8; stroke: #1f5fa8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 280.8 130.32 
+L 338.4 130.32 
+L 338.4 98.64 
+L 280.8 98.64 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #fdeaea; stroke-dasharray: 3.9,2.6; stroke-dashoffset: 0; stroke: #c8312b; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 236.16 169.2 
+L 325.44 169.2 
+Q 329.76 169.2 329.76 164.88 
+L 329.76 150.48 
+Q 329.76 146.16 325.44 146.16 
+L 236.16 146.16 
+Q 231.84 146.16 231.84 150.48 
+L 231.84 164.88 
+Q 231.84 169.2 236.16 169.2 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #f7edcf; stroke: #a8790a; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 280.8 138.083906 
+Q 280.8 140.402327 280.8 141.043696 
+" clip-path="url(#p2c23a9a7a8)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 283 136.643696 
+L 280.8 141.043696 
+L 278.6 136.643696 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 280.8 172.639687 
+Q 280.8 176.398073 280.8 178.479407 
+" clip-path="url(#p2c23a9a7a8)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 283 174.079407 
+L 280.8 178.479407 
+L 278.6 174.079407 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 147.6 216.72 
+L 280.8 216.72 
+L 280.8 185.04 
+L 147.6 185.04 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #f3f4f6; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #c9ced6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 280.8 216.72 
+L 421.2 216.72 
+L 421.2 185.04 
+L 280.8 185.04 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #f8e6e0; stroke: #b5452a; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 432.72 216.72 
+L 488.88 216.72 
+Q 493.2 216.72 493.2 212.4 
+L 493.2 189.36 
+Q 493.2 185.04 488.88 185.04 
+L 432.72 185.04 
+Q 428.4 185.04 428.4 189.36 
+L 428.4 212.4 
+Q 428.4 216.72 432.72 216.72 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #e1f2e6; stroke: #2f8a4f; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 36 313.2 
+L 144 313.2 
+Q 151.92 313.2 151.92 305.28 
+L 151.92 277.92 
+Q 151.92 270 144 270 
+L 36 270 
+Q 28.08 270 28.08 277.92 
+L 28.08 305.28 
+Q 28.08 313.2 36 313.2 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #f3f4f6; stroke: #8a9099; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 205.2 313.2 
+L 313.2 313.2 
+Q 321.12 313.2 321.12 305.28 
+L 321.12 277.92 
+Q 321.12 270 313.2 270 
+L 205.2 270 
+Q 197.28 270 197.28 277.92 
+L 197.28 305.28 
+Q 197.28 313.2 205.2 313.2 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #f7edcf; stroke: #a8790a; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 374.4 313.2 
+L 482.4 313.2 
+Q 490.32 313.2 490.32 305.28 
+L 490.32 277.92 
+Q 490.32 270 482.4 270 
+L 374.4 270 
+Q 366.48 270 366.48 277.92 
+L 366.48 305.28 
+Q 366.48 313.2 374.4 313.2 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #e1f2e6; stroke: #2f8a4f; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 156.796436 291.6 
+Q 174.599832 291.6 190.726178 291.6 
+" clip-path="url(#p2c23a9a7a8)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 186.326178 289.4 
+L 190.726178 291.6 
+L 186.326178 293.8 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 325.996436 291.6 
+Q 343.799832 291.6 359.926178 291.6 
+" clip-path="url(#p2c23a9a7a8)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 355.526178 289.4 
+L 359.926178 291.6 
+L 355.526178 293.8 
+z
+" clip-path="url(#p2c23a9a7a8)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 25.2 236.88 
+L 493.2 236.88 
+" clip-path="url(#p2c23a9a7a8)" style="fill: none; stroke: #dde0e5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1d2733" x="25.2" y="75.8" transform="rotate(-0 25.2 75.8)">1. Surviving Spot Preemption With Checkpoints and Retries</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1d2733" x="25.2" y="111.52" transform="rotate(-0 25.2 111.52)">Attempt 1</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #5a6472" x="25.2" y="125.5" transform="rotate(-0 25.2 125.5)">Spot machine A</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1f5fa8" x="214.2" y="116.804" transform="rotate(-0 214.2 116.804)">Compute (0 to 4 min)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #c8312b" x="309.6" y="116.72" transform="rotate(-0 309.6 116.72)">Lost</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #c8312b" x="349.92" y="111.184" transform="rotate(-0 349.92 111.184)">Spot machine reclaimed</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.2px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #5a6472" x="349.92" y="125.416" transform="rotate(-0 349.92 125.416)">Task returns to work queue</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #a8790a" x="280.8" y="160.004" transform="rotate(-0 280.8 160.004)">Checkpoint saved</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #b5452a" x="25.2" y="197.92" transform="rotate(-0 25.2 197.92)">Attempt 2 (Retry)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #5a6472" x="25.2" y="211.9" transform="rotate(-0 25.2 211.9)">Machine B</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="214.2" y="203.12" transform="rotate(-0 214.2 203.12)">Skipped (loaded checkpoint)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #b5452a" x="351" y="203.204" transform="rotate(-0 351 203.204)">Resume compute (4 to 8 min)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #2f8a4f" x="460.8" y="203.344" transform="rotate(-0 460.8 203.344)">Result</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1d2733" x="25.2" y="255.8" transform="rotate(-0 25.2 255.8)">2. Idempotent Writes Make Retries Safe</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="90" y="279.191" transform="rotate(-0 90 279.191)">Write Temp File</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; fill: #5a6472" transform="translate(67.93625 294.5125)">result.tmp</text>
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; fill: #5a6472" transform="translate(39.336055 307.731602)">(safe if killed mid-write)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #a8790a" x="259.2" y="279.191" transform="rotate(-0 259.2 279.191)">Atomic Rename</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; fill: #5a6472" transform="translate(231.707891 294.5125)">result.tmp to</text>
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; fill: #5a6472" transform="translate(228.898711 307.3375)">result.parquet</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #2f8a4f" x="428.4" y="279.191" transform="rotate(-0 428.4 279.191)">Idempotent Result</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; fill: #5a6472" transform="translate(382.885352 295.405352)">Identical file whether</text>
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; fill: #5a6472" transform="translate(388.88 308.230352)">run once or retried</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #3b4a5c" x="174.6" y="279.43" transform="rotate(-0 174.6 279.43)">Complete</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #3b4a5c" x="343.8" y="279.43" transform="rotate(-0 343.8 279.43)">Commit</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 280.8 136.08 
+L 280.8 92.88 
+" clip-path="url(#p2c23a9a7a8)" style="fill: none; stroke: #a8790a; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <defs>
+     <path id="md285f1de1c" d="M -2.25 4.5 
+L 0 2.25 
+L 2.25 4.5 
+L 4.5 2.25 
+L 2.25 0 
+L 4.5 -2.25 
+L 2.25 -4.5 
+L 0 -2.25 
+L -2.25 -4.5 
+L -4.5 -2.25 
+L -2.25 0 
+L -4.5 2.25 
+z
+" style="stroke: #ffffff; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p2c23a9a7a8)">
+     <use xlink:href="#md285f1de1c" x="338.4" y="114.48" style="fill: #c8312b; stroke: #ffffff; stroke-linejoin: miter"/>
+    </g>
+   </g>
+  </g>
+  <g id="title">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="259.2" y="30.4" transform="rotate(-0 259.2 30.4)">Idempotency, Retries, and Checkpoints</text>
+  </g>
+  <g id="byline">
+   <text style="font-size: 11.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="259.2" y="51.46" transform="rotate(-0 259.2 51.46)">Tasks survive spot preemption by resuming from checkpoints and committing atomically</text>
+  </g>
+  <g id="footer">
+   <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #9a9a9a" x="10.368" y="340.346" transform="rotate(-0 10.368 340.346)">© 2026 Russell Newman · russellnewman.com</text>
+  </g>
+  <g id="footer">
+   <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #9a9a9a" x="510.624" y="340.346" transform="rotate(-0 510.624 340.346)">Figure V1.0</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2c23a9a7a8">
+   <rect x="0" y="0" width="518.4" height="349.2"/>
+  </clipPath>
+ </defs>
+</svg>

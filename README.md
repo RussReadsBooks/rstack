@@ -19,6 +19,7 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
 | [how-to-ask-good-questions](skills/how-to-ask-good-questions/SKILL.md) | (automatic before any question) | Makes the agent decide small things itself and send every real decision in one message you answer with "1A 2B". |
+| [rstack-compute](skills/rstack-compute/SKILL.md) | "rstack compute" | Draft meta-skill for the Compute Loop: finishes heavy computing in the least wall-clock time on local cores, GPUs, and rented cloud fleets, and improves the next run between questions. |
 | [setup-rstack](skills/setup-rstack/SKILL.md) | "set up rstack" | Asks five questions, then writes the standing rules you pick into your agent file. Run it once after you install. |
 
 ## Install

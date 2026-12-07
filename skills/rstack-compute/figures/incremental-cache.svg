@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="356.4pt" viewBox="0 0 518.4 356.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T09:10:53.676612</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 356.4 
+L 518.4 356.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.24 109.8 
+L 116.64 109.8 
+Q 120.96 109.8 120.96 105.48 
+L 120.96 97.56 
+Q 120.96 93.24 116.64 93.24 
+L 30.24 93.24 
+Q 25.92 93.24 25.92 97.56 
+L 25.92 105.48 
+Q 25.92 109.8 30.24 109.8 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e3edf8; stroke: #1f5fa8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 30.24 131.4 
+L 116.64 131.4 
+Q 120.96 131.4 120.96 127.08 
+L 120.96 119.16 
+Q 120.96 114.84 116.64 114.84 
+L 30.24 114.84 
+Q 25.92 114.84 25.92 119.16 
+L 25.92 127.08 
+Q 25.92 131.4 30.24 131.4 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e3edf8; stroke: #1f5fa8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 30.24 153 
+L 116.64 153 
+Q 120.96 153 120.96 148.68 
+L 120.96 140.76 
+Q 120.96 136.44 116.64 136.44 
+L 30.24 136.44 
+Q 25.92 136.44 25.92 140.76 
+L 25.92 148.68 
+Q 25.92 153 30.24 153 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e3edf8; stroke: #1f5fa8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 30.24 174.6 
+L 116.64 174.6 
+Q 120.96 174.6 120.96 170.28 
+L 120.96 162.36 
+Q 120.96 158.04 116.64 158.04 
+L 30.24 158.04 
+Q 25.92 158.04 25.92 162.36 
+L 25.92 170.28 
+Q 25.92 174.6 30.24 174.6 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e3edf8; stroke: #1f5fa8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 138.799687 133.92 
+Q 142.558073 133.92 144.639407 133.92 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 140.239407 131.72 
+L 144.639407 133.92 
+L 140.239407 136.12 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 157.68 158.4 
+L 216.72 158.4 
+Q 224.64 158.4 224.64 150.48 
+L 224.64 117.36 
+Q 224.64 109.44 216.72 109.44 
+L 157.68 109.44 
+Q 149.76 109.44 149.76 117.36 
+L 149.76 150.48 
+Q 149.76 158.4 157.68 158.4 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #f7edcf; stroke: #a8790a; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 229.517227 133.92 
+Q 246.237026 133.92 261.279775 133.92 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 256.879775 131.72 
+L 261.279775 133.92 
+L 256.879775 136.12 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 275.04 158.4 
+L 341.28 158.4 
+Q 349.2 158.4 349.2 150.48 
+L 349.2 117.36 
+Q 349.2 109.44 341.28 109.44 
+L 275.04 109.44 
+Q 267.12 109.44 267.12 117.36 
+L 267.12 150.48 
+Q 267.12 158.4 275.04 158.4 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #f3f4f6; stroke: #8a9099; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 371.52 108.72 
+Q 375.558398 108.72 377.919746 108.72 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 373.519746 106.52 
+L 377.919746 108.72 
+L 373.519746 110.92 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 371.52 159.12 
+Q 375.558398 159.12 377.919746 159.12 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 373.519746 156.92 
+L 377.919746 159.12 
+L 373.519746 161.32 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 391.68 128.16 
+L 483.84 128.16 
+Q 491.76 128.16 491.76 120.24 
+L 491.76 97.2 
+Q 491.76 89.28 483.84 89.28 
+L 391.68 89.28 
+Q 383.76 89.28 383.76 97.2 
+L 383.76 120.24 
+Q 383.76 128.16 391.68 128.16 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e1f2e6; stroke: #2f8a4f; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 391.68 178.56 
+L 483.84 178.56 
+Q 491.76 178.56 491.76 170.64 
+L 491.76 147.6 
+Q 491.76 139.68 483.84 139.68 
+L 391.68 139.68 
+Q 383.76 139.68 383.76 147.6 
+L 383.76 170.64 
+Q 383.76 178.56 391.68 178.56 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #f8e6e0; stroke: #b5452a; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 43.92 264.24 
+L 140.4 264.24 
+Q 148.32 264.24 148.32 256.32 
+L 148.32 234.72 
+Q 148.32 226.8 140.4 226.8 
+L 43.92 226.8 
+Q 36 226.8 36 234.72 
+L 36 256.32 
+Q 36 264.24 43.92 264.24 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e1f2e6; stroke: #2f8a4f; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 43.92 314.64 
+L 140.4 314.64 
+Q 148.32 314.64 148.32 306.72 
+L 148.32 285.12 
+Q 148.32 277.2 140.4 277.2 
+L 43.92 277.2 
+Q 36 277.2 36 285.12 
+L 36 306.72 
+Q 36 314.64 43.92 314.64 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e1f2e6; stroke: #2f8a4f; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 210.96 264.24 
+L 307.44 264.24 
+Q 315.36 264.24 315.36 256.32 
+L 315.36 234.72 
+Q 315.36 226.8 307.44 226.8 
+L 210.96 226.8 
+Q 203.04 226.8 203.04 234.72 
+L 203.04 256.32 
+Q 203.04 264.24 210.96 264.24 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #e1f2e6; stroke: #2f8a4f; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 210.96 314.64 
+L 307.44 314.64 
+Q 315.36 314.64 315.36 306.72 
+L 315.36 285.12 
+Q 315.36 277.2 307.44 277.2 
+L 210.96 277.2 
+Q 203.04 277.2 203.04 285.12 
+L 203.04 306.72 
+Q 203.04 314.64 210.96 314.64 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #f8e6e0; stroke: #b5452a; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 375.84 293.04 
+L 476.64 293.04 
+Q 484.56 293.04 484.56 285.12 
+L 484.56 256.32 
+Q 484.56 248.4 476.64 248.4 
+L 375.84 248.4 
+Q 367.92 248.4 367.92 256.32 
+L 367.92 285.12 
+Q 367.92 293.04 375.84 293.04 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #f8e6e0; stroke: #b5452a; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 153.918369 245.52 
+Q 175.680343 245.52 195.765265 245.52 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 191.365265 243.32 
+L 195.765265 245.52 
+L 191.365265 247.72 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 153.918369 295.92 
+Q 175.680343 295.92 195.765265 295.92 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 191.365265 293.72 
+L 195.765265 295.92 
+L 191.365265 298.12 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 342.72 260.64 
+Q 353.240156 260.64 362.083262 260.64 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 357.683262 258.44 
+L 362.083262 260.64 
+L 357.683262 262.84 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 342.72 280.8 
+Q 353.240156 280.8 362.083262 280.8 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 357.683262 278.6 
+L 362.083262 280.8 
+L 357.683262 283 
+z
+" clip-path="url(#pfbb2cb86a6)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 123.84 101.52 
+L 136.8 101.52 
+L 136.8 133.92 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 123.84 123.12 
+L 136.8 123.12 
+L 136.8 133.92 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 123.84 144.72 
+L 136.8 144.72 
+L 136.8 133.92 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 123.84 166.32 
+L 136.8 166.32 
+L 136.8 133.92 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 351.36 125.28 
+L 371.52 125.28 
+L 371.52 108.72 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 351.36 142.56 
+L 371.52 142.56 
+L 371.52 159.12 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 25.2 189.36 
+L 493.2 189.36 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #dde0e5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 318.96 245.52 
+L 342.72 245.52 
+L 342.72 260.64 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 318.96 295.92 
+L 342.72 295.92 
+L 342.72 280.8 
+" clip-path="url(#pfbb2cb86a6)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1d2733" x="25.2" y="80.26" transform="rotate(-0 25.2 80.26)">1. Cache Key Lookup</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="73.44" y="103.9" transform="rotate(-0 73.44 103.9)">Stage name</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="73.44" y="125.5" transform="rotate(-0 73.44 125.5)">Cache version</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="73.44" y="147.1" transform="rotate(-0 73.44 147.1)">Parameters</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="73.44" y="168.7" transform="rotate(-0 73.44 168.7)">Input hashes</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #a8790a" x="187.2" y="126.175" transform="rotate(-0 187.2 126.175)">Cache Key</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="187.2" y="146.900352" transform="rotate(-0 187.2 146.900352)">a7f3c9...</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #3b4a5c" x="246.24" y="121.75" transform="rotate(-0 246.24 121.75)">Lookup</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="308.16" y="126.175" transform="rotate(-0 308.16 126.175)">Cache</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="308.16" y="146.0075" transform="rotate(-0 308.16 146.0075)">Key to result</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #2f8a4f" x="437.76" y="102.431667" transform="rotate(-0 437.76 102.431667)">Cache Hit</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="437.76" y="119.853685" transform="rotate(-0 437.76 119.853685)">Reuse stored result</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #b5452a" x="437.76" y="152.831667" transform="rotate(-0 437.76 152.831667)">Cache Miss</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="437.76" y="169.360833" transform="rotate(-0 437.76 169.360833)">Compute and store</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1d2733" x="25.2" y="209.86" transform="rotate(-0 25.2 209.86)">2. Incremental Computation on Run 2</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #5a6472" x="243.36" y="209.3" transform="rotate(-0 243.36 209.3)">One parameter changed in Stage 2 (Branch B)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #2f8a4f" x="92.16" y="239.248333" transform="rotate(-0 92.16 239.248333)">Stage 1A: Prep</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="92.16" y="255.748268" transform="rotate(-0 92.16 255.748268)">Cache hit (reused)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #2f8a4f" x="92.16" y="289.648333" transform="rotate(-0 92.16 289.648333)">Stage 1B: Prep</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="92.16" y="306.148268" transform="rotate(-0 92.16 306.148268)">Cache hit (reused)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #2f8a4f" x="259.2" y="239.248333" transform="rotate(-0 259.2 239.248333)">Stage 2A: Solve</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="259.2" y="255.748268" transform="rotate(-0 259.2 255.748268)">Cache hit (reused)</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #b5452a" x="259.2" y="289.648333" transform="rotate(-0 259.2 289.648333)">Stage 2B: Solve</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="259.2" y="305.697018" transform="rotate(-0 259.2 305.697018)">Param changed: run</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #b5452a" x="426.24" y="263.248333" transform="rotate(-0 426.24 263.248333)">Stage 3: Roll-Up</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="426.24" y="282.44737" transform="rotate(-0 426.24 282.44737)">Downstream: run</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #3b4a5c" x="175.68" y="233.35" transform="rotate(-0 175.68 233.35)">Upstream</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #808080" x="259.2" y="329.98" transform="rotate(-0 259.2 329.98)">Unchanged upstream stages return stored results; only the edited stage and its downstream stages execute.</text>
+   </g>
+  </g>
+  <g id="title">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="259.2" y="30.4" transform="rotate(-0 259.2 30.4)">Content-Addressed Caching and Incremental Runs</text>
+  </g>
+  <g id="byline">
+   <text style="font-size: 11.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="259.2" y="51.46" transform="rotate(-0 259.2 51.46)">Each result is filed under a dependency hash so later runs skip unchanged stages</text>
+  </g>
+  <g id="footer">
+   <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #9a9a9a" x="10.368" y="347.402" transform="rotate(-0 10.368 347.402)">© 2026 Russell Newman · russellnewman.com</text>
+  </g>
+  <g id="footer">
+   <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #9a9a9a" x="510.624" y="347.402" transform="rotate(-0 510.624 347.402)">Figure V1.0</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfbb2cb86a6">
+   <rect x="0" y="0" width="518.4" height="356.4"/>
+  </clipPath>
+ </defs>
+</svg>
