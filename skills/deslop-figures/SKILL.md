@@ -8,7 +8,7 @@ description: >-
 
 Figures a reader understands in one second.
 
-Version 1.1. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
+Version 1.2. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
 
 The goal is a figure so clear that a person who looks at it for one second knows what it is about, and after a few more seconds draws a sound conclusion from it. The title tells them what they are looking at. The lines, dots, scales and labels lead them to the conclusion, so no sentence on the figure has to state it. When a reader cannot find the conclusion that fast, redraw the figure.
 
@@ -55,6 +55,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **W8** Run every word on the figure through the `deslop-writing` skill before you render: the title, byline, labels, and footnote.
 - **W9** You set every line break. Titles and labels sit on one line. Widen the box before you wrap. Break longer text by hand into lines of near-equal length.
 - **W10** Only when the user asks for the conclusion to be spelled out, as on a slide, state it in a pale box with a curved arrow using `fs.note`.
+- **W11** Write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`), never flat text and never Unicode superscript or subscript characters. Write `r"in$^3$"`, `r"m/s$^2$"`, `r"m$^{-2}$"`, `r"CO$_2$"`, `r"I$_{sp}$"`, and `r"$10^{-15}$"`, not `in3`, `m/s2`, `CO2`, `10^-15`, or `Isp`. `deslopfig` renders math text in IBM Plex Sans.
 
 ## Marks
 

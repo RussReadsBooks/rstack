@@ -17,7 +17,7 @@ d = np.load(HERE / "data.npz")
 f = d["f"]
 # key, name, colour, label x (GHz), label offset from the line (factor on the log axis)
 CASES = [
-    ("humid", "Humid", fs.SHADES[0], 25.0, None),
+    ("humid", "Humid", fs.SHADES[0], 25.0, 1.05),
     ("cloudy", "Cloudy", fs.GROUPS["orange"][0], 25.0, None),
     ("typical", "Typical", fs.SHADES[2], 25.4, 1.45),
     ("dry", "Dry", fs.SHADES[4], 37.0, 0.62),
@@ -33,7 +33,7 @@ def name(key, label):
     vap = f"{p1:.1f}" if p1 < 5 else f"{p1:.0f}"
     text = f"{label}, {vap} mm vapor"
     if p2 > 0:
-        text += f", {p2:.0f} g/m² liquid"
+        text += f", {p2:.0f} g/m$^2$ liquid"
     return text
 
 
@@ -58,7 +58,7 @@ def main():
 
     peak = 22.25  # the water vapour line, where the four lines are furthest apart
     for key, label, colour, x, factor in CASES:
-        y = at(key, peak) if factor is None else at(key, x) * factor
+        y = at(key, peak) * (factor or 1.0) if key in ("humid", "cloudy") else at(key, x) * factor
         fs.label(ax, x, y, name(key, label), color=colour)
 
     fs.axis_labels(ax, x=("Frequency", "GHz"), y=("Brightness Temperature", "K"))

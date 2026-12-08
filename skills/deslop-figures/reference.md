@@ -113,7 +113,7 @@ Unpainted lines come out gray. Color is a decision you make per line.
 | Call | Does |
 |---|---|
 | `fs.stamp(fig, version, basis=None, watermark=None)` | The footer: the project's corner, the basis tag and "Figure V1.0". `basis` takes one value from the list below, or `False` for a diagram or a project that uses no tags. `watermark=` takes PROVISIONAL or NOTIONAL, from the list below, for a figure that is not the plan. |
-| `fs.check(fig)` | Returns a list: text off the page, text on text, text that nearly touches, a title or byline that does not fit one line, a blank band at a page edge or under the title, limits that leave the data and its labels in a corner, a page taller than it is wide, a missing stamp, a missing basis tag. |
+| `fs.check(fig)` | Returns a list: text off the page, text on text, text that nearly touches, a title or byline that does not fit one line, flat-text units or formulas, Unicode superscripts or subscripts, missing font glyphs, a blank band at a page edge or under the title, limits that leave the data and its labels in a corner, a page taller than it is wide, a missing stamp, a missing basis tag. |
 | `fs.save(fig, path, tall=False)` | Runs `check`, writes PNG at 200 dpi and SVG. Refuses a figure with no stamp. |
 
 ## Basis
@@ -151,7 +151,7 @@ A watermark is the large word across a figure. It says the figure is not the pla
 - `fs.use()` raises if the font files are missing. Copy the whole `deslopfig/` folder, `fonts/` included. A silent fallback font changes every line break.
 - `plt.style.use(...)` and `sns.set_theme()` wipe the house style. Call `fs.use()` after them, or leave them out.
 - `bbox_inches="tight"` changes the page size. `fs.save` keeps the design width.
-- IBM Plex Sans has no superscript minus. Write powers with math text: `r"$10^{-15}$"`.
+- Write every superscript and subscript with matplotlib math text (`r"in$^3$"`, `r"m$^{-2}$"`, `r"CO$_2$"`, `r"I$_{sp}$"`, `r"$10^{-15}$"`). `deslopfig` renders math text in IBM Plex Sans, so every script matches the house font and avoids missing Unicode glyphs such as superscript minus.
 - `fs.check` measures text boxes only. A label can pass and still lie across a curve or a marker. Open the PNG.
 - Grids of cells and swatch keys have no helper. Draw them on `fs.canvas` with `matplotlib.patches.Rectangle` and `ax.text`.
 

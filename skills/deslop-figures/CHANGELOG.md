@@ -2,6 +2,11 @@
 
 The version here matches `__version__` in `deslopfig/__init__.py` and the version line in SKILL.md.
 
+## 1.2
+
+- W11: write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`), never flat text and never Unicode superscript or subscript characters.
+- `fs.check` now flags flat-text units and formulas, raw caret exponents, Unicode script characters, and glyphs missing from the bundled IBM Plex Sans font.
+
 ## 1.1
 
 - M20: label a before in red and an after in green, with the new `fs.BEFORE` and `fs.AFTER`.

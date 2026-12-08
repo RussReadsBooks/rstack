@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import os
+import re
 from pathlib import Path
 
 import matplotlib
@@ -14,13 +15,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
 from matplotlib import patheffects as pe
+from matplotlib.ft2font import FT2Font
 from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from matplotlib.text import Text
 from matplotlib.ticker import AutoMinorLocator, FuncFormatter, LogLocator, MaxNLocator, NullFormatter, NullLocator
 from matplotlib.transforms import offset_copy
 
-__version__ = "1.1"
+__version__ = "1.2"
 
 FONT = "IBM Plex Sans"
 WIDTH = 7.2  # inches. Every figure is designed at this width; height is free.
@@ -830,9 +832,55 @@ def _place_footnote(fig):
         t.set_va("top"); t.set_y(y)
 
 
+_FONT_GLYPHS = None
+_MATH_SPAN = re.compile(r"(?<!\\)\$[^$]+\$")
+_UNICODE_SCRIPT = re.compile(r"[\u00B2\u00B3\u00B9\u2070-\u209F]")
+_FLAT_CARET = re.compile(r"\^[+-]?\d+")
+_FLAT_UNIT = re.compile(
+    r"(?<![A-Za-z0-9_])("
+    r"(?:in|ft|yd|mi|mm|cm|km|um|µm|μm|nm|m)[23]"
+    r"|(?<=/)(?:s|hr|min)[23]"
+    r"|(?:in|ft|yd|mi|mm|cm|km|um|µm|μm|nm|m|s|sr|hr|min|K)-[123]"
+    r")(?![A-Za-z0-9_])"
+)
+_FLAT_FORMULA = re.compile(r"\b(?:CO2|H2O2?|N2O4?|NO2|O[234]|SO2|CH4|NH3|LH2|SF6|LiFePO4)\b")
+
+
+def _font_glyphs():
+    """Code points present in the bundled IBM Plex Sans font."""
+    global _FONT_GLYPHS
+    if _FONT_GLYPHS is None:
+        path = Path(__file__).parent / "fonts" / "IBMPlexSans-Regular.ttf"
+        _FONT_GLYPHS = set(FT2Font(str(path)).get_charmap().keys()) if path.exists() else set()
+    return _FONT_GLYPHS
+
+
+def _check_typography(s):
+    """Flag Unicode scripts, missing font glyphs, and flat-text units or chemical formulas (W11)."""
+    plain = _MATH_SPAN.sub(" ", s)
+    out = []
+    if (m := _UNICODE_SCRIPT.search(plain)):
+        out.append(f"Unicode superscript/subscript {m.group(0)!r} in {s!r}: use math text ($...$) so every script "
+                   "renders in IBM Plex Sans")
+    glyphs = _font_glyphs()
+    if glyphs:
+        missing = sorted({ch for ch in plain if not ch.isspace() and ord(ch) not in glyphs
+                          and not _UNICODE_SCRIPT.match(ch)})
+        if missing:
+            out.append(f"font lacks glyph(s) {', '.join(repr(c) for c in missing)} in {s!r}")
+    if (m := _FLAT_CARET.search(plain)):
+        out.append(f"raw caret exponent {m.group(0)!r} in {s!r}: wrap exponents in math text, such as r\"in$^3$\"")
+    if (m := _FLAT_UNIT.search(plain)):
+        out.append(f"flat-text unit {m.group(1)!r} in {s!r}: use math text for exponents, such as r\"in$^3$\" or r\"m/s$^2$\"")
+    if (m := _FLAT_FORMULA.search(plain)):
+        out.append(f"flat-text formula {m.group(0)!r} in {s!r}: use math text for subscripts, such as r\"CO$_2$\"")
+    return out
+
+
 def check(fig, tall=False):
     """Mechanical checks. Returns a list of problems; empty means none were found.
     Finds text off the page, text on text, a title or byline that does not fit one line,
+    flat-text units or formulas, Unicode scripts, missing font glyphs,
     blank bands at the page edges, and limits that leave the data in a corner.
     It cannot see a label lying across a curve. Open the PNG and look."""
     _place_axis_labels(fig)
@@ -860,6 +908,8 @@ def check(fig, tall=False):
             problems.append(f"runs off the page: {s!r}")
         if t.get_gid() in ("title", "byline") and (bb.width > 0.90 * W or "\n" in s):
             problems.append(f"{t.get_gid()} does not fit on one line: {s!r}")
+        if t.get_gid() != "footer":
+            problems += _check_typography(s)
         seen.append((s, bb, t.get_fontsize(), t.get_gid()))
     for i, (s1, b1, f1, g1) in enumerate(seen):
         for s2, b2, f2, g2 in seen[i + 1:]:

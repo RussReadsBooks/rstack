@@ -40,11 +40,11 @@ def main():
                     va="bottom", fontsize=fs.T_LABEL, color=col, fontweight="bold", annotation_clip=False)
 
     gases = {  # key: (name, color, line width)
-        "O3": ("Ozone (O₃)", fs.GROUPS["green"][0], 1.3),
-        "NO2": ("Nitrogen dioxide (NO₂)", fs.GROUPS["violet"][0], 1.1),
-        "O4": ("Oxygen pairs (O₄)", fs.GROUPS["teal"][0], 1.1),
-        "H2O": ("Water vapor (H₂O)", fs.GROUPS["blue"][0], 0.7),
-        "O2": ("Oxygen (O₂)", fs.GROUPS["gold"][0], 0.7),
+        "O3": (r"Ozone (O$_3$)", fs.GROUPS["green"][0], 1.3),
+        "NO2": (r"Nitrogen dioxide (NO$_2$)", fs.GROUPS["violet"][0], 1.1),
+        "O4": (r"Oxygen pairs (O$_4$)", fs.GROUPS["teal"][0], 1.1),
+        "H2O": (r"Water vapor (H$_2$O)", fs.GROUPS["blue"][0], 0.7),
+        "O2": (r"Oxygen (O$_2$)", fs.GROUPS["gold"][0], 0.7),
     }
     for sp, (_, col, lw) in gases.items():
         ax.plot(lam, positive(d[f"tau_{sp}"]), color=col, lw=lw, zorder=3)

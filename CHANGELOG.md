@@ -2,6 +2,11 @@
 
 The version here matches `version` in every plugin manifest. `scripts/check.py` fails when they differ.
 
+## 0.4.3 (2026-12-08)
+
+- `deslop-figures` 1.2. New rule W11: write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`) so all superscripts and subscripts render in IBM Plex Sans.
+- Extended `fs.check` in `deslopfig` to flag flat-text units (`in3`, `m/s2`, `kg/m3`), raw caret exponents (`in^3`), flat-text chemical formulas (`CO2`, `H2O2`), Unicode superscript and subscript characters, and glyphs missing from the bundled IBM Plex Sans font.
+
 ## 0.4.2 (2026-12-06)
 
 - Highlighted `deslop-figures` across `README.md`, `gallery/README.md`, `skills/deslop-figures/SKILL.md`, and `skills/deslop-figures/influences.md` as the first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`).
