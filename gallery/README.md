@@ -88,12 +88,12 @@ A box-and-arrow diagram, with a noun on each arrow for what is handed over.
 
 ## 15. Rocket propellants Ashby plot
 
-Soft family domains (`fs.domain`) replace the legend, ruled-out hypergolics become crosses, and a `Figure of Merit` arrow points along the diagonal. Original source graph from Christopher Kalitin ([@ckalitin](https://x.com/CKalitin)) as inspiration for creating the Ashby plot / trade-space scatter type.
+Soft family domains replace the legend, ruled-out hypergolics become crosses, and a figure-of-merit arrow points along the diagonal.
 
 ![Before in red, after in green](pairs/15-propellant-trade-space.png)
 
 ## 16. Battery trade space Ashby plot
 
-A dense log-log Ashby plot with soft family domains, a named physical-limit pulse regime (`fs.region`), half-decade log ticks, dotted rings for caveat ratings, and a contour-aligned `Figure of Merit` arrow. Original source graph from Christopher Kalitin ([@ckalitin](https://x.com/CKalitin)) as inspiration for creating the Ashby plot / trade-space scatter type.
+A dense log-log Ashby plot with soft family domains, a named physical-limit pulse regime, half-decade log ticks, dotted rings for caveat ratings, and a contour-aligned figure-of-merit arrow.
 
 ![Before in red, after in green](pairs/16-battery-trade-space.png)

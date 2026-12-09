@@ -1,6 +1,6 @@
 """Draw the README hero image, the GitHub social preview, and one labeled image for each before-and-after pair in the
-gallery, branded with the rstack logo in assets/logo/. Both the hero and the social preview use figure 6 (receiver
-noise), framed in two equal cards.
+gallery, branded with the rstack logo in assets/logo/. Both the hero and the social preview use figure 15 (propellant
+trade space), framed in two equal cards.
 
 Run from the repo root:
     uv run --with matplotlib --with pillow python assets/make-images.py
@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "skills" / "deslop-figures"))
 import deslopfig as fs  # noqa: E402
 
-BEFORE = ROOT / "gallery" / "before" / "06-receiver-noise.png"
-AFTER = ROOT / "skills" / "deslop-figures" / "examples" / "06-receiver-noise" / "figure.png"
+BEFORE = ROOT / "gallery" / "before" / "15-propellant-trade-space.png"
+AFTER = ROOT / "skills" / "deslop-figures" / "examples" / "15-propellant-trade-space" / "figure.png"
 OUT = Path(__file__).resolve().parent
 MARK = mpimg.imread(OUT / "logo" / "rstack-mark.png")
 LOGO = mpimg.imread(OUT / "logo" / "rstack-logo.png")

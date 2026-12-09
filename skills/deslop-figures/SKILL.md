@@ -50,7 +50,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **W3** An axis label is the name in Title Case, then the unit in gray parentheses. A quantity with no unit gets no parentheses.
 - **W4** Headings take Title Case: the title, panel titles, axis names, table column headers, and box names. Every other label is sentence case, such as row labels, line names and band names, unless it is a proper name. Example: the panel title "Steel Bracket" and the row label "Steel bracket".
 - **W5** Names are plain words. A code follows in gray parentheses only when the document uses that code, as in "Peak load (R4)".
-- **W6** A footnote is one gray line of one to three short sentences, and only when it changes how the plot is read. Order the sentences from most important and most general to least important and least general. Example: "One load case, at room temperature."
+- **W6** A footnote is one gray line of one to three short sentences, and only when omitting it would change how the reader interprets the plot. Order the sentences from most important and most general to least important and least general. Example: "Test data is room temperature only. Elevated-temperature values are extrapolated."
 - **W7** Every other word on the figure has to say something the marks do not. Cut a legend that repeats the colors, a label that repeats the axis, and a subtitle that lists settings.
 - **W8** Run every word on the figure through the `deslop-writing` skill before you render: the title, byline, labels, and footnote.
 - **W9** You set every line break. Titles and labels sit on one line. Widen the box before you wrap. Break longer text by hand into lines of near-equal length.
