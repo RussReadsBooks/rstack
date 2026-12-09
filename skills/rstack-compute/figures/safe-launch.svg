@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="356.4pt" viewBox="0 0 518.4 356.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T09:15:28.135090</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 356.4 
+L 518.4 356.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 33.84 170.64 
+L 92.88 170.64 
+Q 100.8 170.64 100.8 162.72 
+L 100.8 126.72 
+Q 100.8 118.8 92.88 118.8 
+L 33.84 118.8 
+Q 25.92 118.8 25.92 126.72 
+L 25.92 162.72 
+Q 25.92 170.64 33.84 170.64 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #f3f4f6; stroke: #8a9099; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 123.84 110.16 
+Q 135.08042 110.16 144.643789 110.16 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 140.243789 107.96 
+L 144.643789 110.16 
+L 140.243789 112.36 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 123.84 179.28 
+Q 135.08042 179.28 144.643789 179.28 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 140.243789 177.08 
+L 144.643789 179.28 
+L 140.243789 181.48 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 158.4 131.04 
+L 262.08 131.04 
+Q 270 131.04 270 123.12 
+L 270 97.2 
+Q 270 89.28 262.08 89.28 
+L 158.4 89.28 
+Q 150.48 89.28 150.48 97.2 
+L 150.48 123.12 
+Q 150.48 131.04 158.4 131.04 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #dff1f2; stroke: #1f7f86; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 274.152744 102.814189 
+Q 301.678811 100.800087 327.532299 98.908368 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 322.983484 97.035327 
+L 327.532299 98.908368 
+L 323.304577 101.423595 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 274.152744 117.505811 
+Q 301.678811 119.519913 327.532299 121.411632 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 323.304577 118.896405 
+L 327.532299 121.411632 
+L 322.983484 123.284673 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 337.68 108.72 
+L 490.32 108.72 
+Q 493.92 108.72 493.92 105.12 
+L 493.92 92.16 
+Q 493.92 88.56 490.32 88.56 
+L 337.68 88.56 
+Q 334.08 88.56 334.08 92.16 
+L 334.08 105.12 
+Q 334.08 108.72 337.68 108.72 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #e1f2e6; stroke: #2f8a4f; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 337.68 133.2 
+L 490.32 133.2 
+Q 493.92 133.2 493.92 129.6 
+L 493.92 116.64 
+Q 493.92 113.04 490.32 113.04 
+L 337.68 113.04 
+Q 334.08 113.04 334.08 116.64 
+L 334.08 129.6 
+Q 334.08 133.2 337.68 133.2 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #fdeaea; stroke: #c8312b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 158.4 200.16 
+L 262.08 200.16 
+Q 270 200.16 270 192.24 
+L 270 166.32 
+Q 270 158.4 262.08 158.4 
+L 158.4 158.4 
+Q 150.48 158.4 150.48 166.32 
+L 150.48 192.24 
+Q 150.48 200.16 158.4 200.16 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #e3edf8; stroke: #1f5fa8; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 274.159951 179.28 
+Q 301.679059 179.28 327.521116 179.28 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 323.121116 177.08 
+L 327.521116 179.28 
+L 323.121116 181.48 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #3b4a5c; stroke: #3b4a5c; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 338.4 200.16 
+L 489.6 200.16 
+Q 493.92 200.16 493.92 195.84 
+L 493.92 162.72 
+Q 493.92 158.4 489.6 158.4 
+L 338.4 158.4 
+Q 334.08 158.4 334.08 162.72 
+L 334.08 195.84 
+Q 334.08 200.16 338.4 200.16 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #fdeaea; stroke: #c8312b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 30.24 314.64 
+L 108 314.64 
+Q 113.04 314.64 113.04 309.6 
+L 113.04 250.56 
+Q 113.04 245.52 108 245.52 
+L 30.24 245.52 
+Q 25.2 245.52 25.2 250.56 
+L 25.2 309.6 
+Q 25.2 314.64 30.24 314.64 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #f8e6e0; stroke: #b5452a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 125.28 314.64 
+L 203.04 314.64 
+Q 208.08 314.64 208.08 309.6 
+L 208.08 250.56 
+Q 208.08 245.52 203.04 245.52 
+L 125.28 245.52 
+Q 120.24 245.52 120.24 250.56 
+L 120.24 309.6 
+Q 120.24 314.64 125.28 314.64 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #f8e6e0; stroke: #b5452a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 220.32 314.64 
+L 298.08 314.64 
+Q 303.12 314.64 303.12 309.6 
+L 303.12 250.56 
+Q 303.12 245.52 298.08 245.52 
+L 220.32 245.52 
+Q 215.28 245.52 215.28 250.56 
+L 215.28 309.6 
+Q 215.28 314.64 220.32 314.64 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #f8e6e0; stroke: #b5452a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 315.36 314.64 
+L 393.12 314.64 
+Q 398.16 314.64 398.16 309.6 
+L 398.16 250.56 
+Q 398.16 245.52 393.12 245.52 
+L 315.36 245.52 
+Q 310.32 245.52 310.32 250.56 
+L 310.32 309.6 
+Q 310.32 314.64 315.36 314.64 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #fbe8d7; stroke: #c2621b; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 410.4 314.64 
+L 488.16 314.64 
+Q 493.2 314.64 493.2 309.6 
+L 493.2 250.56 
+Q 493.2 245.52 488.16 245.52 
+L 410.4 245.52 
+Q 405.36 245.52 405.36 250.56 
+L 405.36 309.6 
+Q 405.36 314.64 410.4 314.64 
+z
+" clip-path="url(#p2aeebf4e2f)" style="fill: #f7edcf; stroke: #a8790a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 102.24 134.64 
+L 123.84 134.64 
+L 123.84 110.16 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 102.24 154.8 
+L 123.84 154.8 
+L 123.84 179.28 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #3b4a5c; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 25.2 215.28 
+L 493.2 215.28 
+" clip-path="url(#p2aeebf4e2f)" style="fill: none; stroke: #dde0e5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1d2733" x="25.2" y="77.24" transform="rotate(-0 25.2 77.24)">1. Speculative Execution and Fail-Fast Controls</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="63.36" y="136.271667" transform="rotate(-0 63.36 136.271667)">Launch</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="63.36" y="157.871185" transform="rotate(-0 63.36 157.871185)">t = 0</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1f7f86" x="210.24" y="103.168333" transform="rotate(-0 210.24 103.168333)">Smoke Test</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="210.24" y="120.657018" transform="rotate(-0 210.24 120.657018)">Smallest + largest unit</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #2f8a4f" x="414" y="100.936" transform="rotate(-0 414 100.936)">Pass: 0 s wait, save reference</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #c8312b" x="414" y="125.416" transform="rotate(-0 414 125.416)">Fail: cancel fleet immediately</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1f5fa8" x="210.24" y="172.288333" transform="rotate(-0 210.24 172.288333)">Main Fleet</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="210.24" y="190.727018" transform="rotate(-0 210.24 190.727018)">Starts at same instant</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #3b4a5c" x="301.68" y="167.11" transform="rotate(-0 301.68 167.11)">Monitor</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #c8312b" x="414" y="174.74" transform="rotate(-0 414 174.74)">Circuit Breaker</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="414" y="190.16" transform="rotate(-0 414 190.16)">Halts dispatch if failures pass limit</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1d2733" x="25.2" y="234.2" transform="rotate(-0 25.2 234.2)">2. Five Launch Guardrails</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #5a6472" x="174.24" y="233.5" transform="rotate(-0 174.24 233.5)">Limits set on every run so a mistake cannot keep burning compute</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #b5452a" x="69.12" y="262.384" transform="rotate(-0 69.12 262.384)">Timeout</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(46.086234 279.679078)">Max task and</text>
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(41.328844 289.039078)">worker duration</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="69.12" y="306.66" transform="rotate(-0 69.12 306.66)">Provider stops</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #b5452a" x="164.16" y="262.384" transform="rotate(-0 164.16 262.384)">Idle Timeout</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(143.639297 279.679078)">Shuts down</text>
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(142.229203 289.039078)">free workers</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="164.16" y="306.66" transform="rotate(-0 164.16 306.66)">Provider stops</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #b5452a" x="259.2" y="262.384" transform="rotate(-0 259.2 262.384)">Memory Limit</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(236.135156 278.782078)">Max RAM per</text>
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(247.047234 289.039078)">worker</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="259.2" y="306.66" transform="rotate(-0 259.2 306.66)">Provider stops</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #c2621b" x="354.24" y="262.384" transform="rotate(-0 354.24 262.384)">Spend Alert</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(335.831391 278.899078)">Triggers at</text>
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(330.262922 289.039078)">1.6x estimate</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="354.24" y="306.66" transform="rotate(-0 354.24 306.66)">Alert only</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #a8790a" x="449.28" y="262.384" transform="rotate(-0 449.28 262.384)">Tag + Teardown</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(425.334 278.946)">Names job on</text>
+    <text style="font-size: 7.8px; font-family: 'IBM Plex Sans'; fill: #1d2733" transform="translate(423.460172 287.479078)">every resource</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="449.28" y="306.66" transform="rotate(-0 449.28 306.66)">Clean delete</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #808080" x="259.2" y="329.98" transform="rotate(-0 259.2 329.98)">At run end, teardown uses the job tag to stop and delete every rented machine and leftover resource.</text>
+   </g>
+  </g>
+  <g id="title">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1d2733" x="259.2" y="30.4" transform="rotate(-0 259.2 30.4)">Speculative Smoke Tests, Circuit Breakers, and Guardrails</text>
+  </g>
+  <g id="byline">
+   <text style="font-size: 11.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6472" x="259.2" y="51.46" transform="rotate(-0 259.2 51.46)">Catching bad runs at launch with no extra wait, while five guardrails bound every worker</text>
+  </g>
+  <g id="footer">
+   <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #9a9a9a" x="10.368" y="347.402" transform="rotate(-0 10.368 347.402)">© 2026 Russell Newman · russellnewman.com</text>
+  </g>
+  <g id="footer">
+   <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #9a9a9a" x="510.624" y="347.402" transform="rotate(-0 510.624 347.402)">Figure V1.0</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2aeebf4e2f">
+   <rect x="0" y="0" width="518.4" height="356.4"/>
+  </clipPath>
+ </defs>
+</svg>
