@@ -545,11 +545,18 @@ def note(ax, text, xy, xytext, rad=0.28, relpos=(0.7, 1.0)):
     return n
 
 
-def merit_arrow(ax, tail, tip, text="Figure of Merit", alpha=0.42, size=T_SMALL):
-    """Wide translucent green block arrow in axes-fraction coordinates for a two-metric plot
-    (such as an Ashby diagram or trade-space scatter). Measures `text` in inches so the shaft
-    always pads all four sides of the white label, extending the tail backward if `tail` to `tip`
-    is too short. Align along the corner diagonal or parallel to contours."""
+def merit_arrow(ax, tail, tip, text="Figure of Merit", alpha=0.42, size=T_SMALL, coords="axes"):
+    """Wide translucent green block arrow for a two-metric plot (such as an Ashby plot or
+    trade-space scatter). Measures `text` in inches so the shaft always pads all four sides of the
+    white label, extending the tail backward if `tail` to `tip` is too short. `coords="axes"`
+    (default) takes axes-fraction coordinates; `coords="data"` takes data coordinates so you can
+    align directly to a contour. Set axis limits before calling when `coords="data"`."""
+    if coords == "data":
+        inv = ax.transAxes.inverted()
+        tail = tuple(inv.transform(ax.transData.transform(tail)))
+        tip = tuple(inv.transform(ax.transData.transform(tip)))
+    elif coords != "axes":
+        raise ValueError("coords must be 'axes' or 'data'")
     fig = ax.figure
     pos = ax.get_position()
     pw_in = pos.width * fig.get_figwidth()
@@ -660,6 +667,52 @@ def region(ax, x, y1, y2, text="", xy=None, color=GRAY, alpha=0.09, ha="left", v
         tc = text_color or (RED if col == RED else MUTED)
         lbl = halo(ax.text(xy[0], xy[1], text, fontsize=T_FOOT, color=tc, ha=ha, va=va, zorder=6, **kw))
     return poly, lbl
+
+
+def trade_marks(ax, items, merit=(1, 1), size=5.8):
+    """Suitability-encoded scatter marks for an Ashby plot or trade-space scatter, sorted ascending
+    along `merit` in axes-fraction space so higher-merit points draw on top. Each item is
+    `(x, y, color)` or `(x, y, color, kind)` with `kind` in `("peer", "caveat", "ruled_out")`.
+    `color` may be a `GROUPS` key, an `(edge, fill)` pair, or a single color string. Every mark
+    gets a thin white edge or halo so overlapping points stay distinct. Set axis limits first."""
+    inv = ax.transAxes.inverted()
+    mx, my = merit
+
+    def _order_key(item):
+        ax_x, ax_y = inv.transform(ax.transData.transform((item[0], item[1])))
+        return float(mx * ax_x + my * ax_y)
+
+    def _resolve_colors(c):
+        if isinstance(c, str) and c in GROUPS:
+            return GROUPS[c]
+        if isinstance(c, (tuple, list)) and len(c) == 2 and all(isinstance(v, str) for v in c):
+            return c[0], c[1]
+        return c, matplotlib.colors.to_rgba(c, 0.18)
+
+    ordered = sorted(items, key=_order_key)
+    x_halo = [pe.withStroke(linewidth=3.0, foreground="white"), pe.Normal()]
+    ring_s = max(12.0, (size - 0.7) ** 2)
+    halo_s = (size - 0.15) ** 2
+    artists = []
+    for idx, item in enumerate(ordered):
+        x, y, col = item[0], item[1], item[2]
+        kind = item[3] if len(item) > 3 else "peer"
+        edge, fill = _resolve_colors(col)
+        z = 4.5 + idx * 0.02
+        if kind == "caveat":
+            ax.scatter([x], [y], s=halo_s, facecolors="white", edgecolors="white", linewidths=1.0, zorder=z - 0.005)
+            artists.append(ax.scatter([x], [y], s=ring_s, facecolors=fill, edgecolors=edge,
+                                      linewidths=1.1, linestyles=(0, (1.0, 1.2)), zorder=z))
+        elif kind == "ruled_out":
+            line, = ax.plot([x], [y], marker="x", ms=size + 0.4, mec=edge, mew=1.7, ls="none", zorder=z)
+            line.set_path_effects(x_halo)
+            artists.append(line)
+        elif kind == "peer":
+            line, = ax.plot([x], [y], marker="o", ms=size, mfc=edge, mec="white", mew=0.85, ls="none", zorder=z)
+            artists.append(line)
+        else:
+            raise ValueError(f"unknown mark kind {kind!r}; expected 'peer', 'caveat', or 'ruled_out'")
+    return artists
 
 
 # ---------------------------------------------------------------- diagrams and tables
