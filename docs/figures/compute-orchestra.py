@@ -20,7 +20,7 @@ from matplotlib.patches import (  # noqa: E402
 )
 
 HERE = Path(__file__).resolve().parent
-FIGSKILL = HERE.parents[1] / "deslop-figures"  # the sibling skill, which holds deslopfig
+FIGSKILL = HERE.parents[1] / "skills" / "deslop-figures"  # sibling skill, which holds deslopfig
 sys.path.insert(0, str(FIGSKILL))
 import deslopfig as fs  # noqa: E402
 

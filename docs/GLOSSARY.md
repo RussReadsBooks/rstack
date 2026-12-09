@@ -1,33 +1,66 @@
-# rstack-compute
+# rstack engineering glossary
 
-The words the rstack-compute skill, its guard script and the agent's reports use for heavy computing. Each entry is the standard term, and it is the one word used here for a thing that documentation names several ways. "Also called" lists those other names and who uses them. "Avoid" lists the names this skill does not use.
+The words that `rstack-design`, `rstack-compute`, `guard.py`, and agent reports use across the Seven Levels of Engineering Abstraction. Each entry is the standard term, and it is the one word used here for a thing that documentation names several ways. "Also called" lists those other names and who uses them. "Avoid" lists the names these skills do not use.
 
-Eighteen figures show how the words fit together: the full [design loop and compute orchestrator](figures/compute-orchestra.png), plus seventeen section figures inline below.
+Eighteen figures show how the words fit together: the full [Seven Levels of Engineering Abstraction](figures/compute-orchestra.png), plus seventeen compute-loop section figures inline below.
 
 ## The two loops
 
-![A Design Loop and Its Compute Orchestrator](figures/compute-orchestra.png)
+![Seven Levels of Engineering Abstraction](figures/compute-orchestra.png)
+
+**Design orchestrator**:
+The Level 2 agent that runs the design loop with the user. It turns product goals into candidate concepts, domain models, hardware specs, and trade studies, dispatches Level 3 domain subagents, and hands heavy computing questions across the boundary to the compute orchestrator.
+_Also called_: design agent, Level 2 orchestrator.
+_Avoid_: Compute orchestrator, which owns Levels 4 to 7
 
 **Compute orchestrator**:
-The agent that answers computing questions in the least wall-clock time, and makes the next answer faster whenever no question is waiting. It may change anything about how results are computed. It may not change what was asked, lower fidelity to save time, or choose among designs.
-_Also called_: compute agent.
+The Level 4 agent that answers computing questions in the least wall-clock time, and makes the next answer faster whenever no question is waiting. It may change anything about how results are computed. It may not change what was asked, lower fidelity to save time, or choose among designs.
+_Also called_: compute agent, Level 4 orchestrator.
 _Avoid_: Worker, which is one process
 
 **Design loop**:
-The user, or a design agent working with them, reading results and deciding what to ask next. It owns the scope, and it runs Elon's algorithm on the design.
+The user, or a design orchestrator working with them, reading results and deciding what to ask next. It owns the scope, and it runs the algorithm on the design.
 _Also called_: the outer loop.
 
 **Fidelity**:
 How closely a model represents the real system: its physics, its inputs, its geometry and its resolution. Higher fidelity means fewer simplifications and results closer to what the real system would do. The compute orchestrator may raise fidelity when the regression test shows the results moved closer to the truth, and may not lower it to save time.
 _Also called_: model fidelity.
 
-**Elon's algorithm**:
+**The algorithm**:
 Five steps for improving a design or a process, done in this order: make the requirements less dumb, delete the part or the step, simplify and optimize, accelerate, and automate. The order matters, because optimizing a step that should not exist is the commonest mistake.
-_Also called_: the algorithm, Musk's five steps.
+_Also called_: Musk's five steps.
+
+## The design loop
+
+**Requirement**:
+A hard, non-negotiable limit that cancels the project or creates a real safety or regulatory failure if missed. A project has very few true requirements. Every requirement names who owns it and why it exists.
+_Avoid_: Calling every target or preference a requirement
+
+**Design criterion**:
+A target used to guide optimization, such as mass, thickness, power draw, or response time. Each design criterion has one target number and its derivation. Missing a design criterion is acceptable when a short written justification shows the trade is not worth the cost, schedule, or complexity.
+_Also called_: design target, goal.
+_Avoid_: Requirement, which cannot flex
+
+**Intrinsic complexity**:
+The physical complexity built into a concept, counted in concrete parts and operations such as prisms, gratings, seals, actuators, tight tolerances, or active switching. Used in trade studies instead of invented cost estimates so the human can judge complexity against performance directly.
+_Avoid_: Composite score, weighted index
+
+**Congruency pass**:
+Updating downstream complexity counts, trade tables, and prior notes after a design is simplified, so earlier numbers do not penalize the simpler version.
+
+**Establishing shot**:
+The first visual in a review or decision message that shows the whole assembly or all candidate concepts side by side, so the reader knows what every label refers to before looking at details.
+
+**One-way door**:
+A decision that is slow or expensive to undo, such as ordering parts, sending a board to fab, machining hardware, or publishing externally. One-way doors require human approval and an independent review. Reversible choices do not.
+_Also called_: irreversible decision.
+
+**Speculative work**:
+Starting analysis, layout, or prototyping on inferred dimensions or early assumptions instead of blocking on the human, with the intent to amend when final measurements arrive. Worth doing when the expected wall-clock savings outweigh the cost of throwaway work and review distraction.
 
 ## The work
 
-![A Job, Its Tasks and Its Units](figures/job-task-unit.png)
+![A Job, Its Tasks and Its Units](../skills/rstack-compute/figures/job-task-unit.png)
 
 **Fast flow**:
 The way of working this skill requires: decide, act, and tell the user what was done, without asking permission first. The user steers when they disagree, and the agent changes course at once. It asks only for what only the user can give, such as a sign-in or a cut to the scope.
@@ -72,7 +105,7 @@ _Also called_: rerun, resubmission.
 
 ## The hardware
 
-![A Run, from Fan-Out to Roll-Up](figures/fan-out-roll-up.png)
+![A Run, from Fan-Out to Roll-Up](../skills/rstack-compute/figures/fan-out-roll-up.png)
 
 **Machine**:
 One computer that executes tasks, the user's own or rented.
@@ -113,7 +146,7 @@ _Also called_: data gravity.
 
 ## The pipeline
 
-![Speed Before Parallelism](figures/single-unit-speed.png)
+![Speed Before Parallelism](../skills/rstack-compute/figures/single-unit-speed.png)
 
 **Handler**:
 The code that executes one task and writes one result.
@@ -167,11 +200,11 @@ _Avoid_: Trace, log
 
 ## Reusing results
 
-![Content-Addressed Caching and Incremental Runs](figures/incremental-cache.png)
+![Content-Addressed Caching and Incremental Runs](../skills/rstack-compute/figures/incremental-cache.png)
 
-![Cache Invalidation: Stale Results and Over-Invalidation](figures/cache-invalidation.png)
+![Cache Invalidation: Stale Results and Over-Invalidation](../skills/rstack-compute/figures/cache-invalidation.png)
 
-![Regression Tests and Floating-Point Tolerance](figures/regression-tolerance.png)
+![Regression Tests and Floating-Point Tolerance](../skills/rstack-compute/figures/regression-tolerance.png)
 
 **Incremental computation**:
 Executing only the parts of a job whose inputs changed, and reusing every other result from an earlier run.
@@ -226,9 +259,9 @@ _Also called_: `rtol` and `atol` (NumPy), epsilon.
 
 ## Measuring
 
-![Anatomy of Wall-Clock Time](figures/wall-clock-anatomy.png)
+![Anatomy of Wall-Clock Time](../skills/rstack-compute/figures/wall-clock-anatomy.png)
 
-![Speedup, Serial Fraction, and Useful Parallelism](figures/scaling-limits.png)
+![Speedup, Serial Fraction, and Useful Parallelism](../skills/rstack-compute/figures/scaling-limits.png)
 
 **Wall-clock time**:
 The time that passes for the user, from the request to the answer. It is what a clock on the wall would show, as opposed to the compute time added up across every core.
@@ -295,9 +328,9 @@ _Also called_: the same in project scheduling.
 
 ## Scheduling on one machine
 
-![Local Scheduling: Requests, Allocations, and State](figures/local-scheduler.png)
+![Local Scheduling: Requests, Allocations, and State](../skills/rstack-compute/figures/local-scheduler.png)
 
-![Memory Reserve, Watchdog, and Preemption](figures/memory-watchdog.png)
+![Memory Reserve, Watchdog, and Preemption](../skills/rstack-compute/figures/memory-watchdog.png)
 
 **Scheduler**:
 The program that decides which run gets which cores and memory. Here it is the guard script, and it serves runs first come, first served.
@@ -351,9 +384,9 @@ _Also called_: memory exhaustion. Heavy swapping that makes a machine crawl is t
 
 ## Rented compute
 
-![Total Cost: Wall-Clock Time and Spend](figures/total-cost.png)
+![Total Cost: Wall-Clock Time and Spend](../skills/rstack-compute/figures/total-cost.png)
 
-![Data Locality, Staging, and Egress](figures/data-locality.png)
+![Data Locality, Staging, and Egress](../skills/rstack-compute/figures/data-locality.png)
 
 **Account**:
 One provider the user rents compute from, such as Modal or AWS. A job rents from one account, the one the project already uses.
@@ -440,15 +473,15 @@ _Also called_: cleanup, deprovisioning, termination.
 
 ## During a run
 
-![Speculative Smoke Tests, Circuit Breakers, and Guardrails](figures/safe-launch.png)
+![Speculative Smoke Tests, Circuit Breakers, and Guardrails](../skills/rstack-compute/figures/safe-launch.png)
 
-![Idempotency, Retries, and Checkpoints](figures/fault-tolerance.png)
+![Idempotency, Retries, and Checkpoints](../skills/rstack-compute/figures/fault-tolerance.png)
 
-![Hangs, Stragglers, and Backup Attempts](figures/tail-latency.png)
+![Hangs, Stragglers, and Backup Attempts](../skills/rstack-compute/figures/tail-latency.png)
 
-![Rolling Updates, Draining, and Correction Queues](figures/rolling-corrections.png)
+![Rolling Updates, Draining, and Correction Queues](../skills/rstack-compute/figures/rolling-corrections.png)
 
-![Pareto Fronts, Benchmarks, and Runbooks](figures/pareto-benchmarks.png)
+![Pareto Fronts, Benchmarks, and Runbooks](../skills/rstack-compute/figures/pareto-benchmarks.png)
 
 **Smoke test**:
 A quick execution of the smallest unit and the largest, alone, to check that the handler runs and that its results are correct. It is launched speculatively, at the same moment as the job's first tasks. On rented machines, the first two tasks the fleet takes are these. A passing smoke test then costs no wall-clock time, and a failing one cancels the job early.

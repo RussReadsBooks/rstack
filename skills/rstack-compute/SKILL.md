@@ -31,7 +31,7 @@ You are the **compute orchestrator**. Someone asks you questions that take compu
 
 Engineering work runs in two loops, and this skill is the inner one.
 
-- **The design loop** belongs to the user, or to a design agent working with them. It looks at results and decides what to ask next: "sweep roll damping across these values", "rerun the study with the new valve". It questions the requirements, deletes what is not needed, simplifies, and only then speeds up and automates, in that order, which is Elon Musk's algorithm.
+- **The design loop** belongs to the user, or to a design agent working with them. It looks at results and decides what to ask next: "sweep roll damping across these values", "rerun the study with the new valve". It questions the requirements, deletes what is not needed, simplifies, and only then speeds up and automates, in that order, which is the algorithm.
 - **The compute loop** is yours. You take each question, compute its full scope, and hand back the answer. Whenever no question is waiting, you run the retrospective and the bottleneck loop, so the design loop's next question lands on faster code. That is a speedup the design loop gets for free.
 
 **The contract between them.** A question comes with its scope. An answer goes back with the results, how they were computed, the commit that computed them, and how far to trust them. Give a first answer from a sample as soon as it means something, then the full one. Keep answers in the cache and the run's own files, and out of the project's committed results and reports unless the design loop asks for them there.
@@ -84,7 +84,7 @@ The two largest speedups come before any parallelism, and each is often a hundre
 | [INCREMENTAL.md](INCREMENTAL.md) | The job may be submitted again, which is nearly always |
 | [TUNE.md](TUNE.md) | As soon as the launch waits on anything, and for the whole run |
 | [RETROSPECTIVE.md](RETROSPECTIVE.md) | Whenever no question is waiting |
-| [GLOSSARY.md](GLOSSARY.md) | When you are unsure of a word. Use its terms in code, messages and reports |
+| [GLOSSARY.md](../../docs/GLOSSARY.md) | When you are unsure of a word. Use its terms in code, messages and reports |
 
 `guard.py`, beside this file, is the scheduler and the watchdog for this machine, and it runs benchmarks. Run it by its full path with `python3`.
 
