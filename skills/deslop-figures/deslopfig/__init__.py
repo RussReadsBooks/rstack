@@ -17,12 +17,12 @@ from matplotlib import font_manager
 from matplotlib import patheffects as pe
 from matplotlib.ft2font import FT2Font
 from matplotlib.offsetbox import AnnotationBbox, OffsetImage
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 from matplotlib.text import Text
 from matplotlib.ticker import AutoMinorLocator, FuncFormatter, LogLocator, MaxNLocator, NullFormatter, NullLocator
 from matplotlib.transforms import offset_copy
 
-__version__ = "1.2"
+__version__ = "1.3"
 
 FONT = "IBM Plex Sans"
 WIDTH = 7.2  # inches. Every figure is designed at this width; height is free.
@@ -39,7 +39,8 @@ RED = "#c8312b"  # failure only
 # Peer categories only: (edge, fill)
 GROUPS = {"blue": ("#1f5fa8", "#e3edf8"), "green": ("#2f8a4f", "#e1f2e6"),
           "orange": ("#c2621b", "#fbe8d7"), "violet": ("#6f5a9e", "#ece6f5"),
-          "teal": ("#1f7f86", "#dff1f2"), "gold": ("#a8790a", "#f7edcf")}
+          "teal": ("#1f7f86", "#dff1f2"), "gold": ("#a8790a", "#f7edcf"),
+          "brown": ("#8c5a3c", "#f3e7de")}
 # One ordered variable: shades of one hue, dark to light
 SHADES = ["#0b2647", "#17406f", "#235a96", "#2f6fb0", "#4384c4", "#5c98d2"]
 
@@ -245,24 +246,34 @@ def canvas(height=4.5):
     return fig, ax
 
 
-def log_axes(ax, x=True, y=True, dense=False, powers=True):
+def log_axes(ax, x=True, y=True, dense=False, powers=True, half_decades=False):
     """Log scales, labeled in powers of ten: 10⁻², 10⁻¹, 10⁰. powers=False writes 0.01, 0.1, 1.
-    dense=True labels 1, 2 and 5 in each decade as plain numbers, for an axis under two decades,
-    where powers of ten would leave only one or two labels."""
-    def formatter(axis):
+    dense=True labels 1, 2 and 5 in each decade as plain numbers (with major grid lines there),
+    for an axis under two decades. half_decades=True (or 'x'/'y') puts major grid lines and plain
+    tick labels at 1 and 5 in each decade (5, 10, 50, 100, 500) with faint minor grid lines at
+    2, 3, 4, 6, 7, 8, 9."""
+    def formatter(use_plain):
         def fmt(v, _):
-            if dense or not powers:
+            if use_plain:
                 return f"{v:g}"
             e = np.log10(v)
             return f"$10^{{{int(round(e))}}}$" if abs(e - round(e)) < 1e-6 else ""
         return FuncFormatter(fmt)
-    for on, axis, setter in ((x, ax.xaxis, ax.set_xscale), (y, ax.yaxis, ax.set_yscale)):
+
+    for name, on, axis, setter in (("x", x, ax.xaxis, ax.set_xscale), ("y", y, ax.yaxis, ax.set_yscale)):
         if on:
             setter("log")
-            major, minor = ((1.0, 2.0, 5.0), (3.0, 4.0, 6.0, 7.0, 8.0, 9.0)) if dense else ((1.0,), tuple(range(2, 10)))
+            hd = (half_decades is True) or (half_decades == name)
+            if hd:
+                major, minor = (1.0, 5.0), (2.0, 3.0, 4.0, 6.0, 7.0, 8.0, 9.0)
+            elif dense:
+                major, minor = (1.0, 2.0, 5.0), (3.0, 4.0, 6.0, 7.0, 8.0, 9.0)
+            else:
+                major, minor = (1.0,), tuple(range(2, 10))
             axis.set_major_locator(LogLocator(base=10, subs=major, numticks=15))  # every decade, even on a narrow panel
             axis.set_minor_locator(LogLocator(base=10, subs=minor, numticks=15))
-            axis.set_major_formatter(formatter(axis)); axis.set_minor_formatter(NullFormatter())
+            axis.set_major_formatter(formatter(dense or hd or not powers))
+            axis.set_minor_formatter(NullFormatter())
     _style(ax)
 
 
@@ -532,6 +543,176 @@ def note(ax, text, xy, xytext, rad=0.28, relpos=(0.7, 1.0)):
                                     connectionstyle=f"arc3,rad={rad}", relpos=relpos))
     n.arrow_patch.set_path_effects(_GLOW); n.arrow_patch.set_zorder(8)
     return n
+
+
+def merit_arrow(ax, tail, tip, text="Figure of Merit", alpha=0.42, size=T_SMALL, coords="axes"):
+    """Wide translucent green block arrow for a two-metric plot (such as an Ashby plot or
+    trade-space scatter). Measures `text` in inches so the shaft always pads all four sides of the
+    white label, extending the tail backward if `tail` to `tip` is too short. `coords="axes"`
+    (default) takes axes-fraction coordinates; `coords="data"` takes data coordinates so you can
+    align directly to a contour. Set axis limits before calling when `coords="data"`."""
+    if coords == "data":
+        inv = ax.transAxes.inverted()
+        tail = tuple(inv.transform(ax.transData.transform(tail)))
+        tip = tuple(inv.transform(ax.transData.transform(tip)))
+    elif coords != "axes":
+        raise ValueError("coords must be 'axes' or 'data'")
+    fig = ax.figure
+    pos = ax.get_position()
+    pw_in = pos.width * fig.get_figwidth()
+    ph_in = pos.height * fig.get_figheight()
+    x0, y0 = tail[0] * pw_in, tail[1] * ph_in
+    x1, y1 = tip[0] * pw_in, tip[1] * ph_in
+    dx, dy = x1 - x0, y1 - y0
+    length = float(np.hypot(dx, dy))
+    if length <= 0:
+        raise ValueError("merit_arrow tail and tip must be distinct points")
+    ux, uy = dx / length, dy / length
+    px, py = -uy, ux
+
+    tw, th = measure(text, size=size, bold=False)
+    pad_x, pad_y = 0.11, 0.06
+    shaft_half = max(0.11, th / 2 + pad_y)
+    head_half = shaft_half * 1.65
+    head_len = max(0.24, head_half * 1.15)
+    min_len = tw + 2 * pad_x + head_len
+    if length < min_len:
+        x0, y0 = x1 - ux * min_len, y1 - uy * min_len
+
+    bx, by = x1 - ux * head_len, y1 - uy * head_len
+    pts_in = [
+        (x0 + px * shaft_half, y0 + py * shaft_half),
+        (bx + px * shaft_half, by + py * shaft_half),
+        (bx + px * head_half, by + py * head_half),
+        (x1, y1),
+        (bx - px * head_half, by - py * head_half),
+        (bx - px * shaft_half, by - py * shaft_half),
+        (x0 - px * shaft_half, y0 - py * shaft_half),
+    ]
+    pts_ax = [(x / pw_in, y / ph_in) for x, y in pts_in]
+    green = GROUPS["green"][0]
+    poly = Polygon(pts_ax, closed=True, transform=ax.transAxes, fc=green, ec="none", alpha=alpha, zorder=1.5)
+    ax.add_patch(poly)
+
+    sx = 0.50 * (x0 + bx) - px * 0.008
+    sy = 0.50 * (y0 + by) - py * 0.008
+    angle = float(np.degrees(np.arctan2(dy, dx)))
+    if angle < -90.0 or angle > 90.0:
+        angle += 180.0
+    label_t = ax.text(sx / pw_in, sy / ph_in, text, transform=ax.transAxes, ha="center", va="center",
+                      rotation=angle, rotation_mode="anchor", fontsize=size, fontweight="normal",
+                      color="white", zorder=1.6)
+    label_t.set_gid("merit_arrow")
+    ax._fs_merit_arrows = getattr(ax, "_fs_merit_arrows", []) + [(text, pts_ax)]
+    return poly, label_t
+
+
+def domain(ax, xs, ys, color, pad=0.21, stiffness=0.004, alpha=0.16):
+    """Ashby-style family domain around a cluster of points on a scatter or trade-space plot.
+    Computes a Fourier-smoothed support function in physical inches so the envelope stays gently
+    curved on both linear and log axes with no straight edges and no edge stroke. Set axis limits
+    before calling. `color` may be a `GROUPS` key or any matplotlib color string."""
+    xs = np.asarray(xs, dtype=float)
+    ys = np.asarray(ys, dtype=float)
+    if xs.size == 0 or xs.size != ys.size:
+        raise ValueError("domain requires non-empty xs and ys of equal length")
+    col = GROUPS[color][0] if isinstance(color, str) and color in GROUPS else color
+
+    fig = ax.figure
+    dpi = fig.dpi
+    pts_in = ax.transData.transform(np.column_stack([xs, ys])) / dpi
+    center = 0.5 * (pts_in.min(axis=0) + pts_in.max(axis=0))
+    rel = pts_in - center
+
+    n = 256
+    theta = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
+    cos_t, sin_t = np.cos(theta), np.sin(theta)
+    h_raw = (rel[:, 0:1] * cos_t + rel[:, 1:2] * sin_t).max(axis=0) + pad
+
+    coeffs = np.fft.rfft(h_raw)
+    m = np.arange(len(coeffs), dtype=float)
+    s = float(stiffness)
+    for _ in range(18):
+        weights = np.where(m <= 1, 1.0, 1.0 / (1.0 + s * (m ** 4)))
+        coeffs_s = coeffs * weights
+        h = np.fft.irfft(coeffs_s, n=n)
+        deficit = float(np.max(h_raw - h))
+        if deficit > 0:
+            h = h + deficit
+            coeffs_s[0] += deficit * n
+        h_dd = np.fft.irfft(-(m ** 2) * coeffs_s, n=n)
+        if np.min(h + h_dd) >= 0.015:
+            break
+        s *= 1.5
+
+    h_d = np.fft.irfft(1j * m * coeffs_s, n=n)
+    x_in = center[0] + h * cos_t - h_d * sin_t
+    y_in = center[1] + h * sin_t + h_d * cos_t
+    pts_ax = ax.transAxes.inverted().transform(np.column_stack([x_in, y_in]) * dpi)
+    poly = Polygon(pts_ax, closed=True, transform=ax.transAxes,
+                   fc=matplotlib.colors.to_rgba(col, alpha), ec="none", lw=0, zorder=1.2)
+    ax.add_patch(poly)
+    return poly
+
+
+def region(ax, x, y1, y2, text="", xy=None, color=GRAY, alpha=0.09, ha="left", va="top", text_color=None, **kw):
+    """Named shaded zone on a plot. Use the default GRAY for a physically impossible or excluded zone
+    (a regime no option can enter), and RED for a reachable failure or hazard zone (such as buckling
+    or thermal runaway). When `text` and `xy` are given, places a haloed label inside the zone.
+    Returns `(poly, label_or_none)`."""
+    col = GROUPS[color][0] if isinstance(color, str) and color in GROUPS else color
+    poly = ax.fill_between(x, y1, y2, color=col, alpha=alpha, lw=0, zorder=0.8)
+    lbl = None
+    if text and xy is not None:
+        tc = text_color or (RED if col == RED else MUTED)
+        lbl = halo(ax.text(xy[0], xy[1], text, fontsize=T_FOOT, color=tc, ha=ha, va=va, zorder=6, **kw))
+    return poly, lbl
+
+
+def trade_marks(ax, items, merit=(1, 1), size=5.8):
+    """Suitability-encoded scatter marks for an Ashby plot or trade-space scatter, sorted ascending
+    along `merit` in axes-fraction space so higher-merit points draw on top. Each item is
+    `(x, y, color)` or `(x, y, color, kind)` with `kind` in `("peer", "caveat", "ruled_out")`.
+    `color` may be a `GROUPS` key, an `(edge, fill)` pair, or a single color string. Every mark
+    gets a thin white edge or halo so overlapping points stay distinct. Set axis limits first."""
+    inv = ax.transAxes.inverted()
+    mx, my = merit
+
+    def _order_key(item):
+        ax_x, ax_y = inv.transform(ax.transData.transform((item[0], item[1])))
+        return float(mx * ax_x + my * ax_y)
+
+    def _resolve_colors(c):
+        if isinstance(c, str) and c in GROUPS:
+            return GROUPS[c]
+        if isinstance(c, (tuple, list)) and len(c) == 2 and all(isinstance(v, str) for v in c):
+            return c[0], c[1]
+        return c, matplotlib.colors.to_rgba(c, 0.18)
+
+    ordered = sorted(items, key=_order_key)
+    x_halo = [pe.withStroke(linewidth=3.0, foreground="white"), pe.Normal()]
+    ring_s = max(12.0, (size - 0.7) ** 2)
+    halo_s = (size - 0.15) ** 2
+    artists = []
+    for idx, item in enumerate(ordered):
+        x, y, col = item[0], item[1], item[2]
+        kind = item[3] if len(item) > 3 else "peer"
+        edge, fill = _resolve_colors(col)
+        z = 4.5 + idx * 0.02
+        if kind == "caveat":
+            ax.scatter([x], [y], s=halo_s, facecolors="white", edgecolors="white", linewidths=1.0, zorder=z - 0.005)
+            artists.append(ax.scatter([x], [y], s=ring_s, facecolors=fill, edgecolors=edge,
+                                      linewidths=1.1, linestyles=(0, (1.0, 1.2)), zorder=z))
+        elif kind == "ruled_out":
+            line, = ax.plot([x], [y], marker="x", ms=size + 0.4, mec=edge, mew=1.7, ls="none", zorder=z)
+            line.set_path_effects(x_halo)
+            artists.append(line)
+        elif kind == "peer":
+            line, = ax.plot([x], [y], marker="o", ms=size, mfc=edge, mec="white", mew=0.85, ls="none", zorder=z)
+            artists.append(line)
+        else:
+            raise ValueError(f"unknown mark kind {kind!r}; expected 'peer', 'caveat', or 'ruled_out'")
+    return artists
 
 
 # ---------------------------------------------------------------- diagrams and tables
@@ -929,6 +1110,10 @@ def check(fig, tall=False):
     problems += _white_space(fig, r)
     for name in getattr(fig, "_fs_long", []):
         problems.append(f"axis name is longer than its plot: {name!r}. Shorten the name")
+    for ax in fig.axes:
+        for text, pts_ax in getattr(ax, "_fs_merit_arrows", []):
+            if any(x < -0.01 or x > 1.01 or y < -0.01 or y > 1.01 for x, y in pts_ax):
+                problems.append(f"merit_arrow {text!r} extends outside the plot axes: move tail and tip inward")
     w_in, h_in = fig.get_size_inches()
     if h_in > w_in and not tall:
         problems.append(f"the page is taller than it is wide ({w_in:.1f} x {h_in:.1f} in): make each plot shorter, or set "

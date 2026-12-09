@@ -8,7 +8,7 @@ rstack includes [deslop-figures](skills/deslop-figures/SKILL.md), the first Edwa
 
 I'm an aerospace engineer, and I use these every day on memos, papers, and design reviews. Each one captures a habit I want my agents to have by default, so I don't have to explain it every session.
 
-![A cluttered plot of receiver noise with error bars and a crowded legend, beside the same three receiver concepts redrawn with deslop-figures](assets/hero.png)
+![A cluttered propellant scatter plot with a legend and redundant numbers, beside the same rocket propellants redrawn as an Ashby plot with deslop-figures](assets/hero.png)
 
 ## Skills
 
@@ -123,24 +123,24 @@ More figures as an AI agent first drew them, then redrawn with `deslop-figures` 
 
 ![Six radiometer concepts against their goals, before and after](gallery/pairs/12-verdict-grid.png)
 
-See all fourteen in the [gallery](gallery/README.md).
+See all sixteen in the [gallery](gallery/README.md).
 
 ## What each skill does
 
 <details open>
 <summary><strong>deslop-figures</strong>: the first Tufte-inspired matplotlib skill on GitHub with bundled fonts, a drop-in library, and a render checker</summary>
 
-`deslop-figures` compresses over forty years of Edward Tufte-inspired graphical design and technical presentation, plus fifteen years of aerospace hardware reviews, into one skill that draws publication-quality matplotlib plots, data-bar tables, and box-and-arrow diagrams on the first shot. A reader understands what the figure is about in one second and draws a sound conclusion in the next.
+`deslop-figures` compresses over forty years of Edward Tufte-inspired graphical design and technical presentation, plus fifteen years of aerospace hardware reviews, into one skill that draws publication-quality matplotlib plots, Ashby plots, data-bar tables, and box-and-arrow diagrams on the first shot. A reader understands what the figure is about in one second and draws a sound conclusion in the next.
 
 Unlike prompt-only Tufte skills that leave an agent to rewrite styling boilerplate and hope labels do not collide, `deslop-figures` is the first Edward Tufte-inspired agent skill on GitHub that bundles all three parts in one package:
 
 - **Bundled fonts.** Ships `IBM Plex Sans` (`IBMPlexSans-Regular.ttf` and `IBMPlexSans-Bold.ttf`, SIL Open Font License) and registers the font inside `fs.use()`, so figures keep the same typography and line breaks on macOS, Linux, Windows, and CI without system font installs.
-- **Drop-in matplotlib library (`deslopfig`).** Pairs `deslopfig/__init__.py` and `deslopfig.mplstyle` with helpers for direct end-label fanning, translucent uncertainty bands, real wavelength colors, zero-centered residual axes, Cleveland-style dot plots with row guides, two-hairline data-bar tables, box-and-arrow diagrams, twelve source basis tags, and `PROVISIONAL` or `NOTIONAL` watermarks.
+- **Drop-in matplotlib library (`deslopfig`).** Pairs `deslopfig/__init__.py` and `deslopfig.mplstyle` with helpers for direct end-label fanning, translucent uncertainty bands, real wavelength colors, zero-centered residual axes, Cleveland-style dot plots with row guides, Ashby plot family domains, shaded regions, merit arrows, suitability marks, two-hairline data-bar tables, box-and-arrow diagrams, twelve source basis tags, and `PROVISIONAL` or `NOTIONAL` watermarks.
 - **Automated render checker (`fs.check`).** Runs on every `fs.save()` call to catch overlapping text, clipped labels, wrapped titles, wasted margins, crammed data, wrong aspect ratios, and missing provenance tags before you see the plot. The agent then opens and inspects the PNG itself.
 
-The rules come from Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, *Visual and Statistical Thinking*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, and Alberto Cairo's *How Charts Lie*.
+The rules come from Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, *Visual and Statistical Thinking*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, Alberto Cairo's *How Charts Lie*, and Michael F. Ashby's *Materials Selection in Mechanical Design*.
 
-See all fourteen pairs in the [gallery](gallery/README.md), the fourteen runnable model scripts in [examples](skills/deslop-figures/examples/README.md), and the rule-by-rule reading list and FAQ in [influences.md](skills/deslop-figures/influences.md).
+See all sixteen in the [gallery](gallery/README.md), the sixteen runnable model scripts in [examples](skills/deslop-figures/examples/README.md), and the rule-by-rule reading list and FAQ in [influences.md](skills/deslop-figures/influences.md).
 
 Needs Python 3 and matplotlib.
 
