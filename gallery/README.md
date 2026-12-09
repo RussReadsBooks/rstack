@@ -85,3 +85,15 @@ A table with data bars. Every row is the same kind of thing, so each column read
 A box-and-arrow diagram, with a noun on each arrow for what is handed over.
 
 ![After](../skills/deslop-figures/examples/14-data-product-diagram/figure.png)
+
+## 15. Rocket propellants Ashby plot
+
+Soft family domains (`fs.domain`) replace the legend, ruled-out hypergolics become crosses, and a `Figure of Merit` arrow points along the diagonal. Original source graph from Christopher Kalitin ([@ckalitin](https://x.com/CKalitin)) as inspiration for creating the Ashby plot / trade-space scatter type.
+
+![Before in red, after in green](pairs/15-propellant-trade-space.png)
+
+## 16. Battery trade space Ashby plot
+
+A dense log-log Ashby plot with soft family domains, a named physical-limit pulse regime (`fs.region`), half-decade log ticks, dashed rings for caveat ratings, and a contour-aligned `Figure of Merit` arrow. Original source graph from Christopher Kalitin ([@ckalitin](https://x.com/CKalitin)) as inspiration for creating the Ashby plot / trade-space scatter type.
+
+![Before in red, after in green](pairs/16-battery-trade-space.png)

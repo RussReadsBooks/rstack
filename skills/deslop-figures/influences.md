@@ -30,7 +30,7 @@ Readers looking for an agent skill built on the wider technical graphics literat
 - **Cole Nussbaumer Knaflic, *Storytelling with Data* (2015).** Shares the gray-plus-one-accent palette (M1) and direct labeling (M9) to pull the eye to the principal series. `deslop-figures` parts ways on titles. Rule W1 uses a neutral subject title instead of a takeaway headline, and puts a conclusion in a boxed note only when the user asks for a slide (W10).
 - **Alberto Cairo, *The Truthful Art* (2016) and *How Charts Lie* (2019).** Aligns with the honesty rules: matching significant figures to accuracy (H1), naming simplifications (H3), leaving missing data blank (H4), and stamping every figure with its source basis (H5).
 - **Jacques Bertin, *Semiology of Graphics* (1967; English 1983) and Tamara Munzner, *Visualization Analysis and Design* (2014).** Backs the visual encoding rules: one visual signal per rung of hierarchy (L4), identical roles across a figure set (L5), and shades of one hue for ordered data rather than arbitrary rainbows (M2).
-- **Michael F. Ashby, *Materials Selection in Mechanical Design* (1992; 5th ed. 2016).** Inspires the trade-space scatter and Ashby diagram rules: family bubbles drawn as soft zones of influence (`fs.domain`, M23), named infeasible regions (`fs.region`), diagonal constant-ratio contours on log-log axes, and figure-of-merit direction arrows (`fs.merit_arrow`, M21).
+- **Michael F. Ashby, *Materials Selection in Mechanical Design* (1992; 5th ed. 2016).** Inspires the Ashby plots, Ashby diagrams, and trade-space scatter rules: family bubbles drawn as soft zones of influence (`fs.domain`, M23), named physical-limit and failure regions (`fs.region`), diagonal constant-ratio contours on log-log axes, and figure-of-merit direction arrows (`fs.merit_arrow`, M21).
 
 ## Where deslop-figures differs from Edward Tufte
 
@@ -76,7 +76,7 @@ Every `fs.save()` call runs `fs.check()` before writing 200 dpi PNG and SVG outp
 
 ### What plotting libraries does deslop-figures support?
 
-`deslop-figures` targets static publication-quality figures in Python and matplotlib, including multi-panel line plots, scatter clouds, dot plots, budget breakdowns, verdict grids, data-bar tables, and box-and-arrow diagrams. Interactive web charts, video, and electrical schematics are outside its scope.
+`deslop-figures` targets static publication-quality figures in Python and matplotlib, including multi-panel line plots, scatter clouds, Ashby plots and trade-space diagrams, dot plots, budget breakdowns, verdict grids, data-bar tables, and box-and-arrow diagrams. Interactive web charts, video, and electrical schematics are outside its scope.
 
 ### Why does the skill ban conclusion titles?
 

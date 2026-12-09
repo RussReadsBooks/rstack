@@ -96,9 +96,9 @@ The title sits 0.36 in below the top of the page and the byline 0.67 in. On a ca
 | `fs.crossing(ax, x, y, text, side)` | Dot plus number. `side="right"` puts the number up and right of the dot, `"left"` down and left. Pick the free side. |
 | `fs.band(ax, t, lo, hi, along="x")` | Uncertainty band. `along="y"` for profiles against altitude. |
 | `fs.note(ax, text, xy, xytext)` | The boxed conclusion note, for when the user asks for the conclusion spelled out. |
-| `fs.merit_arrow(ax, tail, tip, text="Figure of Merit")` | Wide translucent green block arrow in axes-fraction coordinates for a two-metric plot (such as an Ashby diagram or trade-space scatter), sized from `fs.measure(text)` so the white text never crowds the shaft. |
-| `fs.domain(ax, xs, ys, color, pad=0.21, stiffness=0.004, alpha=0.16)` | Ashby-style family domain around a cluster of points: a Fourier-smoothed support envelope in physical inches with no edge stroke. Set axis limits first. `color` takes a `GROUPS` key or any color string. |
-| `fs.region(ax, x, y1, y2, text="", xy=None, color=GRAY, alpha=0.09)` | Named shaded zone on a plot. Use the default `GRAY` for a physically impossible zone no design can enter, and `color=fs.RED` for a reachable failure or hazard zone. |
+| `fs.merit_arrow(ax, tail, tip, text="Figure of Merit")` | Wide translucent green block arrow in axes-fraction coordinates for a two-metric plot (such as an Ashby plot, Ashby diagram, or trade-space scatter), sized from `fs.measure(text)` so the white text never crowds the shaft. |
+| `fs.domain(ax, xs, ys, color, pad=0.21, stiffness=0.004, alpha=0.16)` | Ashby plot family domain around a cluster of points: a Fourier-smoothed support envelope in physical inches with no edge stroke. Set axis limits first. `color` takes a `GROUPS` key or any color string. |
+| `fs.region(ax, x, y1, y2, text="", xy=None, color=GRAY, alpha=0.09)` | Named shaded zone on an Ashby plot or trade-space figure. Use the default `GRAY` for a physically impossible zone no design can enter, and `color=fs.RED` for a reachable failure or hazard zone. |
 
 Unpainted lines come out gray. Color is a decision you make per line.
 

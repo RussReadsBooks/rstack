@@ -5,10 +5,10 @@ The version here matches `__version__` in `deslopfig/__init__.py` and the versio
 ## 1.3
 
 - W6: footnotes hold one to three short sentences ordered from most important and most general to least.
-- M21: on any two-metric plot (such as a trade-space scatter diagram or Ashby chart) whose better corner is not obvious, point toward it with `fs.merit_arrow` in free space, aligned to the corner diagonal or parallel to contours.
-- M22: encode suitability on a trade-space scatter diagram or Ashby chart with solid dots (viable peers), pale fills with dashed rings (caveats), and crosses (ruled-out references).
-- M23: enclose clustered families on an Ashby diagram or trade-space scatter with soft, no-edge translucent domains (`fs.domain`), and shade named infeasible or excluded zones with `fs.region`.
-- Added `fs.merit_arrow` (sized from `fs.measure(text)` and checked against axes bounds in `fs.check`), `fs.domain`, `fs.region`, `"brown"` in `fs.GROUPS`, and Ashby diagram model figures `15-propellant-trade-space` and `16-battery-trade-space`. Original source graphs came from Christopher Kalitin (`@ckalitin`) as inspiration for creating this graphic type.
+- M21: on any two-metric plot (such as an Ashby plot, Ashby chart, or trade-space scatter diagram) whose better corner is not obvious, point toward it with `fs.merit_arrow` in free space, aligned to the corner diagonal or parallel to contours.
+- M22: encode suitability on an Ashby plot or trade-space scatter diagram with solid dots (viable peers), pale fills with dashed rings (caveats), and crosses (ruled-out references), with thin white mark edges/halos and higher-merit points drawn on top.
+- M23: enclose clustered families on an Ashby plot or trade-space scatter with soft, no-edge translucent domains (`fs.domain`), and shade named excluded or hazard zones with `fs.region` (gray for physically impossible, pale red for reachable failure).
+- Added `fs.merit_arrow` (sized from `fs.measure(text)` and checked against axes bounds in `fs.check`), `fs.domain`, `fs.region`, `half_decades` on `fs.log_axes`, `"brown"` in `fs.GROUPS`, and Ashby plot model figures `15-propellant-trade-space` and `16-battery-trade-space` (plus before-and-after gallery pairs). Original source graphs came from Christopher Kalitin (`@ckalitin`) as inspiration for creating this graphic type.
 
 ## 1.2
 

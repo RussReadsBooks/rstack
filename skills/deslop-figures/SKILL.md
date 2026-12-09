@@ -1,7 +1,7 @@
 ---
 name: deslop-figures
 description: >-
-  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, a diagram, a table drawn as a picture, or a quick sketch to explain something. Enforces Edward Tufte-inspired, publication-quality matplotlib standards with bundled IBM Plex Sans fonts, a drop-in Python plotting library (deslopfig), direct labeling, no chartjunk, dot plots over bar charts, honest scales, and an automated render checker. The user rejects any figure made without it.
+  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, an Ashby plot or trade-space diagram, a table drawn as a picture, or a quick sketch to explain something. Enforces Edward Tufte-inspired, publication-quality matplotlib standards with bundled IBM Plex Sans fonts, a drop-in Python plotting library (deslopfig), direct labeling, no chartjunk, dot plots over bar charts, honest scales, and an automated render checker. The user rejects any figure made without it.
 ---
 
 # Deslop Figures
@@ -79,9 +79,9 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **M18** Put panels that get compared on one shared scale. When their values differ by more than ten times, make it a log scale. Name any point left off the scale in the footnote.
 - **M19** Sort rows and series by the quantity that matters. Keep an order that already means something, such as time, size, or a numbered sequence.
 - **M20** When you set a before beside an after, such as an old figure and its redraw, label the before in red with `fs.BEFORE` and the after in green with `fs.AFTER`. The colors go on the two labels only, and the content under them keeps its own colors. This is the one use of red outside a failure line (M8).
-- **M21** On any two-metric plot (such as a trade-space scatter diagram or Ashby chart) whose better corner is not obvious at a glance, draw a wide translucent green block arrow (`fs.merit_arrow`) in free space pointing toward it, aligned to the corner diagonal or parallel to the plot's contours.
-- **M22** On a trade-space scatter diagram or Ashby chart that mixes viable options with caveats or ruled-out references, encode suitability with the mark: a solid dot for viable peers, a pale fill with a dashed ring for options with a caveat or weaker basis, and a cross (`x`) for ruled-out references. Give every mark a thin white edge or halo so overlapping marks stay distinct, draw higher-merit points on top, and name non-solid marks in the footnote.
-- **M23** On an Ashby diagram or trade-space scatter where named families cluster together, enclose each family with a soft, no-edge translucent domain (`fs.domain`) in its color so points read as zones of influence rather than sharp boundaries. Shade and name any excluded or hazard zone with `fs.region`: gray for a physically impossible zone no design can enter, and pale red (`color=fs.RED`) for a reachable failure or hazard zone (M8).
+- **M21** On any two-metric plot (such as an Ashby plot, Ashby chart, or trade-space scatter diagram) whose better corner is not obvious at a glance, draw a wide translucent green block arrow (`fs.merit_arrow`) in free space pointing toward it, aligned to the corner diagonal or parallel to the plot's contours.
+- **M22** On an Ashby plot or trade-space scatter diagram that mixes viable options with caveats or ruled-out references, encode suitability with the mark: a solid dot for viable peers, a pale fill with a dashed ring for options with a caveat or weaker basis, and a cross (`x`) for ruled-out references. Give every mark a thin white edge or halo so overlapping marks stay distinct, draw higher-merit points on top, and name non-solid marks in the footnote.
+- **M23** On an Ashby plot, Ashby diagram, or trade-space scatter where named families cluster together, enclose each family with a soft, no-edge translucent domain (`fs.domain`) in its color so points read as zones of influence rather than sharp boundaries. Shade and name any excluded or hazard zone with `fs.region`: gray for a physically impossible zone no design can enter, and pale red (`color=fs.RED`) for a reachable failure or hazard zone (M8).
 
 ## Honesty
 

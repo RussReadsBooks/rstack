@@ -4,9 +4,9 @@ The version here matches `version` in every plugin manifest. `scripts/check.py` 
 
 ## 0.4.4 (2026-12-08)
 
-- `deslop-figures` 1.3. Added trade-space scatter and Ashby diagram rules M21 (merit arrow), M22 (suitability marks: solid dots for viable peers, pale dashed rings for caveats, crosses for ruled-out references), and M23 (soft family domains and named infeasible regions), and updated W6 to allow one to three footnote sentences ordered from most important and general to least.
-- Added `fs.merit_arrow` (auto-sized from `fs.measure(text)` with a bounds check in `fs.check`), `fs.domain` (Fourier-smoothed Ashby family bubbles), `fs.region` (named shaded zones), and a seventh peer color (`brown`) in `fs.GROUPS`.
-- Added two Ashby diagram / trade-space scatter model figures to `skills/deslop-figures/examples/` (`15-propellant-trade-space` and `16-battery-trade-space`). Original source graphs came from Christopher Kalitin (`@ckalitin`) as inspiration for creating this graphic type.
+- `deslop-figures` 1.3. Added Ashby plot and trade-space scatter rules M21 (merit arrow), M22 (suitability marks with white halos and upward merit z-ordering), and M23 (soft family domains and gray vs. red named regions), updated W6 for ordered footnotes (one to three sentences), and updated L1 to end axes on clean round ticks.
+- Added `fs.merit_arrow` (auto-sized from `fs.measure(text)` with a bounds check in `fs.check`), `fs.domain` (Fourier-smoothed Ashby family bubbles), `fs.region` (named shaded zones), `half_decades` on `fs.log_axes`, and a seventh peer color (`brown`) in `fs.GROUPS`.
+- Added two Ashby plot / trade-space scatter model figures (`15-propellant-trade-space` and `16-battery-trade-space`) and their before-and-after gallery pairs. Original source graphs came from Christopher Kalitin (`@ckalitin`) as inspiration for creating this graphic type.
 
 ## 0.4.3 (2026-12-08)
 
