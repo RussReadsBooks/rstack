@@ -23,8 +23,8 @@ def _merit_key(ax, x, y):
 def main():
     fs.use()
     fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin · {date}"
-    fig, ax = fs.figure(height=4.45, left=0.88, right=0.35, top=0.88, bottom=0.82, byline=True, footnote=True)
-    fs.log_axes(ax, x=True, y=True, powers=False, half_decades=True)
+    fig, ax = fs.figure(height=4.45, left=0.82, right=0.35, top=0.88, bottom=0.82, byline=True, footnote=True)
+    fs.log_axes(ax, x=True, y=True, powers=True, half_decades="x")
     ax.set_xlim(5.0, 500.0)
     ax.set_ylim(100.0, 50000.0)
 
@@ -43,7 +43,7 @@ def main():
     # Top-left physically impossible zone for electrochemical batteries: sub-5 s pulse regime (P > 720 * E)
     fs.region(ax, e_grid, 720.0 * e_grid, 50000.0,
               text="Pulse regime (< 5 s)\nbeyond battery diffusion",
-              xy=(5.6, 40000.0))
+              xy=(10.5, 42000.0))
     ax.plot(e_grid, 720.0 * e_grid, color=fs.GRAY, lw=1.0, ls=(0, (4, 3)), zorder=1.4)
 
     # Constant discharge-time contours: 30 s, 2 min, 10 min
@@ -105,10 +105,10 @@ def main():
 
     fam_labels = [
         (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 16), "right", False),
-        (46, 3500, "LTO", colors["lto"][0], (-8, -22), "right", True),
-        (110, 2750, r"LiFePO$_4$", colors["lfp"][0], (-10, -18), "right", True),
+        (58, 1450, "LTO", colors["lto"][0], (0, 0), "center", False),
+        (103, 1550, r"LiFePO$_4$", colors["lfp"][0], (0, 0), "center", False),
         (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (-12, 18), "center", True),
-        (262, 670, "Cylindrical Li-ion", colors["cyl"][0], (-12, -16), "right", True),
+        (262, 670, "Cylindrical Li-ion", colors["cyl"][0], (0, -14), "center", False),
         (6.8, 680, "Supercap / thermal", colors["cap"][0], (4, -18), "left", False),
         (27.5, 200, "Lead-acid / NiMH", colors["aq"][0], (10, -5), "left", False),
     ]
