@@ -21,7 +21,7 @@ CONCEPTS = [f"concept-{i}" for i in range(1, 7)]
 NAMES = ["1 water channel", "2 water channels", "7 water channels", "7 temperature channels",
          "2 water + 7 temperature", "7 water + 7 temperature"]
 # (panel name, code, parts averaged, unit of the goal)
-GROUPS = [("Precipitable Water", "P1", ["P1"], "mm"), ("Liquid Water Path", "P2", ["P2"], "g/m²"),
+GROUPS = [("Precipitable Water", "P1", ["P1"], "mm"), ("Liquid Water Path", "P2", ["P2"], r"g/m$^2$"),
           ("Vapor Below 1 km", "P3", ["P3_below"], None), ("Vapor Above 1 km", "P3", ["P3_above"], None),
           ("Temperature", "P4", [f"P4_{i}" for i in range(8)], "K"), ("Inversion Height", "P5", ["P5"], "m")]
 SKY = {"clear": (fs.GROUPS["blue"][0], -0.2), "cloudy": (fs.GROUPS["orange"][0], 0.2)}

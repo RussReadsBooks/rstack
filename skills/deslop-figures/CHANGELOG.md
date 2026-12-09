@@ -2,6 +2,20 @@
 
 The version here matches `__version__` in `deslopfig/__init__.py` and the version line in SKILL.md.
 
+## 1.3
+
+- W6: footnotes hold one to three short sentences ordered from most important and most general to least.
+- L1: end axes on clean round ticks whenever the data allows.
+- M21: on an Ashby plot (trade-space scatter) or any two-metric plot whose better corner is not obvious, point toward it with `fs.merit_arrow` in free space, aligned to the corner diagonal or parallel to contours.
+- M22: encode suitability with `fs.trade_marks` (solid dots for viable peers, pale fills with dotted rings for caveats, and crosses for ruled-out references), with thin white halos and higher-merit points drawn on top.
+- M23: enclose clustered families with soft, no-edge translucent domains (`fs.domain`), and shade named excluded or hazard zones with `fs.region` (gray for physically impossible, pale red for reachable failure).
+- Added `fs.merit_arrow` (with `coords="axes"` / `"data"`, sized from `fs.measure(text)`, and bounds-checked in `fs.check`), `fs.trade_marks`, `fs.domain`, `fs.region`, `half_decades` on `fs.log_axes`, `"brown"` in `fs.GROUPS`, and Ashby plot model figures `15-propellant-trade-space` and `16-battery-trade-space` (plus before-and-after gallery pairs).
+
+## 1.2
+
+- W11: write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`), never flat text and never Unicode superscript or subscript characters.
+- `fs.check` now flags flat-text units and formulas, raw caret exponents, Unicode script characters, and glyphs missing from the bundled IBM Plex Sans font.
+
 ## 1.1
 
 - M20: label a before in red and an after in green, with the new `fs.BEFORE` and `fs.AFTER`.

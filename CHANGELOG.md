@@ -2,6 +2,17 @@
 
 The version here matches `version` in every plugin manifest. `scripts/check.py` fails when they differ.
 
+## 0.4.4 (2026-12-08)
+
+- `deslop-figures` 1.3. Added Ashby plot and trade-space scatter rules M21 (merit arrow), M22 (suitability marks with white halos and upward merit z-ordering), and M23 (soft family domains and gray vs. red named regions), updated W6 for ordered footnotes (one to three sentences), and updated L1 to end axes on clean round ticks.
+- Added `fs.merit_arrow` (auto-sized from `fs.measure(text)`, supporting `coords="data"`, with a bounds check in `fs.check`), `fs.trade_marks`, `fs.domain` (Fourier-smoothed Ashby family bubbles), `fs.region` (named shaded zones), `half_decades` on `fs.log_axes`, and a seventh peer color (`brown`) in `fs.GROUPS`.
+- Added two Ashby plot / trade-space scatter model figures (`15-propellant-trade-space` and `16-battery-trade-space`) and their before-and-after gallery pairs, and updated the README hero and social preview to use `15-propellant-trade-space`.
+
+## 0.4.3 (2026-12-08)
+
+- `deslop-figures` 1.2. New rule W11: write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`) so all superscripts and subscripts render in IBM Plex Sans.
+- Extended `fs.check` in `deslopfig` to flag flat-text units (`in3`, `m/s2`, `kg/m3`), raw caret exponents (`in^3`), flat-text chemical formulas (`CO2`, `H2O2`), Unicode superscript and subscript characters, and glyphs missing from the bundled IBM Plex Sans font.
+
 ## 0.4.2 (2026-12-06)
 
 - Highlighted `deslop-figures` across `README.md`, `gallery/README.md`, `skills/deslop-figures/SKILL.md`, and `skills/deslop-figures/influences.md` as the first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`).

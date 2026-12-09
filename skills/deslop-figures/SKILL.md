@@ -1,14 +1,14 @@
 ---
 name: deslop-figures
 description: >-
-  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, a diagram, a table drawn as a picture, or a quick sketch to explain something. Enforces Edward Tufte-inspired, publication-quality matplotlib standards with bundled IBM Plex Sans fonts, a drop-in Python plotting library (deslopfig), direct labeling, no chartjunk, dot plots over bar charts, honest scales, and an automated render checker. The user rejects any figure made without it.
+  Mandatory. Read this before you draw, change or review any figure, every time, however small the job: a plot, a chart, a graph, an Ashby plot or trade-space diagram, a table drawn as a picture, or a quick sketch to explain something. Enforces Edward Tufte-inspired, publication-quality matplotlib standards with bundled IBM Plex Sans fonts, a drop-in Python plotting library (deslopfig), direct labeling, no chartjunk, dot plots over bar charts, honest scales, and an automated render checker. The user rejects any figure made without it.
 ---
 
 # Deslop Figures
 
 Figures a reader understands in one second.
 
-Version 1.1. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
+Version 1.3. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
 
 The goal is a figure so clear that a person who looks at it for one second knows what it is about, and after a few more seconds draws a sound conclusion from it. The title tells them what they are looking at. The lines, dots, scales and labels lead them to the conclusion, so no sentence on the figure has to state it. When a reader cannot find the conclusion that fast, redraw the figure.
 
@@ -50,11 +50,12 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **W3** An axis label is the name in Title Case, then the unit in gray parentheses. A quantity with no unit gets no parentheses.
 - **W4** Headings take Title Case: the title, panel titles, axis names, table column headers, and box names. Every other label is sentence case, such as row labels, line names and band names, unless it is a proper name. Example: the panel title "Steel Bracket" and the row label "Steel bracket".
 - **W5** Names are plain words. A code follows in gray parentheses only when the document uses that code, as in "Peak load (R4)".
-- **W6** A footnote is one gray line of at most two short sentences, and only when it changes how the plot is read. Example: "One load case, at room temperature."
+- **W6** A footnote is one gray line of one to three short sentences, and only when omitting it would change how the reader interprets the plot. Order the sentences from most important and most general to least important and least general. Example: "Test data is room temperature only. Elevated-temperature values are extrapolated."
 - **W7** Every other word on the figure has to say something the marks do not. Cut a legend that repeats the colors, a label that repeats the axis, and a subtitle that lists settings.
 - **W8** Run every word on the figure through the `deslop-writing` skill before you render: the title, byline, labels, and footnote.
 - **W9** You set every line break. Titles and labels sit on one line. Widen the box before you wrap. Break longer text by hand into lines of near-equal length.
 - **W10** Only when the user asks for the conclusion to be spelled out, as on a slide, state it in a pale box with a curved arrow using `fs.note`.
+- **W11** Write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`), never flat text and never Unicode superscript or subscript characters. Write `r"in$^3$"`, `r"m/s$^2$"`, `r"m$^{-2}$"`, `r"CO$_2$"`, `r"I$_{sp}$"`, and `r"$10^{-15}$"`, not `in3`, `m/s2`, `CO2`, `10^-15`, or `Isp`. `deslopfig` renders math text in IBM Plex Sans.
 
 ## Marks
 
@@ -78,6 +79,9 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **M18** Put panels that get compared on one shared scale. When their values differ by more than ten times, make it a log scale. Name any point left off the scale in the footnote.
 - **M19** Sort rows and series by the quantity that matters. Keep an order that already means something, such as time, size, or a numbered sequence.
 - **M20** When you set a before beside an after, such as an old figure and its redraw, label the before in red with `fs.BEFORE` and the after in green with `fs.AFTER`. The colors go on the two labels only, and the content under them keeps its own colors. This is the one use of red outside a failure line (M8).
+- **M21** On an Ashby plot (trade-space scatter) or any two-metric plot whose better corner is not obvious at a glance, draw a wide translucent green block arrow (`fs.merit_arrow`) in free space pointing toward it, aligned to the corner diagonal or parallel to contours.
+- **M22** When options mix viable peers with caveats or ruled-out references, encode suitability with `fs.trade_marks`: solid dots for viable peers, pale fills with dotted rings for caveats, and crosses (`x`) for ruled-out references. Every mark gets a thin white halo, higher-merit points sit on top, and the footnote names non-solid marks.
+- **M23** When named families cluster together, enclose each family with a soft, no-edge translucent domain (`fs.domain`) in its color so points read as zones of influence rather than sharp boundaries. Shade and name any excluded or hazard zone with `fs.region`: gray for a physically impossible zone no design can enter, and pale red (`color=fs.RED`) for a reachable failure zone (M8).
 
 ## Honesty
 
@@ -91,7 +95,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 
 ## Layout
 
-- **L1** Spend the page on the figure. The page ends just past the outermost label, the footer sits just under the content, and the axis limits hug the data. A blank band along an edge is wasted page, and so is a plot with its data in one corner. `fs.check` reports both.
+- **L1** Spend the page on the figure. The page ends just past the outermost label, the footer sits just under the content, and the axis limits hug the data, ending on clean round ticks whenever the data allows. A blank band along an edge is wasted page, and so is a plot with its data in one corner. `fs.check` reports both.
 - **L2** Keep the page wider than it is tall, about one and a half times as wide. Give each plot only the height its data needs: a few lines or curves read well in a plot 1.5 inches tall. Go taller than wide only for a figure with many rows, and pass `tall=True` to `fs.save` to say so.
 - **L3** Nothing touches anything. Labels clear lines, marks, and each other. Labels inside the plot get a white halo so the grid breaks under them.
 - **L4** Use one signal per rung of the hierarchy. The title is biggest, then the number that matters, then names. Units and caveats step down by gray alone.
