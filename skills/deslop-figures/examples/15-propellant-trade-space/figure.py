@@ -59,14 +59,14 @@ def main():
 
     fs.label(ax, 900, 262.8, "Cryogenic", color=fs.GROUPS["blue"][0], bold=True, fontsize=fs.T_LABEL, ha="center")
     fs.label(ax, 635, 246.0, r"Self-pressurizing (N$_2$O)", color=fs.GROUPS["orange"][0], bold=True, fontsize=fs.T_LABEL)
-    fs.label(ax, 1215, 243.5, "Hypergolic", color=fs.GROUPS["gold"][0], bold=True, fontsize=fs.T_LABEL)
+    fs.label(ax, 1212, 244.0, "Hypergolic", color=fs.GROUPS["gold"][0], bold=True, fontsize=fs.T_LABEL, ha="center")
     fs.label(ax, 1020, 232.8, "Storable, non-hypergolic", color=fs.GROUPS["teal"][0], bold=True, fontsize=fs.T_LABEL)
 
     fs.merit_arrow(ax, (0.76, 0.76), (0.96, 0.96))
 
     fs.axis_labels(ax, x=("Bulk Propellant Density", r"kg/m$^3$"), y=("Ideal Sea-Level Specific Impulse", "s"))
     fs.title(fig, "Rocket Propellants: Specific Impulse and Bulk Density")
-    fs.byline(fig, "Each mark is one oxidizer-fuel pair at 20 bar chamber pressure")
+    fs.byline(fig, "Oxidizer-fuel pairs at 20 bar chamber pressure")
     fs.footnote(fig, r"Ideal NASA CEA at optimum O:F; crosses are ruled out (hypergolic). Off-chart: LOX / LH$_2$ (345 s, 264 kg/m$^3$).")
     fs.stamp(fig, version=VERSION, basis="CALCULATED", date="20261208")
     problems = fs.save(fig, HERE / "figure")
