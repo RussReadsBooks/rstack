@@ -1,4 +1,4 @@
-"""A dense log-log Ashby diagram (trade-space scatter) with soft family domains, a named infeasible region, diagonal contours, caveat options in dashed pale rings, and a contour-aligned merit arrow."""
+"""A dense log-log Ashby diagram (trade-space scatter) with soft family domains, a named physical-limit region, diagonal contours, caveat options in dashed pale rings, and a contour-aligned merit arrow."""
 import sys
 from pathlib import Path
 
@@ -20,8 +20,8 @@ def main():
     fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin · {date}"
     fig, ax = fs.figure(height=4.45, left=0.88, right=0.35, top=0.88, bottom=0.82, byline=True, footnote=True)
     fs.log_axes(ax, x=True, y=True, powers=False, half_decades=True)
-    ax.set_xlim(4.0, 520.0)
-    ax.set_ylim(90.0, 62000.0)
+    ax.set_xlim(5.0, 500.0)
+    ax.set_ylim(100.0, 50000.0)
 
     colors = {
         "cyl": fs.GROUPS["blue"],
@@ -33,13 +33,15 @@ def main():
         "cap": fs.GROUPS["brown"],
     }
 
-    # Energy-limited region above the 30 s discharge line (P = E / 30 s = 120 * E)
-    e_grid = np.logspace(np.log10(4.0), np.log10(520.0), 200)
-    fs.region(ax, e_grid, 120.0 * e_grid, ax.get_ylim()[1],
-              text="Depletes before 30 s\n(power exceeds energy / 30 s)",
-              xy=(4.7, 50000.0))
+    e_grid = np.logspace(np.log10(5.0), np.log10(500.0), 200)
 
-    # 30 s discharge is a dashed limit line; 2 min and 10 min are dotted contours
+    # Top-left physically impossible zone for electrochemical batteries: sub-5 s pulse regime (P > 720 * E)
+    fs.region(ax, e_grid, 720.0 * e_grid, 50000.0,
+              text="Pulse regime (< 5 s)\nbeyond battery diffusion",
+              xy=(5.6, 40000.0))
+    ax.plot(e_grid, 720.0 * e_grid, color=fs.GRAY, lw=1.0, ls=(0, (4, 3)), zorder=1.4)
+
+    # Constant discharge-time contours: 30 s, 2 min, 10 min
     ax.plot(e_grid, 120.0 * e_grid, color=fs.MUTED, lw=1.3, ls=(0, (5, 4)), zorder=1.4)
     ax.plot(e_grid, 30.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1.4)
     ax.plot(e_grid, 6.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1.4)
@@ -48,7 +50,7 @@ def main():
     p2 = ax.transData.transform((100.0, 12000.0))
     angle = float(np.degrees(np.arctan2(p2[1] - p1[1], p2[0] - p1[0])))
 
-    fs.halo(ax.text(7.8, 120.0 * 7.8 * 1.32, "Empties in 30 s", fontsize=fs.T_SMALL, color=fs.MUTED,
+    fs.halo(ax.text(8.8, 120.0 * 8.8 * 1.32, "30 s", fontsize=fs.T_SMALL, color=fs.MUTED,
                     rotation=angle, ha="center", va="center", zorder=6))
     fs.halo(ax.text(34, 30.0 * 34 * 0.74, "2 min", fontsize=fs.T_SMALL, color=fs.GRAY,
                     rotation=angle, ha="center", va="center", zorder=6))
@@ -58,7 +60,7 @@ def main():
     # Pack-mass goals clipped at the 30 s discharge line
     for p_req, text in [(11200, "5 kg pack (11.2 kW/kg)"), (5600, "10 kg pack (5.6 kW/kg)"), (2800, "20 kg pack (2.8 kW/kg)")]:
         e_min = p_req / 120.0
-        ax.plot([e_min, 520.0], [p_req, p_req], **fs.GOAL)
+        ax.plot([e_min, 500.0], [p_req, p_req], **fs.GOAL)
         fs.halo(ax.text(e_min * 0.92, p_req, text, fontsize=fs.T_FOOT, color=fs.MUTED, ha="right", va="center", zorder=6))
 
     # (family, specific energy Wh/kg, 30 s specific power W/kg, caveat)
@@ -87,8 +89,9 @@ def main():
     for fam, e, p, caveat in pts:
         edge, fill = colors[fam]
         if caveat:
-            ax.scatter([e], [p], s=42, facecolors=fill, edgecolors=edge,
-                       linewidths=1.15, linestyles=(0, (2, 1.5)), zorder=4)
+            # Match visual diameter of the solid dot (ms=5.8 pt)
+            ax.scatter([e], [p], s=26, facecolors=fill, edgecolors=edge,
+                       linewidths=1.0, linestyles=(0, (2, 1.5)), zorder=4)
         else:
             ax.plot([e], [p], marker="o", ms=5.8, mfc=edge, mec="white", mew=0.8, ls="none", zorder=5)
 
@@ -96,7 +99,7 @@ def main():
         (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 16), "right", False),
         (46, 3500, "LTO", colors["lto"][0], (-8, -22), "right", True),
         (110, 2750, r"LiFePO$_4$", colors["lfp"][0], (-10, -18), "right", True),
-        (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (8, 16), "center", True),
+        (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (-12, 18), "center", True),
         (262, 670, "Cylindrical Li-ion", colors["cyl"][0], (-12, -16), "right", True),
         (6.8, 680, "Supercap / thermal", colors["cap"][0], (4, -18), "left", False),
         (27.5, 200, "Lead-acid / NiMH", colors["aq"][0], (10, -5), "left", False),
@@ -122,9 +125,9 @@ def main():
             arrowprops=arrow,
         ))
 
-    # Parallel to the 30 s discharge line in the open lane between 30 s and 2 min
-    ax_p0 = ax.transAxes.inverted().transform(ax.transData.transform((215.0, 120.0 * 215.0 * 0.52)))
-    ax_p1 = ax.transAxes.inverted().transform(ax.transData.transform((515.0, 120.0 * 515.0 * 0.52)))
+    # Parallel to the 30 s line, tucked cleanly above the 5 kg pack line
+    ax_p0 = ax.transAxes.inverted().transform(ax.transData.transform((240.0, 120.0 * 240.0 * 0.62)))
+    ax_p1 = ax.transAxes.inverted().transform(ax.transData.transform((480.0, 120.0 * 480.0 * 0.62)))
     fs.merit_arrow(ax, tuple(ax_p0), tuple(ax_p1), size=fs.T_FOOT)
 
     fs.axis_labels(ax, x=("Specific Energy", "Wh/kg"), y=("Sustained 30 s Specific Power", "W/kg"))

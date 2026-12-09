@@ -18,8 +18,8 @@ def main():
     fs.use()
     fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin · {date}"
     fig, ax = fs.figure(height=4.4, left=0.82, right=0.32, top=0.88, bottom=0.78, byline=True, footnote=True)
-    ax.set_xlim(625, 1355)
-    ax.set_ylim(220.5, 276)
+    ax.set_xlim(600, 1400)
+    ax.set_ylim(220, 276)
 
     colors = {
         "cryo": fs.GROUPS["blue"][0],
@@ -45,7 +45,7 @@ def main():
         ("hyp", 1180, 251.2, r"N$_2$O$_4$ / MMH", -22, 16, "right", True, True),
         ("hyp", 1156, 249.1, r"N$_2$O$_4$ / UDMH", -14, -14, "right", True, True),
         ("hyp", 1241, 237.4, "IRFNA / UDMH", 8, 2, "left", False, True),
-        ("stor", 1284, 232.3, r"90% H$_2$O$_2$ / RP-1", -12, -26, "center", True, False),
+        ("stor", 1284, 232.3, r"90% H$_2$O$_2$ / RP-1", 10, -24, "center", True, False),
         ("stor", 1227, 228.2, r"90% H$_2$O$_2$ / ethanol", -16, -6, "right", True, False),
     ]
 
@@ -68,7 +68,7 @@ def main():
             arrowprops=arrow,
         ))
 
-    fs.label(ax, 925, 268.0, "Cryogenic", color=colors["cryo"], bold=True, fontsize=fs.T_LABEL)
+    fs.label(ax, 955, 268.0, "Cryogenic", color=colors["cryo"], bold=True, fontsize=fs.T_LABEL)
     fs.label(ax, 650, 246.0, r"Self-pressurizing (N$_2$O)", color=colors["n2o"], bold=True, fontsize=fs.T_LABEL)
     fs.label(ax, 1215, 243.5, "Hypergolic", color=colors["hyp"], bold=True, fontsize=fs.T_LABEL)
     fs.label(ax, 1020, 232.8, "Storable, non-hypergolic", color=colors["stor"], bold=True, fontsize=fs.T_LABEL)

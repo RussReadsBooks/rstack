@@ -548,7 +548,7 @@ def note(ax, text, xy, xytext, rad=0.28, relpos=(0.7, 1.0)):
     return n
 
 
-def merit_arrow(ax, tail, tip, text="Figure of merit", alpha=0.42, size=T_SMALL):
+def merit_arrow(ax, tail, tip, text="Figure of Merit", alpha=0.42, size=T_SMALL):
     """Wide translucent green block arrow in axes-fraction coordinates for a two-metric plot
     (such as an Ashby diagram or trade-space scatter). Measures `text` in inches so the shaft
     always pads all four sides of the white label, extending the tail backward if `tail` to `tip`
@@ -567,8 +567,8 @@ def merit_arrow(ax, tail, tip, text="Figure of merit", alpha=0.42, size=T_SMALL)
     px, py = -uy, ux
 
     tw, th = measure(text, size=size, bold=False)
-    pad_x, pad_y = 0.14, 0.065
-    shaft_half = max(0.115, th / 2 + pad_y)
+    pad_x, pad_y = 0.11, 0.06
+    shaft_half = max(0.11, th / 2 + pad_y)
     head_half = shaft_half * 1.65
     head_len = max(0.24, head_half * 1.15)
     min_len = tw + 2 * pad_x + head_len
@@ -652,9 +652,10 @@ def domain(ax, xs, ys, color, pad=0.21, stiffness=0.004, alpha=0.16):
 
 
 def region(ax, x, y1, y2, text="", xy=None, color=GRAY, alpha=0.09, ha="left", va="top", text_color=None, **kw):
-    """Named shaded zone on a plot, such as an energy-limited or physically infeasible region.
-    `color` defaults to GRAY (or pass RED for a failure zone or a GROUPS key). When `text` and `xy`
-    are given, places a haloed label inside the zone. Returns `(poly, label_or_none)`."""
+    """Named shaded zone on a plot. Use the default GRAY for a physically impossible or excluded zone
+    (a regime no option can enter), and RED for a reachable failure or hazard zone (such as buckling
+    or thermal runaway). When `text` and `xy` are given, places a haloed label inside the zone.
+    Returns `(poly, label_or_none)`."""
     col = GROUPS[color][0] if isinstance(color, str) and color in GROUPS else color
     poly = ax.fill_between(x, y1, y2, color=col, alpha=alpha, lw=0, zorder=0.8)
     lbl = None

@@ -81,7 +81,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **M20** When you set a before beside an after, such as an old figure and its redraw, label the before in red with `fs.BEFORE` and the after in green with `fs.AFTER`. The colors go on the two labels only, and the content under them keeps its own colors. This is the one use of red outside a failure line (M8).
 - **M21** On any two-metric plot (such as a trade-space scatter diagram or Ashby chart) whose better corner is not obvious at a glance, draw a wide translucent green block arrow (`fs.merit_arrow`) in free space pointing toward it, aligned to the corner diagonal or parallel to the plot's contours.
 - **M22** On a trade-space scatter diagram or Ashby chart that mixes viable options with caveats or ruled-out references, encode suitability with the mark: a solid dot for viable peers, a pale fill with a dashed ring for options with a caveat or weaker basis, and a cross (`x`) for ruled-out references. Name non-solid marks in the footnote.
-- **M23** On an Ashby diagram or trade-space scatter where named families cluster together, enclose each family with a soft, no-edge translucent domain (`fs.domain`) in its color so points read as zones of influence rather than sharp boundaries. Shade and name any infeasible or excluded zone with `fs.region`.
+- **M23** On an Ashby diagram or trade-space scatter where named families cluster together, enclose each family with a soft, no-edge translucent domain (`fs.domain`) in its color so points read as zones of influence rather than sharp boundaries. Shade and name any excluded or hazard zone with `fs.region`: gray for a physically impossible zone no design can enter, and pale red (`color=fs.RED`) for a reachable failure or hazard zone (M8).
 
 ## Honesty
 
@@ -95,7 +95,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 
 ## Layout
 
-- **L1** Spend the page on the figure. The page ends just past the outermost label, the footer sits just under the content, and the axis limits hug the data. A blank band along an edge is wasted page, and so is a plot with its data in one corner. `fs.check` reports both.
+- **L1** Spend the page on the figure. The page ends just past the outermost label, the footer sits just under the content, and the axis limits hug the data, ending on clean round ticks whenever the data allows. A blank band along an edge is wasted page, and so is a plot with its data in one corner. `fs.check` reports both.
 - **L2** Keep the page wider than it is tall, about one and a half times as wide. Give each plot only the height its data needs: a few lines or curves read well in a plot 1.5 inches tall. Go taller than wide only for a figure with many rows, and pass `tall=True` to `fs.save` to say so.
 - **L3** Nothing touches anything. Labels clear lines, marks, and each other. Labels inside the plot get a white halo so the grid breaks under them.
 - **L4** Use one signal per rung of the hierarchy. The title is biggest, then the number that matters, then names. Units and caveats step down by gray alone.
