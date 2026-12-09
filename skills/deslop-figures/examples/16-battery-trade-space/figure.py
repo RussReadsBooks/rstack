@@ -15,6 +15,11 @@ VERSION = "1.0"
 HERE = Path(__file__).resolve().parent
 
 
+def _merit_key(ax, x, y):
+    ax_x, ax_y = ax.transAxes.inverted().transform(ax.transData.transform((x, y)))
+    return float(ax_x + ax_y)
+
+
 def main():
     fs.use()
     fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin · {date}"
@@ -57,11 +62,10 @@ def main():
     fs.halo(ax.text(44, 6.0 * 44 * 1.38, "10 min", fontsize=fs.T_SMALL, color=fs.GRAY,
                     rotation=angle, ha="center", va="center", zorder=6))
 
-    # Pack-mass goals clipped at the 30 s discharge line
+    # Full-width pack-mass goal lines with labels above on the left
     for p_req, text in [(11200, "5 kg pack (11.2 kW/kg)"), (5600, "10 kg pack (5.6 kW/kg)"), (2800, "20 kg pack (2.8 kW/kg)")]:
-        e_min = p_req / 120.0
-        ax.plot([e_min, 500.0], [p_req, p_req], **fs.GOAL)
-        fs.halo(ax.text(e_min * 0.92, p_req, text, fontsize=fs.T_FOOT, color=fs.MUTED, ha="right", va="center", zorder=6))
+        ax.axhline(p_req, **fs.GOAL)
+        fs.halo(ax.text(5.4, p_req * 1.11, text, fontsize=fs.T_FOOT, color=fs.MUTED, ha="left", va="bottom", zorder=6))
 
     # (family, specific energy Wh/kg, 30 s specific power W/kg, caveat)
     pts = [
@@ -86,14 +90,18 @@ def main():
         ys = [p[2] for p in pts if p[0] == fam]
         fs.domain(ax, xs, ys, colors[fam][0])
 
-    for fam, e, p, caveat in pts:
+    # Sort ascending by normalized (x + y) so higher-merit top-right marks sit on top
+    ordered = sorted(pts, key=lambda p: _merit_key(ax, p[1], p[2]))
+    for idx, (fam, e, p, caveat) in enumerate(ordered):
         edge, fill = colors[fam]
+        z = 4.5 + idx * 0.02
         if caveat:
-            # Match visual diameter of the solid dot (ms=5.8 pt)
+            # Thin white halo under the dashed ring; visual diameter matches solid dots (ms=5.8 pt)
+            ax.scatter([e], [p], s=32, facecolors="white", edgecolors="white", linewidths=1.0, zorder=z - 0.005)
             ax.scatter([e], [p], s=26, facecolors=fill, edgecolors=edge,
-                       linewidths=1.0, linestyles=(0, (2, 1.5)), zorder=4)
+                       linewidths=1.0, linestyles=(0, (2, 1.5)), zorder=z)
         else:
-            ax.plot([e], [p], marker="o", ms=5.8, mfc=edge, mec="white", mew=0.8, ls="none", zorder=5)
+            ax.plot([e], [p], marker="o", ms=5.8, mfc=edge, mec="white", mew=0.8, ls="none", zorder=z)
 
     fam_labels = [
         (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 16), "right", False),

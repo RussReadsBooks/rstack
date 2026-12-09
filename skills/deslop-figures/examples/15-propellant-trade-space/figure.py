@@ -6,12 +6,18 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import patheffects as pe  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # the skill folder, which holds deslopfig
 import deslopfig as fs  # noqa: E402
 
 VERSION = "1.0"
 HERE = Path(__file__).resolve().parent
+
+
+def _merit_key(ax, x, y):
+    ax_x, ax_y = ax.transAxes.inverted().transform(ax.transData.transform((x, y)))
+    return float(ax_x + ax_y)
 
 
 def main():
@@ -54,11 +60,16 @@ def main():
         ys = [p[2] for p in points if p[0] == fam]
         fs.domain(ax, xs, ys, colors[fam])
 
-    for fam, x, y, *_, ruled_out in points:
+    # Sort ascending by normalized (x + y) so higher-merit top-right marks sit on top
+    ordered = sorted(points, key=lambda p: _merit_key(ax, p[1], p[2]))
+    x_halo = [pe.withStroke(linewidth=3.0, foreground="white"), pe.Normal()]
+    for idx, (fam, x, y, *_, ruled_out) in enumerate(ordered):
+        z = 5.0 + idx * 0.02
         if ruled_out:
-            ax.plot([x], [y], marker="x", ms=6.2, mec=colors[fam], mew=1.7, ls="none", zorder=5)
+            line, = ax.plot([x], [y], marker="x", ms=6.2, mec=colors[fam], mew=1.7, ls="none", zorder=z)
+            line.set_path_effects(x_halo)
         else:
-            ax.plot([x], [y], marker="o", ms=6.2, mfc=colors[fam], mec="white", mew=0.9, ls="none", zorder=5)
+            ax.plot([x], [y], marker="o", ms=6.2, mfc=colors[fam], mec="white", mew=0.9, ls="none", zorder=z)
 
     for fam, x, y, text, dx, dy, ha, leader, _ in points:
         arrow = dict(arrowstyle="-", lw=0.7, color=fs.GRAY, shrinkA=1, shrinkB=4) if leader else None
@@ -68,8 +79,8 @@ def main():
             arrowprops=arrow,
         ))
 
-    fs.label(ax, 955, 268.0, "Cryogenic", color=colors["cryo"], bold=True, fontsize=fs.T_LABEL)
-    fs.label(ax, 650, 246.0, r"Self-pressurizing (N$_2$O)", color=colors["n2o"], bold=True, fontsize=fs.T_LABEL)
+    fs.label(ax, 900, 262.8, "Cryogenic", color=colors["cryo"], bold=True, fontsize=fs.T_LABEL, ha="center")
+    fs.label(ax, 635, 246.0, r"Self-pressurizing (N$_2$O)", color=colors["n2o"], bold=True, fontsize=fs.T_LABEL)
     fs.label(ax, 1215, 243.5, "Hypergolic", color=colors["hyp"], bold=True, fontsize=fs.T_LABEL)
     fs.label(ax, 1020, 232.8, "Storable, non-hypergolic", color=colors["stor"], bold=True, fontsize=fs.T_LABEL)
 
