@@ -94,6 +94,6 @@ Soft family domains (`fs.domain`) replace the legend, ruled-out hypergolics beco
 
 ## 16. Battery trade space Ashby plot
 
-A dense log-log Ashby plot with soft family domains, a named physical-limit pulse regime (`fs.region`), half-decade log ticks, dashed rings for caveat ratings, and a contour-aligned `Figure of Merit` arrow. Original source graph from Christopher Kalitin ([@ckalitin](https://x.com/CKalitin)) as inspiration for creating the Ashby plot / trade-space scatter type.
+A dense log-log Ashby plot with soft family domains, a named physical-limit pulse regime (`fs.region`), half-decade log ticks, dotted rings for caveat ratings, and a contour-aligned `Figure of Merit` arrow. Original source graph from Christopher Kalitin ([@ckalitin](https://x.com/CKalitin)) as inspiration for creating the Ashby plot / trade-space scatter type.
 
 ![Before in red, after in green](pairs/16-battery-trade-space.png)

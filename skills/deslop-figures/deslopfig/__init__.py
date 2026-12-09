@@ -249,9 +249,9 @@ def canvas(height=4.5):
 def log_axes(ax, x=True, y=True, dense=False, powers=True, half_decades=False):
     """Log scales, labeled in powers of ten: 10⁻², 10⁻¹, 10⁰. powers=False writes 0.01, 0.1, 1.
     dense=True labels 1, 2 and 5 in each decade as plain numbers (with major grid lines there),
-    for an axis under two decades. half_decades=True (or 'x'/'y') keeps major grid lines strictly
-    on the decades and faint minor grid lines at 2..9, while labeling the 5s (5, 50, 500) as plain
-    tick marks."""
+    for an axis under two decades. half_decades=True (or 'x'/'y') puts major grid lines and plain
+    tick labels at 1 and 5 in each decade (5, 10, 50, 100, 500) with faint minor grid lines at
+    2, 3, 4, 6, 7, 8, 9."""
     def formatter(use_plain):
         def fmt(v, _):
             if use_plain:
@@ -260,23 +260,20 @@ def log_axes(ax, x=True, y=True, dense=False, powers=True, half_decades=False):
             return f"$10^{{{int(round(e))}}}$" if abs(e - round(e)) < 1e-6 else ""
         return FuncFormatter(fmt)
 
-    def half_fmt(v, _):
-        if v <= 0:
-            return ""
-        m = v / (10.0 ** np.floor(np.log10(v) + 1e-9))
-        return f"{v:g}" if abs(m - 5.0) < 1e-4 else ""
-
     for name, on, axis, setter in (("x", x, ax.xaxis, ax.set_xscale), ("y", y, ax.yaxis, ax.set_yscale)):
         if on:
             setter("log")
             hd = (half_decades is True) or (half_decades == name)
-            major, minor = ((1.0, 2.0, 5.0), (3.0, 4.0, 6.0, 7.0, 8.0, 9.0)) if (dense and not hd) else ((1.0,), tuple(range(2, 10)))
+            if hd:
+                major, minor = (1.0, 5.0), (2.0, 3.0, 4.0, 6.0, 7.0, 8.0, 9.0)
+            elif dense:
+                major, minor = (1.0, 2.0, 5.0), (3.0, 4.0, 6.0, 7.0, 8.0, 9.0)
+            else:
+                major, minor = (1.0,), tuple(range(2, 10))
             axis.set_major_locator(LogLocator(base=10, subs=major, numticks=15))  # every decade, even on a narrow panel
             axis.set_minor_locator(LogLocator(base=10, subs=minor, numticks=15))
             axis.set_major_formatter(formatter(dense or hd or not powers))
-            axis.set_minor_formatter(FuncFormatter(half_fmt) if hd else NullFormatter())
-            if hd:
-                ax.tick_params(axis=name, which="minor", labelsize=T_TICK, labelcolor=LINE)
+            axis.set_minor_formatter(NullFormatter())
     _style(ax)
 
 

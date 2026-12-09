@@ -1,4 +1,4 @@
-"""A dense log-log Ashby diagram (trade-space scatter) with soft family domains, a named physical-limit region, diagonal contours, caveat options in dashed pale rings, and a contour-aligned merit arrow."""
+"""A dense log-log Ashby diagram (trade-space scatter) with soft family domains, a named physical-limit region, diagonal contours, caveat options in dotted pale rings, and a contour-aligned merit arrow."""
 import sys
 from pathlib import Path
 
@@ -11,7 +11,7 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # the skill folder, which holds deslopfig
 import deslopfig as fs  # noqa: E402
 
-VERSION = "1.0"
+VERSION = "1.1"
 HERE = Path(__file__).resolve().parent
 
 
@@ -96,15 +96,15 @@ def main():
         edge, fill = colors[fam]
         z = 4.5 + idx * 0.02
         if caveat:
-            # Thin white halo under the dashed ring; visual diameter matches solid dots (ms=5.8 pt)
+            # Thin white halo under the dotted ring; visual diameter matches solid dots (ms=5.8 pt)
             ax.scatter([e], [p], s=32, facecolors="white", edgecolors="white", linewidths=1.0, zorder=z - 0.005)
             ax.scatter([e], [p], s=26, facecolors=fill, edgecolors=edge,
-                       linewidths=1.0, linestyles=(0, (2, 1.5)), zorder=z)
+                       linewidths=1.1, linestyles=(0, (1.0, 1.2)), zorder=z)
         else:
             ax.plot([e], [p], marker="o", ms=5.8, mfc=edge, mec="white", mew=0.8, ls="none", zorder=z)
 
     fam_labels = [
-        (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 16), "right", False),
+        (115, 28000, "High-rate pouch / LiPo", colors["pouch"][0], (0, 0), "center", False),
         (58, 1450, "LTO", colors["lto"][0], (0, 0), "center", False),
         (103, 1550, r"LiFePO$_4$", colors["lfp"][0], (0, 0), "center", False),
         (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (-12, 18), "center", False),
@@ -141,8 +141,8 @@ def main():
     fs.axis_labels(ax, x=("Specific Energy", "Wh/kg"), y=("Sustained 30 s Specific Power", "W/kg"))
     fs.title(fig, "Battery Trade Space for a 30 s Electric-Pump Burn")
     fs.byline(fig, "Each dot is one cell or pack rated for a 48.6 kW, 405 Wh burn")
-    fs.footnote(fig, "Dots on the 30 s line are energy-limited; pack mass adds 15%. Dashed rings: retailer claim or 10 s peak.")
-    fs.stamp(fig, version=VERSION, basis="REPORTED", date="20261208")
+    fs.footnote(fig, "Dots on the 30 s line are energy-limited; pack mass adds 15%. Dotted rings: retailer claim or 10 s peak.")
+    fs.stamp(fig, version=VERSION, basis="ILLUSTRATIVE", date="20261208")
     problems = fs.save(fig, HERE / "figure")
     plt.close(fig)
     return problems
