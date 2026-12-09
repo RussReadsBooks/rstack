@@ -43,7 +43,7 @@ def main():
     # Top-left physically impossible zone for electrochemical batteries: sub-5 s pulse regime (P > 720 * E)
     fs.region(ax, e_grid, 720.0 * e_grid, 50000.0,
               text="Pulse regime (< 5 s)\nbeyond battery diffusion",
-              xy=(10.5, 42000.0))
+              xy=(16.5, 42000.0), ha="center")
     ax.plot(e_grid, 720.0 * e_grid, color=fs.GRAY, lw=1.0, ls=(0, (4, 3)), zorder=1.4)
 
     # Constant discharge-time contours: 30 s, 2 min, 10 min
@@ -107,7 +107,7 @@ def main():
         (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 16), "right", False),
         (58, 1450, "LTO", colors["lto"][0], (0, 0), "center", False),
         (103, 1550, r"LiFePO$_4$", colors["lfp"][0], (0, 0), "center", False),
-        (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (-12, 18), "center", True),
+        (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (-12, 18), "center", False),
         (262, 670, "Cylindrical Li-ion", colors["cyl"][0], (0, -14), "center", False),
         (6.8, 680, "Supercap / thermal", colors["cap"][0], (4, -18), "left", False),
         (27.5, 200, "Lead-acid / NiMH", colors["aq"][0], (10, -5), "left", False),
@@ -121,8 +121,8 @@ def main():
         ))
 
     standouts = [
-        (70, 5600, "LP34100", (12, -14), "left", True),
-        (365, 4700, "SA88", (7, 0), "left", False),
+        (70, 5600, "LP34100", (10, 10), "left", True),
+        (365, 4700, "SA88", (14, 0), "left", True),
         (260, 2600, "P50B", (-14, 15), "right", True),
     ]
     for e, p, text, off, ha, leader in standouts:
