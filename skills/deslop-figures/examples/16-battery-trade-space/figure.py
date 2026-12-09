@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     fs.use()
-    fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin · {date}"
+    fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin, used with permission"
     fig, ax = fs.figure(height=4.45, left=0.82, right=0.35, top=0.88, bottom=0.82, byline=True, footnote=True)
     fs.log_axes(ax, x=True, y=True, powers=True, half_decades="x")
     ax.set_xlim(5.0, 500.0)
