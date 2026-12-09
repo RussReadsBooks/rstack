@@ -2,6 +2,12 @@
 
 The version here matches `version` in every plugin manifest. `scripts/check.py` fails when they differ.
 
+## 0.4.4 (2026-12-08)
+
+- `deslop-figures` 1.3. Added trade-space scatter diagram rules M21 (merit arrow) and M22 (suitability marks: solid dots for viable peers, pale dashed rings for caveats, crosses for ruled-out references), and updated W6 to allow one to three footnote sentences ordered from most important and general to least.
+- Added `fs.merit_arrow` (auto-sized from `fs.measure(text)` with a bounds check in `fs.check`) and a seventh peer color (`brown`) in `fs.GROUPS`.
+- Added two model trade-space scatter diagrams to `skills/deslop-figures/examples/` (`15-propellant-trade-space` and `16-battery-trade-space`, adapted from Christopher Kalitin with permission).
+
 ## 0.4.3 (2026-12-08)
 
 - `deslop-figures` 1.2. New rule W11: write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`) so all superscripts and subscripts render in IBM Plex Sans.

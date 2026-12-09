@@ -8,7 +8,7 @@ description: >-
 
 Figures a reader understands in one second.
 
-Version 1.2. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
+Version 1.3. Graphs, tables and box-and-arrow diagrams as static figures in matplotlib. Web charts, video and schematic drawings are out of scope.
 
 The goal is a figure so clear that a person who looks at it for one second knows what it is about, and after a few more seconds draws a sound conclusion from it. The title tells them what they are looking at. The lines, dots, scales and labels lead them to the conclusion, so no sentence on the figure has to state it. When a reader cannot find the conclusion that fast, redraw the figure.
 
@@ -50,7 +50,7 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **W3** An axis label is the name in Title Case, then the unit in gray parentheses. A quantity with no unit gets no parentheses.
 - **W4** Headings take Title Case: the title, panel titles, axis names, table column headers, and box names. Every other label is sentence case, such as row labels, line names and band names, unless it is a proper name. Example: the panel title "Steel Bracket" and the row label "Steel bracket".
 - **W5** Names are plain words. A code follows in gray parentheses only when the document uses that code, as in "Peak load (R4)".
-- **W6** A footnote is one gray line of at most two short sentences, and only when it changes how the plot is read. Example: "One load case, at room temperature."
+- **W6** A footnote is one gray line of one to three short sentences, and only when it changes how the plot is read. Order the sentences from most important and most general to least important and least general. Example: "One load case, at room temperature."
 - **W7** Every other word on the figure has to say something the marks do not. Cut a legend that repeats the colors, a label that repeats the axis, and a subtitle that lists settings.
 - **W8** Run every word on the figure through the `deslop-writing` skill before you render: the title, byline, labels, and footnote.
 - **W9** You set every line break. Titles and labels sit on one line. Widen the box before you wrap. Break longer text by hand into lines of near-equal length.
@@ -79,6 +79,8 @@ A figure carries the must-knows, meaning what the reader needs to read it. Metho
 - **M18** Put panels that get compared on one shared scale. When their values differ by more than ten times, make it a log scale. Name any point left off the scale in the footnote.
 - **M19** Sort rows and series by the quantity that matters. Keep an order that already means something, such as time, size, or a numbered sequence.
 - **M20** When you set a before beside an after, such as an old figure and its redraw, label the before in red with `fs.BEFORE` and the after in green with `fs.AFTER`. The colors go on the two labels only, and the content under them keeps its own colors. This is the one use of red outside a failure line (M8).
+- **M21** On a trade-space scatter diagram whose better corner is not obvious at a glance, draw a wide translucent green block arrow (`fs.merit_arrow`) in free space pointing toward it, aligned to the corner diagonal or parallel to the plot's contours.
+- **M22** On a trade-space scatter diagram that mixes viable options with caveats or ruled-out references, encode suitability with the mark: a solid dot for viable peers, a pale fill with a dashed ring for options with a caveat or weaker basis, and a cross (`x`) for ruled-out references. Name non-solid marks in the footnote.
 
 ## Honesty
 

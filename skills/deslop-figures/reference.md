@@ -1,6 +1,6 @@
 # deslopfig reference
 
-The mechanics for [SKILL.md](SKILL.md). [examples/README.md](examples/README.md) lists fourteen model figures, each with the script that draws it. A model's script is the fastest way to see a call in use.
+The mechanics for [SKILL.md](SKILL.md). [examples/README.md](examples/README.md) lists sixteen model figures, each with the script that draws it. A model's script is the fastest way to see a call in use.
 
 ## A whole figure
 
@@ -88,7 +88,7 @@ The title sits 0.36 in below the top of the page and the byline 0.67 in. On a ca
 | `fs.VERDICTS` | (fill, edge, text color, border) for the four cells of a verdict grid: good, undecided, miss, no measurement. |
 | `fs.BEFORE`, `fs.AFTER` | Red and green, for the labels over a before and an after of the same thing. |
 | `fs.PRINCIPAL_INK` | The principal line in dark ink and thinner, for a jagged curve or a figure whose colors mean real things. |
-| `fs.GROUPS["blue"]` | (edge, fill) pairs for peers: blue, green, orange, violet, teal, gold. |
+| `fs.GROUPS["blue"]` | (edge, fill) pairs for peers: blue, green, orange, violet, teal, gold, brown. |
 | `fs.SHADES` | Six shades of one hue, dark to light, for an ordered variable. |
 | `fs.label_ends(ax, items, shift=0)` | Names lines at their right ends. Fans them out on leaders when they crowd. Labels from earlier `reference_line` calls join the fan, so call `reference_line` first. |
 | `fs.wavelength_color(nm)` | The real color of light at a wavelength, muted. Brown past about 760 nm. |
@@ -96,6 +96,7 @@ The title sits 0.36 in below the top of the page and the byline 0.67 in. On a ca
 | `fs.crossing(ax, x, y, text, side)` | Dot plus number. `side="right"` puts the number up and right of the dot, `"left"` down and left. Pick the free side. |
 | `fs.band(ax, t, lo, hi, along="x")` | Uncertainty band. `along="y"` for profiles against altitude. |
 | `fs.note(ax, text, xy, xytext)` | The boxed conclusion note, for when the user asks for the conclusion spelled out. |
+| `fs.merit_arrow(ax, tail, tip, text="Figure of merit")` | Wide translucent green block arrow in axes-fraction coordinates for a trade-space scatter diagram, sized from `fs.measure(text)` so the white text never crowds the shaft. |
 
 Unpainted lines come out gray. Color is a decision you make per line.
 

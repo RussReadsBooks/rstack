@@ -1,0 +1,131 @@
+"""A dense log-log trade-space scatter diagram with diagonal contours, a dashed limit line, caveat options in dashed pale rings, and a contour-aligned merit arrow."""
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # the skill folder, which holds deslopfig
+import deslopfig as fs  # noqa: E402
+
+VERSION = "1.0"
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    fs.use()
+    fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin · {date}"
+    fig, ax = fs.figure(height=4.45, left=0.92, right=0.35, top=0.88, bottom=0.82, byline=True, footnote=True)
+    fs.log_axes(ax, x=True, y=True, dense=True)
+    ax.set_xlim(4.0, 520.0)
+    ax.set_ylim(90.0, 62000.0)
+    ax.set_xticks([5, 10, 20, 50, 100, 200, 400])
+    ax.set_yticks([100, 300, 1000, 3000, 10000, 30000])
+
+    colors = {
+        "cyl": fs.GROUPS["blue"],
+        "pouch": fs.GROUPS["orange"],
+        "si": fs.GROUPS["teal"],
+        "lfp": fs.GROUPS["gold"],
+        "lto": fs.GROUPS["violet"],
+        "aq": fs.GROUPS["green"],
+        "cap": fs.GROUPS["brown"],
+    }
+
+    # 30 s discharge is a dashed limit line; 2 min and 10 min are dotted contours
+    e_grid = np.logspace(np.log10(4.0), np.log10(520.0), 200)
+    ax.plot(e_grid, 120.0 * e_grid, color=fs.MUTED, lw=1.3, ls=(0, (5, 4)), zorder=1)
+    ax.plot(e_grid, 30.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1)
+    ax.plot(e_grid, 6.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1)
+
+    p1 = ax.transData.transform((10.0, 1200.0))
+    p2 = ax.transData.transform((100.0, 12000.0))
+    angle = float(np.degrees(np.arctan2(p2[1] - p1[1], p2[0] - p1[0])))
+
+    fs.halo(ax.text(9.0, 120.0 * 9.0 * 1.32, "30 s limit", fontsize=fs.T_SMALL, color=fs.MUTED,
+                    rotation=angle, ha="center", va="center", zorder=6))
+    fs.halo(ax.text(34, 30.0 * 34 * 0.74, "2 min", fontsize=fs.T_SMALL, color=fs.GRAY,
+                    rotation=angle, ha="center", va="center", zorder=6))
+    fs.halo(ax.text(44, 6.0 * 44 * 1.38, "10 min", fontsize=fs.T_SMALL, color=fs.GRAY,
+                    rotation=angle, ha="center", va="center", zorder=6))
+
+    for p_req, text in [(11200, "5 kg pack (11.2 kW/kg)"), (5600, "10 kg pack (5.6 kW/kg)"), (2800, "20 kg pack (2.8 kW/kg)")]:
+        ax.axhline(p_req, **fs.GOAL)
+        fs.halo(ax.text(4.4, p_req * 1.12, text, fontsize=fs.T_FOOT, color=fs.MUTED, ha="left", va="bottom", zorder=6))
+
+    # (family, specific energy Wh/kg, 30 s specific power W/kg, caveat)
+    pts = [
+        ("cap", 6.8, 680, False), ("cap", 8.2, 810, False), ("cap", 11.8, 1180, False),
+        ("aq", 27.5, 200, False), ("aq", 28.5, 590, False), ("aq", 59.0, 340, False),
+        ("cap", 18.2, 125, False), ("cap", 24.5, 550, False),
+        ("lto", 46.0, 3500, True), ("lto", 50.0, 3600, True), ("lto", 84.0, 3550, True),
+        ("lto", 65.0, 630, False), ("lto", 75.0, 410, False),
+        ("lfp", 110.0, 2750, False), ("lfp", 131.0, 2400, True), ("lfp", 96.0, 880, False),
+        ("pouch", 70.0, 5600, False), ("pouch", 124.0, 11600, True), ("pouch", 129.0, 12100, True),
+        ("pouch", 148.0, 7400, True), ("pouch", 135.0, 570, False),
+        ("cyl", 155.0, 1550, False), ("cyl", 205.0, 1550, False), ("cyl", 215.0, 1800, False),
+        ("cyl", 220.0, 2350, False), ("cyl", 225.0, 1300, False), ("cyl", 232.0, 2000, False),
+        ("cyl", 242.0, 2020, False), ("cyl", 252.0, 1060, False), ("cyl", 260.0, 2600, False),
+        ("cyl", 262.0, 670, False),
+        ("si", 261.0, 2250, False), ("si", 345.0, 2400, False), ("si", 365.0, 4700, False),
+        ("si", 390.0, 2650, False), ("si", 400.0, 990, False),
+    ]
+
+    for fam, e, p, caveat in pts:
+        edge, fill = colors[fam]
+        if caveat:
+            ax.scatter([e], [p], s=42, facecolors=fill, edgecolors=edge,
+                       linewidths=1.15, linestyles=(0, (2, 1.5)), zorder=4)
+        else:
+            ax.plot([e], [p], marker="o", ms=5.8, mfc=edge, mec="white", mew=0.8, ls="none", zorder=5)
+
+    fam_labels = [
+        (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 14), "right", False),
+        (46, 3500, "LTO", colors["lto"][0], (-8, -22), "right", True),
+        (110, 2750, r"LiFePO$_4$", colors["lfp"][0], (-10, -18), "right", True),
+        (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (8, 16), "center", True),
+        (262, 670, "Cylindrical Li-ion", colors["cyl"][0], (-12, -16), "right", True),
+        (6.8, 680, "Supercap / thermal", colors["cap"][0], (4, -18), "left", False),
+        (27.5, 200, "Lead-acid / NiMH", colors["aq"][0], (10, -5), "left", False),
+    ]
+    for e, p, text, col, off, ha, leader in fam_labels:
+        arrow = dict(arrowstyle="-", lw=0.7, color=col, shrinkA=1, shrinkB=4) if leader else None
+        fs.halo(ax.annotate(
+            text, xy=(e, p), xytext=off, textcoords="offset points",
+            ha=ha, va="center", fontsize=fs.T_SMALL, fontweight="bold", color=col, zorder=7,
+            arrowprops=arrow,
+        ))
+
+    standouts = [
+        (70, 5600, "LP34100", (-12, 18), "right", True),
+        (365, 4700, "SA88", (7, 0), "left", False),
+        (260, 2600, "P50B", (-14, 15), "right", True),
+    ]
+    for e, p, text, off, ha, leader in standouts:
+        arrow = dict(arrowstyle="-", lw=0.7, color=fs.GRAY, shrinkA=1, shrinkB=4) if leader else None
+        fs.halo(ax.annotate(
+            text, xy=(e, p), xytext=off, textcoords="offset points",
+            ha=ha, va="center", fontsize=fs.T_FOOT, color=fs.INK, zorder=7,
+            arrowprops=arrow,
+        ))
+
+    # Parallel to the 30 s limit line in the open lane between the 30 s limit and 2 min contour
+    ax_p0 = ax.transAxes.inverted().transform(ax.transData.transform((215.0, 120.0 * 215.0 * 0.52)))
+    ax_p1 = ax.transAxes.inverted().transform(ax.transData.transform((515.0, 120.0 * 515.0 * 0.52)))
+    fs.merit_arrow(ax, tuple(ax_p0), tuple(ax_p1), size=fs.T_FOOT)
+
+    fs.axis_labels(ax, x=("Specific Energy", "Wh/kg"), y=("Sustained 30 s Specific Power", "W/kg"))
+    fs.title(fig, "Battery Trade Space for a 30 s Electric-Pump Burn")
+    fs.byline(fig, "Each dot is one cell or pack rated for a 48.6 kW, 405 Wh burn")
+    fs.footnote(fig, "Dots on the 30 s limit are energy-limited; pack mass adds 15%. Dashed rings: retailer claim or 10 s peak.")
+    fs.stamp(fig, version=VERSION, basis="REPORTED", date="20261208")
+    problems = fs.save(fig, HERE / "figure")
+    plt.close(fig)
+    return problems
+
+
+if __name__ == "__main__":
+    main()

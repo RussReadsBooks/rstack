@@ -17,12 +17,12 @@ from matplotlib import font_manager
 from matplotlib import patheffects as pe
 from matplotlib.ft2font import FT2Font
 from matplotlib.offsetbox import AnnotationBbox, OffsetImage
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 from matplotlib.text import Text
 from matplotlib.ticker import AutoMinorLocator, FuncFormatter, LogLocator, MaxNLocator, NullFormatter, NullLocator
 from matplotlib.transforms import offset_copy
 
-__version__ = "1.2"
+__version__ = "1.3"
 
 FONT = "IBM Plex Sans"
 WIDTH = 7.2  # inches. Every figure is designed at this width; height is free.
@@ -39,7 +39,8 @@ RED = "#c8312b"  # failure only
 # Peer categories only: (edge, fill)
 GROUPS = {"blue": ("#1f5fa8", "#e3edf8"), "green": ("#2f8a4f", "#e1f2e6"),
           "orange": ("#c2621b", "#fbe8d7"), "violet": ("#6f5a9e", "#ece6f5"),
-          "teal": ("#1f7f86", "#dff1f2"), "gold": ("#a8790a", "#f7edcf")}
+          "teal": ("#1f7f86", "#dff1f2"), "gold": ("#a8790a", "#f7edcf"),
+          "brown": ("#8c5a3c", "#f3e7de")}
 # One ordered variable: shades of one hue, dark to light
 SHADES = ["#0b2647", "#17406f", "#235a96", "#2f6fb0", "#4384c4", "#5c98d2"]
 
@@ -534,6 +535,60 @@ def note(ax, text, xy, xytext, rad=0.28, relpos=(0.7, 1.0)):
     return n
 
 
+def merit_arrow(ax, tail, tip, text="Figure of merit", alpha=0.42, size=T_SMALL):
+    """Wide translucent green block arrow in axes-fraction coordinates for a trade-space scatter diagram.
+    Measures `text` in inches so the shaft always pads all four sides of the white label, extending the
+    tail backward if `tail` to `tip` is too short. Align along the corner diagonal or parallel to contours."""
+    fig = ax.figure
+    pos = ax.get_position()
+    pw_in = pos.width * fig.get_figwidth()
+    ph_in = pos.height * fig.get_figheight()
+    x0, y0 = tail[0] * pw_in, tail[1] * ph_in
+    x1, y1 = tip[0] * pw_in, tip[1] * ph_in
+    dx, dy = x1 - x0, y1 - y0
+    length = float(np.hypot(dx, dy))
+    if length <= 0:
+        raise ValueError("merit_arrow tail and tip must be distinct points")
+    ux, uy = dx / length, dy / length
+    px, py = -uy, ux
+
+    tw, th = measure(text, size=size, bold=False)
+    pad_x, pad_y = 0.14, 0.065
+    shaft_half = max(0.115, th / 2 + pad_y)
+    head_half = shaft_half * 1.65
+    head_len = max(0.24, head_half * 1.15)
+    min_len = tw + 2 * pad_x + head_len
+    if length < min_len:
+        x0, y0 = x1 - ux * min_len, y1 - uy * min_len
+
+    bx, by = x1 - ux * head_len, y1 - uy * head_len
+    pts_in = [
+        (x0 + px * shaft_half, y0 + py * shaft_half),
+        (bx + px * shaft_half, by + py * shaft_half),
+        (bx + px * head_half, by + py * head_half),
+        (x1, y1),
+        (bx - px * head_half, by - py * head_half),
+        (bx - px * shaft_half, by - py * shaft_half),
+        (x0 - px * shaft_half, y0 - py * shaft_half),
+    ]
+    pts_ax = [(x / pw_in, y / ph_in) for x, y in pts_in]
+    green = GROUPS["green"][0]
+    poly = Polygon(pts_ax, closed=True, transform=ax.transAxes, fc=green, ec="none", alpha=alpha, zorder=1.5)
+    ax.add_patch(poly)
+
+    sx = 0.50 * (x0 + bx) - px * 0.008
+    sy = 0.50 * (y0 + by) - py * 0.008
+    angle = float(np.degrees(np.arctan2(dy, dx)))
+    if angle < -90.0 or angle > 90.0:
+        angle += 180.0
+    label_t = ax.text(sx / pw_in, sy / ph_in, text, transform=ax.transAxes, ha="center", va="center",
+                      rotation=angle, rotation_mode="anchor", fontsize=size, fontweight="normal",
+                      color="white", zorder=1.6)
+    label_t.set_gid("merit_arrow")
+    ax._fs_merit_arrows = getattr(ax, "_fs_merit_arrows", []) + [(text, pts_ax)]
+    return poly, label_t
+
+
 # ---------------------------------------------------------------- diagrams and tables
 
 def box(ax, cx, cy, w, h, name, byline="", color="blue", size=13):
@@ -929,6 +984,10 @@ def check(fig, tall=False):
     problems += _white_space(fig, r)
     for name in getattr(fig, "_fs_long", []):
         problems.append(f"axis name is longer than its plot: {name!r}. Shorten the name")
+    for ax in fig.axes:
+        for text, pts_ax in getattr(ax, "_fs_merit_arrows", []):
+            if any(x < -0.01 or x > 1.01 or y < -0.01 or y > 1.01 for x, y in pts_ax):
+                problems.append(f"merit_arrow {text!r} extends outside the plot axes: move tail and tip inward")
     w_in, h_in = fig.get_size_inches()
     if h_in > w_in and not tall:
         problems.append(f"the page is taller than it is wide ({w_in:.1f} x {h_in:.1f} in): make each plot shorter, or set "

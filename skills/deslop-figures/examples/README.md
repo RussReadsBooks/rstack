@@ -1,6 +1,6 @@
 # Model figures
 
-Fourteen figures drawn with this skill. Each folder holds the picture, `figure.png`, and the script that draws it, `figure.py`. Some also hold the numbers the script reads.
+Sixteen figures drawn with this skill. Each folder holds the picture, `figure.png`, and the script that draws it, `figure.py`. Some also hold the numbers the script reads.
 
 Before you draw, find the model nearest your figure, open its picture, and start from its script.
 
@@ -20,5 +20,7 @@ Before you draw, find the model nearest your figure, open its picture, and start
 | [12-verdict-grid](12-verdict-grid/figure.png) | A grid of colored cells with a swatch key: verdicts for six concepts against their goals. |
 | [13-receiver-table](13-receiver-table/figure.png) | A table with data bars. Every row is the same kind of thing, so each column reads down the page. |
 | [14-data-product-diagram](14-data-product-diagram/figure.png) | A box-and-arrow diagram: three stages, with a noun on each arrow. |
+| [15-propellant-trade-space](15-propellant-trade-space/figure.png) | A trade-space scatter diagram of ~15 options across two metrics: families named on their clusters, ruled-out references marked with crosses, and a `fs.merit_arrow` aligned to the corner diagonal. |
+| [16-battery-trade-space](16-battery-trade-space/figure.png) | A dense log-log trade-space scatter diagram with diagonal contours, a dashed limit and dotted goal lines, caveat options in dashed pale rings, and a `fs.merit_arrow` parallel to the contours. |
 
 `python examples/run.py` redraws every figure and prints what the check finds. Run it after any change to `deslopfig`.

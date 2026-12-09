@@ -2,6 +2,13 @@
 
 The version here matches `__version__` in `deslopfig/__init__.py` and the version line in SKILL.md.
 
+## 1.3
+
+- W6: footnotes hold one to three short sentences ordered from most important and most general to least.
+- M21: on a trade-space scatter diagram whose better corner is not obvious, point toward it with `fs.merit_arrow` in free space, aligned to the corner diagonal or parallel to contours.
+- M22: encode suitability on a trade-space scatter diagram with solid dots (viable peers), pale fills with dashed rings (caveats), and crosses (ruled-out references).
+- Added `fs.merit_arrow` (sized from `fs.measure(text)` and checked against axes bounds in `fs.check`), `"brown"` in `fs.GROUPS`, and model figures `15-propellant-trade-space` and `16-battery-trade-space`.
+
 ## 1.2
 
 - W11: write every exponent, chemical formula, and indexed symbol with matplotlib math text (`$...$`), never flat text and never Unicode superscript or subscript characters.
