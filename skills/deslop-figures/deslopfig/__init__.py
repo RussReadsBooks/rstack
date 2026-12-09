@@ -246,24 +246,37 @@ def canvas(height=4.5):
     return fig, ax
 
 
-def log_axes(ax, x=True, y=True, dense=False, powers=True):
+def log_axes(ax, x=True, y=True, dense=False, powers=True, half_decades=False):
     """Log scales, labeled in powers of ten: 10⁻², 10⁻¹, 10⁰. powers=False writes 0.01, 0.1, 1.
-    dense=True labels 1, 2 and 5 in each decade as plain numbers, for an axis under two decades,
-    where powers of ten would leave only one or two labels."""
-    def formatter(axis):
+    dense=True labels 1, 2 and 5 in each decade as plain numbers (with major grid lines there),
+    for an axis under two decades. half_decades=True (or 'x'/'y') keeps major grid lines strictly
+    on the decades and faint minor grid lines at 2..9, while labeling the 5s (5, 50, 500) as plain
+    tick marks."""
+    def formatter(use_plain):
         def fmt(v, _):
-            if dense or not powers:
+            if use_plain:
                 return f"{v:g}"
             e = np.log10(v)
             return f"$10^{{{int(round(e))}}}$" if abs(e - round(e)) < 1e-6 else ""
         return FuncFormatter(fmt)
-    for on, axis, setter in ((x, ax.xaxis, ax.set_xscale), (y, ax.yaxis, ax.set_yscale)):
+
+    def half_fmt(v, _):
+        if v <= 0:
+            return ""
+        m = v / (10.0 ** np.floor(np.log10(v) + 1e-9))
+        return f"{v:g}" if abs(m - 5.0) < 1e-4 else ""
+
+    for name, on, axis, setter in (("x", x, ax.xaxis, ax.set_xscale), ("y", y, ax.yaxis, ax.set_yscale)):
         if on:
             setter("log")
-            major, minor = ((1.0, 2.0, 5.0), (3.0, 4.0, 6.0, 7.0, 8.0, 9.0)) if dense else ((1.0,), tuple(range(2, 10)))
+            hd = (half_decades is True) or (half_decades == name)
+            major, minor = ((1.0, 2.0, 5.0), (3.0, 4.0, 6.0, 7.0, 8.0, 9.0)) if (dense and not hd) else ((1.0,), tuple(range(2, 10)))
             axis.set_major_locator(LogLocator(base=10, subs=major, numticks=15))  # every decade, even on a narrow panel
             axis.set_minor_locator(LogLocator(base=10, subs=minor, numticks=15))
-            axis.set_major_formatter(formatter(axis)); axis.set_minor_formatter(NullFormatter())
+            axis.set_major_formatter(formatter(dense or hd or not powers))
+            axis.set_minor_formatter(FuncFormatter(half_fmt) if hd else NullFormatter())
+            if hd:
+                ax.tick_params(axis=name, which="minor", labelsize=T_TICK, labelcolor=LINE)
     _style(ax)
 
 
@@ -536,9 +549,10 @@ def note(ax, text, xy, xytext, rad=0.28, relpos=(0.7, 1.0)):
 
 
 def merit_arrow(ax, tail, tip, text="Figure of merit", alpha=0.42, size=T_SMALL):
-    """Wide translucent green block arrow in axes-fraction coordinates for a trade-space scatter diagram.
-    Measures `text` in inches so the shaft always pads all four sides of the white label, extending the
-    tail backward if `tail` to `tip` is too short. Align along the corner diagonal or parallel to contours."""
+    """Wide translucent green block arrow in axes-fraction coordinates for a two-metric plot
+    (such as an Ashby diagram or trade-space scatter). Measures `text` in inches so the shaft
+    always pads all four sides of the white label, extending the tail backward if `tail` to `tip`
+    is too short. Align along the corner diagonal or parallel to contours."""
     fig = ax.figure
     pos = ax.get_position()
     pw_in = pos.width * fig.get_figwidth()
@@ -587,6 +601,67 @@ def merit_arrow(ax, tail, tip, text="Figure of merit", alpha=0.42, size=T_SMALL)
     label_t.set_gid("merit_arrow")
     ax._fs_merit_arrows = getattr(ax, "_fs_merit_arrows", []) + [(text, pts_ax)]
     return poly, label_t
+
+
+def domain(ax, xs, ys, color, pad=0.21, stiffness=0.004, alpha=0.16):
+    """Ashby-style family domain around a cluster of points on a scatter or trade-space plot.
+    Computes a Fourier-smoothed support function in physical inches so the envelope stays gently
+    curved on both linear and log axes with no straight edges and no edge stroke. Set axis limits
+    before calling. `color` may be a `GROUPS` key or any matplotlib color string."""
+    xs = np.asarray(xs, dtype=float)
+    ys = np.asarray(ys, dtype=float)
+    if xs.size == 0 or xs.size != ys.size:
+        raise ValueError("domain requires non-empty xs and ys of equal length")
+    col = GROUPS[color][0] if isinstance(color, str) and color in GROUPS else color
+
+    fig = ax.figure
+    dpi = fig.dpi
+    pts_in = ax.transData.transform(np.column_stack([xs, ys])) / dpi
+    center = 0.5 * (pts_in.min(axis=0) + pts_in.max(axis=0))
+    rel = pts_in - center
+
+    n = 256
+    theta = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
+    cos_t, sin_t = np.cos(theta), np.sin(theta)
+    h_raw = (rel[:, 0:1] * cos_t + rel[:, 1:2] * sin_t).max(axis=0) + pad
+
+    coeffs = np.fft.rfft(h_raw)
+    m = np.arange(len(coeffs), dtype=float)
+    s = float(stiffness)
+    for _ in range(18):
+        weights = np.where(m <= 1, 1.0, 1.0 / (1.0 + s * (m ** 4)))
+        coeffs_s = coeffs * weights
+        h = np.fft.irfft(coeffs_s, n=n)
+        deficit = float(np.max(h_raw - h))
+        if deficit > 0:
+            h = h + deficit
+            coeffs_s[0] += deficit * n
+        h_dd = np.fft.irfft(-(m ** 2) * coeffs_s, n=n)
+        if np.min(h + h_dd) >= 0.015:
+            break
+        s *= 1.5
+
+    h_d = np.fft.irfft(1j * m * coeffs_s, n=n)
+    x_in = center[0] + h * cos_t - h_d * sin_t
+    y_in = center[1] + h * sin_t + h_d * cos_t
+    pts_ax = ax.transAxes.inverted().transform(np.column_stack([x_in, y_in]) * dpi)
+    poly = Polygon(pts_ax, closed=True, transform=ax.transAxes,
+                   fc=matplotlib.colors.to_rgba(col, alpha), ec="none", lw=0, zorder=1.2)
+    ax.add_patch(poly)
+    return poly
+
+
+def region(ax, x, y1, y2, text="", xy=None, color=GRAY, alpha=0.09, ha="left", va="top", text_color=None, **kw):
+    """Named shaded zone on a plot, such as an energy-limited or physically infeasible region.
+    `color` defaults to GRAY (or pass RED for a failure zone or a GROUPS key). When `text` and `xy`
+    are given, places a haloed label inside the zone. Returns `(poly, label_or_none)`."""
+    col = GROUPS[color][0] if isinstance(color, str) and color in GROUPS else color
+    poly = ax.fill_between(x, y1, y2, color=col, alpha=alpha, lw=0, zorder=0.8)
+    lbl = None
+    if text and xy is not None:
+        tc = text_color or (RED if col == RED else MUTED)
+        lbl = halo(ax.text(xy[0], xy[1], text, fontsize=T_FOOT, color=tc, ha=ha, va=va, zorder=6, **kw))
+    return poly, lbl
 
 
 # ---------------------------------------------------------------- diagrams and tables

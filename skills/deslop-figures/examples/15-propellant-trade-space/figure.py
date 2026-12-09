@@ -1,4 +1,4 @@
-"""A trade-space scatter diagram of options across two metrics, with direct cluster labels, crosses for ruled-out options, and a merit arrow."""
+"""An Ashby diagram (trade-space scatter) of options across two metrics, with soft family domains, crosses for ruled-out options, and a merit arrow."""
 import sys
 from pathlib import Path
 
@@ -48,6 +48,11 @@ def main():
         ("stor", 1284, 232.3, r"90% H$_2$O$_2$ / RP-1", -12, -26, "center", True, False),
         ("stor", 1227, 228.2, r"90% H$_2$O$_2$ / ethanol", -16, -6, "right", True, False),
     ]
+
+    for fam in ("cryo", "n2o", "hyp", "stor"):
+        xs = [p[1] for p in points if p[0] == fam]
+        ys = [p[2] for p in points if p[0] == fam]
+        fs.domain(ax, xs, ys, colors[fam])
 
     for fam, x, y, *_, ruled_out in points:
         if ruled_out:

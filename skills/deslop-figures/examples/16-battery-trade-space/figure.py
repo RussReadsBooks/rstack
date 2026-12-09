@@ -1,4 +1,4 @@
-"""A dense log-log trade-space scatter diagram with diagonal contours, a dashed limit line, caveat options in dashed pale rings, and a contour-aligned merit arrow."""
+"""A dense log-log Ashby diagram (trade-space scatter) with soft family domains, a named infeasible region, diagonal contours, caveat options in dashed pale rings, and a contour-aligned merit arrow."""
 import sys
 from pathlib import Path
 
@@ -18,12 +18,10 @@ HERE = Path(__file__).resolve().parent
 def main():
     fs.use()
     fs.SETTINGS["footer"] = "© 2026 Christopher Kalitin · {date}"
-    fig, ax = fs.figure(height=4.45, left=0.92, right=0.35, top=0.88, bottom=0.82, byline=True, footnote=True)
-    fs.log_axes(ax, x=True, y=True, dense=True)
+    fig, ax = fs.figure(height=4.45, left=0.88, right=0.35, top=0.88, bottom=0.82, byline=True, footnote=True)
+    fs.log_axes(ax, x=True, y=True, powers=False, half_decades=True)
     ax.set_xlim(4.0, 520.0)
     ax.set_ylim(90.0, 62000.0)
-    ax.set_xticks([5, 10, 20, 50, 100, 200, 400])
-    ax.set_yticks([100, 300, 1000, 3000, 10000, 30000])
 
     colors = {
         "cyl": fs.GROUPS["blue"],
@@ -35,26 +33,33 @@ def main():
         "cap": fs.GROUPS["brown"],
     }
 
-    # 30 s discharge is a dashed limit line; 2 min and 10 min are dotted contours
+    # Energy-limited region above the 30 s discharge line (P = E / 30 s = 120 * E)
     e_grid = np.logspace(np.log10(4.0), np.log10(520.0), 200)
-    ax.plot(e_grid, 120.0 * e_grid, color=fs.MUTED, lw=1.3, ls=(0, (5, 4)), zorder=1)
-    ax.plot(e_grid, 30.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1)
-    ax.plot(e_grid, 6.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1)
+    fs.region(ax, e_grid, 120.0 * e_grid, ax.get_ylim()[1],
+              text="Depletes before 30 s\n(power exceeds energy / 30 s)",
+              xy=(4.7, 50000.0))
+
+    # 30 s discharge is a dashed limit line; 2 min and 10 min are dotted contours
+    ax.plot(e_grid, 120.0 * e_grid, color=fs.MUTED, lw=1.3, ls=(0, (5, 4)), zorder=1.4)
+    ax.plot(e_grid, 30.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1.4)
+    ax.plot(e_grid, 6.0 * e_grid, color=fs.GRAY, lw=0.9, ls=(0, (2, 2.5)), zorder=1.4)
 
     p1 = ax.transData.transform((10.0, 1200.0))
     p2 = ax.transData.transform((100.0, 12000.0))
     angle = float(np.degrees(np.arctan2(p2[1] - p1[1], p2[0] - p1[0])))
 
-    fs.halo(ax.text(9.0, 120.0 * 9.0 * 1.32, "30 s limit", fontsize=fs.T_SMALL, color=fs.MUTED,
+    fs.halo(ax.text(7.8, 120.0 * 7.8 * 1.32, "Empties in 30 s", fontsize=fs.T_SMALL, color=fs.MUTED,
                     rotation=angle, ha="center", va="center", zorder=6))
     fs.halo(ax.text(34, 30.0 * 34 * 0.74, "2 min", fontsize=fs.T_SMALL, color=fs.GRAY,
                     rotation=angle, ha="center", va="center", zorder=6))
     fs.halo(ax.text(44, 6.0 * 44 * 1.38, "10 min", fontsize=fs.T_SMALL, color=fs.GRAY,
                     rotation=angle, ha="center", va="center", zorder=6))
 
+    # Pack-mass goals clipped at the 30 s discharge line
     for p_req, text in [(11200, "5 kg pack (11.2 kW/kg)"), (5600, "10 kg pack (5.6 kW/kg)"), (2800, "20 kg pack (2.8 kW/kg)")]:
-        ax.axhline(p_req, **fs.GOAL)
-        fs.halo(ax.text(4.4, p_req * 1.12, text, fontsize=fs.T_FOOT, color=fs.MUTED, ha="left", va="bottom", zorder=6))
+        e_min = p_req / 120.0
+        ax.plot([e_min, 520.0], [p_req, p_req], **fs.GOAL)
+        fs.halo(ax.text(e_min * 0.92, p_req, text, fontsize=fs.T_FOOT, color=fs.MUTED, ha="right", va="center", zorder=6))
 
     # (family, specific energy Wh/kg, 30 s specific power W/kg, caveat)
     pts = [
@@ -74,6 +79,11 @@ def main():
         ("si", 390.0, 2650, False), ("si", 400.0, 990, False),
     ]
 
+    for fam in ("cyl", "si", "pouch", "lfp", "lto", "aq", "cap"):
+        xs = [p[1] for p in pts if p[0] == fam]
+        ys = [p[2] for p in pts if p[0] == fam]
+        fs.domain(ax, xs, ys, colors[fam][0])
+
     for fam, e, p, caveat in pts:
         edge, fill = colors[fam]
         if caveat:
@@ -83,7 +93,7 @@ def main():
             ax.plot([e], [p], marker="o", ms=5.8, mfc=edge, mec="white", mew=0.8, ls="none", zorder=5)
 
     fam_labels = [
-        (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 14), "right", False),
+        (124, 12100, "High-rate pouch / LiPo", colors["pouch"][0], (-14, 16), "right", False),
         (46, 3500, "LTO", colors["lto"][0], (-8, -22), "right", True),
         (110, 2750, r"LiFePO$_4$", colors["lfp"][0], (-10, -18), "right", True),
         (365, 4700, "Silicon-anode Li-ion", colors["si"][0], (8, 16), "center", True),
@@ -100,7 +110,7 @@ def main():
         ))
 
     standouts = [
-        (70, 5600, "LP34100", (-12, 18), "right", True),
+        (70, 5600, "LP34100", (12, -14), "left", True),
         (365, 4700, "SA88", (7, 0), "left", False),
         (260, 2600, "P50B", (-14, 15), "right", True),
     ]
@@ -112,7 +122,7 @@ def main():
             arrowprops=arrow,
         ))
 
-    # Parallel to the 30 s limit line in the open lane between the 30 s limit and 2 min contour
+    # Parallel to the 30 s discharge line in the open lane between 30 s and 2 min
     ax_p0 = ax.transAxes.inverted().transform(ax.transData.transform((215.0, 120.0 * 215.0 * 0.52)))
     ax_p1 = ax.transAxes.inverted().transform(ax.transData.transform((515.0, 120.0 * 515.0 * 0.52)))
     fs.merit_arrow(ax, tuple(ax_p0), tuple(ax_p1), size=fs.T_FOOT)
@@ -120,7 +130,7 @@ def main():
     fs.axis_labels(ax, x=("Specific Energy", "Wh/kg"), y=("Sustained 30 s Specific Power", "W/kg"))
     fs.title(fig, "Battery Trade Space for a 30 s Electric-Pump Burn")
     fs.byline(fig, "Each dot is one cell or pack rated for a 48.6 kW, 405 Wh burn")
-    fs.footnote(fig, "Dots on the 30 s limit are energy-limited; pack mass adds 15%. Dashed rings: retailer claim or 10 s peak.")
+    fs.footnote(fig, "Dots on the 30 s line are energy-limited; pack mass adds 15%. Dashed rings: retailer claim or 10 s peak.")
     fs.stamp(fig, version=VERSION, basis="REPORTED", date="20261208")
     problems = fs.save(fig, HERE / "figure")
     plt.close(fig)

@@ -30,6 +30,7 @@ Readers looking for an agent skill built on the wider technical graphics literat
 - **Cole Nussbaumer Knaflic, *Storytelling with Data* (2015).** Shares the gray-plus-one-accent palette (M1) and direct labeling (M9) to pull the eye to the principal series. `deslop-figures` parts ways on titles. Rule W1 uses a neutral subject title instead of a takeaway headline, and puts a conclusion in a boxed note only when the user asks for a slide (W10).
 - **Alberto Cairo, *The Truthful Art* (2016) and *How Charts Lie* (2019).** Aligns with the honesty rules: matching significant figures to accuracy (H1), naming simplifications (H3), leaving missing data blank (H4), and stamping every figure with its source basis (H5).
 - **Jacques Bertin, *Semiology of Graphics* (1967; English 1983) and Tamara Munzner, *Visualization Analysis and Design* (2014).** Backs the visual encoding rules: one visual signal per rung of hierarchy (L4), identical roles across a figure set (L5), and shades of one hue for ordered data rather than arbitrary rainbows (M2).
+- **Michael F. Ashby, *Materials Selection in Mechanical Design* (1992; 5th ed. 2016).** Inspires the trade-space scatter and Ashby diagram rules: family bubbles drawn as soft zones of influence (`fs.domain`, M23), named infeasible regions (`fs.region`), diagonal constant-ratio contours on log-log axes, and figure-of-merit direction arrows (`fs.merit_arrow`, M21).
 
 ## Where deslop-figures differs from Edward Tufte
 
@@ -43,7 +44,7 @@ Readers looking for an agent skill built on the wider technical graphics literat
 
 Many Edward Tufte or data visualization skills for Claude Code, Codex, and Cursor stop at a prompt telling the model to "follow Edward Tufte" or "cut chartjunk." Without code enforcing typography, layout, and checks, agents rewrite matplotlib boilerplate on every run and still produce overlapping labels, crowded legends, fallback fonts, clipped margins, and conclusion titles.
 
-`deslop-figures` is the first Tufte-inspired agent skill on GitHub that ships bundled fonts, a drop-in matplotlib library, and an automated render checker alongside its numbered rules (`W1` to `W10`, `M1` to `M20`, `H1` to `H7`, `L1` to `L5`, `D1` to `D3`, `T1` to `T7`):
+`deslop-figures` is the first Tufte-inspired agent skill on GitHub that ships bundled fonts, a drop-in matplotlib library, and an automated render checker alongside its numbered rules (`W1` to `W11`, `M1` to `M23`, `H1` to `H7`, `L1` to `L5`, `D1` to `D3`, `T1` to `T7`):
 
 | Capability | Prompt-only Tufte skills | `deslop-figures` in `rstack` |
 | --- | --- | --- |
@@ -51,7 +52,7 @@ Many Edward Tufte or data visualization skills for Claude Code, Codex, and Curso
 | Matplotlib styling and helpers | Agent writes raw `rcParams` and layout boilerplate from scratch every time. | Ships `deslopfig`, a drop-in Python module and `deslopfig.mplstyle` with end-label fanning, reference and failure lines, crossing dots, uncertainty bands, real wavelength colors, zero-centered axes, row guides, data-bar tables, and box-and-arrow diagrams. |
 | Automated render checking | None, so the user catches overlapping labels and clipped text by hand. | Runs `fs.check()` on every `fs.save()` call to catch overlapping text, near-collisions, labels off the page, wrapped titles, wasted margins, crammed data, wrong aspect ratios, and missing stamps. The agent then opens and inspects the PNG itself. |
 | Data provenance | No standard source metadata on figures. | `fs.stamp()` writes an author footer, figure version, one of twelve source basis tags (`MEASURED`, `CALCULATED`, `ILLUSTRATIVE`, and nine others), and optional `PROVISIONAL` or `NOTIONAL` watermarks. |
-| Reference examples | Prose rules only. | Fourteen runnable Python model scripts in [examples/README.md](examples/README.md) and before-and-after pairs in the [gallery](../../gallery/README.md). |
+| Reference examples | Prose rules only. | Sixteen runnable Python model scripts in [examples/README.md](examples/README.md) and before-and-after pairs in the [gallery](../../gallery/README.md). |
 
 See [reference.md](reference.md) for the full `deslopfig` API and basis vocabulary.
 
