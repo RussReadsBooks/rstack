@@ -73,6 +73,16 @@ def check_python_file(path, root, errors, warnings):
             errors.append(f"{rel}:{lineno}: hardcoded home path (use Path.cwd().resolve() or Path(__file__).resolve())")
         if re.search(r"""(?:^|[\s"'])-f(?:fast-math|finite-math-only)(?:[\s"']|$)""", line) and "noqa" not in line:
             errors.append(f"{rel}:{lineno}: blanket -ffast-math/-ffinite-math-only deletes isnan()/isinf() guards; use -fno-math-errno -fno-trapping-math (FMA stays on)")
+        if re.search(r"""\bnp\.random\.(?:rand|randn|randint|uniform|normal)\s*\(""", line) and "noqa" not in line:
+            warnings.append(f"{rel}:{lineno}: unseeded global np.random call breaks deterministic parity; use np.random.default_rng(seed)")
+        if re.search(r"""\bwhile\b.*(?:time\.time|time\.perf_counter)\(\s*\)\s*-""", line) and "noqa" not in line:
+            warnings.append(f"{rel}:{lineno}: wall-clock stopping condition makes search non-reproducible across machines; stop on evaluation count")
+
+    if "ProcessPoolExecutor" in text and '__name__ == "__main__"' not in text and "__name__ == '__main__'" not in text:
+        errors.append(f"{rel}: uses ProcessPoolExecutor without `if __name__ == \"__main__\":` guard (causes spawn-bomb crash on macOS)")
+
+    if "cache_key" in text and (".write_bytes(" in text or ".write_text(" in text) and "replace(" not in text:
+        warnings.append(f"{rel}: writes cached results without atomic os.replace()/Path.replace() (breaks idempotency on crash)")
 
     uses_modal = False
     uses_torch = False
@@ -96,6 +106,8 @@ def check_python_file(path, root, errors, warnings):
             warnings.append(f"{rel}: multiprocessing.Pool inside Modal defaults to fork on Linux; avoid fork() in containers")
         if "OMP_NUM_THREADS" not in text and "threadpool_limits" not in text:
             warnings.append(f"{rel}: Modal script does not pin OMP_NUM_THREADS or threadpool_limits(1)")
+        if "print(" in text and "flush=True" not in text and "PYTHONUNBUFFERED" not in text:
+            warnings.append(f"{rel}: Modal script prints without flush=True or PYTHONUNBUFFERED=1 (hides live progress)")
 
         # Check @app.function calls for timeout and scaledown_window
         for node in ast.walk(tree):

@@ -7,6 +7,8 @@ Run this whenever a job finishes or before ending a compute orchestrator session
 
 ## 1. Measure the run
 
+Run `python3 <skill>/tools/telemetry.py <cache>/.telemetry.jsonl [--spend USD]` to compute all retrospective metrics, straggler ratios, per-hardware throughput, and a ready-to-paste `## Runs` line automatically:
+
 ```
 one_worker_time     = sum of computing seconds across all tasks
 speedup             = one_worker_time / wall_clock_time

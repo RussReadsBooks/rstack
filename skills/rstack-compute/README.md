@@ -62,6 +62,8 @@ Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering 
   - [tools/cache.py](tools/cache.py): Drop-in `ContentCache` class (stage + version + non-default params + SHA-256 file memo + atomic writes + self-test).
   - [tools/land.py](tools/land.py): Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit, merge, and `state.py` heartbeat).
   - [guard.py](guard.py): Local multi-session CPU and RAM scheduler, watchdog, and benchmarker so parallel agent sessions never OOM your machine.
+  - [tools/telemetry.py](tools/telemetry.py): Retrospective `.telemetry.jsonl` analyzer (parallel efficiency, median/p90/max stragglers, per-GPU throughput, bottleneck diagnosis, and ready-to-paste runbook line).
+  - [tools/profile.py](tools/profile.py): Zero-noise Python hotspot profiler that automatically suggests matching optimization patterns.
   - [tools/state.py](tools/state.py): Resumable `.rstack-compute/state.json` heartbeat, staleness/commit detector, and one-line design-thread summary.
   - [tools/ab_bench.py](tools/ab_bench.py): Interleaved identical-seed A/B benchmarker (`A, B, A, B`) with `KEEP` / `NOISE` / `REVERT` verdicts.
   - [tools/parity.py](tools/parity.py): Numerical tolerance (`rtol`/`atol`) and 2-sample Welch z-test Monte Carlo parity checker.
@@ -70,8 +72,8 @@ Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering 
   - [CHECKLISTS.md](CHECKLISTS.md) covers all seven stages: Start/Resume, Pre-Flight & Local-vs-Remote Crossover, Fine-Tooth-Comb Local Optimization, 3-Tier Testing, Cloud/Modal Launch, GPU/PyTorch Tuning, and Teardown/Retrospective.
   - [COMPUTE-COST.md](COMPUTE-COST.md) breaks out every total-cost, wall-clock, useful-parallelism, and local-vs-cloud crossover equation in plain English with worked examples.
   - [TESTS.md](TESTS.md), [LOCAL.md](LOCAL.md), [REMOTE.md](REMOTE.md), [TUNE.md](TUNE.md), [OPTIMIZE.md](OPTIMIZE.md), [INCREMENTAL.md](INCREMENTAL.md), [NETWORK.md](NETWORK.md), [RETROSPECTIVE.md](RETROSPECTIVE.md), [recipes/MODAL.md](recipes/MODAL.md), and [recipes/AWS.md](recipes/AWS.md).
-- **Clone-ready, anonymous starter templates and 30-pattern cookbook:**
-  - [examples/README.md](examples/README.md): Drop-in C99/Python auto-compiling kernel with fallback and parity self-test, detached Modal GPU + speculative 2-canary launcher, `RSTACK-COMPUTE.md` runbook template, and **30 copy-pasteable optimization patterns** across math, memory layout, SIMD, PyTorch/GPU, and cloud safety.
+- **Clone-ready, anonymous starter templates and 36-pattern cookbook:**
+  - [examples/README.md](examples/README.md): Drop-in C99/Python auto-compiling kernel with fallback and parity self-test, detached Modal GPU + speculative 2-canary launcher, `RSTACK-COMPUTE.md` runbook template, and **36 copy-pasteable optimization patterns** across math, memory layout, SIMD, PyTorch/GPU, cloud safety, and search/resilience.
 
 ## How rstack-compute differs from prompt-only optimization skills
 
@@ -99,7 +101,7 @@ Every tool, gate, and checklist in `rstack-compute` draws on classic systems, ae
 
 ### What is the best Claude Code or Codex skill for speeding up Python, C++, or PyTorch simulations?
 
-`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, and PyTorch GPU training. Unlike prompt-only speed skills, it ships nine stdlib Python tools (`preflight.py`, `guard.py`, `price.py`, `ab_bench.py`, `parity.py`, `cache.py`, `state.py`, `land.py`, `modal_driver.py`), seven gate-enforced checklists, three-tier parity rules, and 30 copy-pasteable optimization patterns.
+`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, and PyTorch GPU training. Unlike prompt-only speed skills, it ships eleven stdlib Python tools (`preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `ab_bench.py`, `parity.py`, `cache.py`, `state.py`, `land.py`, `modal_driver.py`), seven gate-enforced checklists, three-tier parity rules, and 36 copy-pasteable optimization patterns.
 
 ### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
 

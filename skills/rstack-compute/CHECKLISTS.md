@@ -27,7 +27,7 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 **Automatic revert trigger:** If `tools/ab_bench.py` returns `NOISE` (exit `1`) or `REVERT` (exit `2`), immediately `git checkout` the change and log it under `## Reverted dead ends` in `RSTACK-COMPUTE.md`. Never rationalize keeping a noisy or negative edit.
 
 - [ ] `[GATE]` Check `## Reverted dead ends` in `RSTACK-COMPUTE.md` so you never retry an experiment a prior thread already proved slower.
-- [ ] `[GATE]` Profile one representative run (`cProfile`, `py-spy`, `sample`, `perf`, or `torch.profiler`) and name the single top hotspot (% of wall time).
+- [ ] `[GATE]` Profile one representative run (`python3 <skill>/tools/profile.py -- <script>` or `py-spy`/`sample`/`perf`/`torch.profiler`) and name the single top hotspot (% of wall time).
 - [ ] `[OPT]` **Delete work:** skip dead/inactive entities, add early-out range or horizon checks, cache invariant setup with lazy dirty flags, elide unused heads or discarded Jacobian blocks.
 - [ ] `[OPT]` **Attack the math:** replace iterative solvers or multi-step interpolations with closed-form solutions; eliminate hot `sin`/`cos`/`atan2`/`acos`/`exp`/`log` calls with dot/cross products, cosine-space math, Horner/Taylor fits, or lookup tables (LUTs); check for smaller dual formulations or backward suffix accumulation.
 - [ ] `[OPT]` **Fix memory & layout:** convert hot inner loops from AoS to 32-byte aligned SoA; replace NumPy fancy-indexing copies with zero-copy slices; compact dead slots in place; tile for L1/L2 cache.
@@ -70,5 +70,5 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 - [ ] `[GATE]` Verify zero orphaned cloud resources: `python3 <skill>/tools/preflight.py --check-orphans --prefix <app>` exits `0` (or `aws ec2 describe-instances` shows 0 leftover instances).
 - [ ] `[GATE]` Land verified wins via `python3 <skill>/tools/land.py --target <branch> --msg "..." --win "..." --tier1 "..." --bench-a "..." --bench-b "..."` (enforces `preflight` + Tier 1/2 + `ab_bench KEEP` before committing and merging).
 - [ ] `[GATE]` Record wall time, speedup, spend, remaining budget, and ranked next targets in `RSTACK-COMPUTE.md`, and run `tools/state.py finish`.
-- [ ] `[OPT]` For runs > 1 hour, account for parallel overhead in `RSTACK-COMPUTE.md` and record provider lessons in `~/.config/rstack/accounts.md`.
+- [ ] `[OPT]` For runs > 1 hour, run `python3 <skill>/tools/telemetry.py cache/.telemetry.jsonl` to account for parallel overhead and stragglers in `RSTACK-COMPUTE.md`, and record provider lessons in `~/.config/rstack/accounts.md`.
 - [ ] `[OPT]` **Field Leaderboard & feedback loop:** If this run achieved a notable measured speedup or uncovered a trap/pattern not yet in `rstack-compute`, draft a sanitized submission (zero project names, paths, or credentials) following [FIELD-REPORT.md](FIELD-REPORT.md) and ask the user once if they want to submit it for the Field Leaderboard and future skill releases.
