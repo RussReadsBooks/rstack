@@ -1,69 +1,73 @@
 # Stage-by-stage checklists
 
-Use the checklist for your current stage. Skip nothing silently; if a check does not apply, note why in one word.
+Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a recorded number before proceeding) or **`[OPT]`** (advisory: skip only with a one-line reason).
 
 ## Stage 0: Start, resume, and handoff
 
-- [ ] Run `python3 <skill>/tools/state.py check` to see if an orchestrator is already live, stalled, or behind `HEAD`.
-- [ ] Read `RSTACK-COMPUTE.md` (if present) and `~/.config/rstack/accounts.md` (if present) before planning.
-- [ ] Work in an isolated git worktree (`rstack-compute/<job>`) so the design thread's working tree stays clean.
-- [ ] Call `state.py start --branch <branch> --thread <id>` immediately.
-- [ ] Keep the design thread uncluttered: emit only the one-line `state.py summary` on launch, resume, or major win.
-- [ ] Before ending a session, update `RSTACK-COMPUTE.md` with ranked remaining bottlenecks and call `state.py finish --status idle --commit <sha> --win "..." --tests "..." --next "..."`.
+**Automatic trigger:** If `tools/state.py check` exits `10`, launch or restart an isolated Level 4 compute orchestrator immediately without asking.
+
+- [ ] `[GATE]` Run `python3 <skill>/tools/state.py check` and act on exit code (`0` = live/up-to-date, `10` = start/restart).
+- [ ] `[GATE]` Read `RSTACK-COMPUTE.md` (especially `## Ranked next optimization targets` and `## Reverted dead ends`) and `~/.config/rstack/accounts.md` (if present) before editing anything.
+- [ ] `[GATE]` Work in an isolated git worktree (`rstack-compute/<job>`) and call `tools/state.py start --branch <branch> --thread <id>`.
+- [ ] `[GATE]` Emit only the one-line `tools/state.py summary` in the design thread; zero profiling dumps or diffs.
+- [ ] `[GATE]` Before ending a session, update `RSTACK-COMPUTE.md` and call `tools/state.py finish --status idle --commit <sha> --win "..." --tests "..." --next "..."`.
 
 ## Stage 1: Pre-flight and scope pricing
 
-- [ ] Measure one unit locally first; compute `total_work = units * seconds_per_unit`.
-- [ ] Price local (`guard.py plan`) against remote using `total_cost = wall_hours * hourly_rate + spend`.
-- [ ] Apply the local-vs-remote crossover: a modern local core is ~3 to 4x faster than a cloud vCPU. Keep `<= 8` coarse serial tasks or `< 40` short units local at `$0` unless you can split them finer.
-- [ ] Check whether an established open-source package (BLAS/LAPACK, SciPy, CuPy, Optuna, pymoo, etc.) already solves the core math before optimizing hand-written loops.
-- [ ] Check repository hygiene: never add `modal` or `pytest-xdist` to `pyproject.toml`; invoke them ephemerally via `uv run --with ...`.
-- [ ] Use dynamic paths (`Path.cwd().resolve()`) in every driver and mount so scripts work from any git worktree.
-- [ ] Check fixed-seed reports: if an optimization would alter a fixed-seed realization cited in a committed report (even with identical statistics), stop and flag it before changing the RNG stream.
+**Automatic abort:** If `tools/preflight.py` exits non-zero, fix every reported `ERROR` before launching any job.
+
+- [ ] `[GATE]` Measure 1 unit locally and price local vs. cloud with `python3 <skill>/tools/price.py --units N --unit-s S ...`.
+- [ ] `[GATE]` Obey the local-vs-cloud crossover: keep `<= 8` coarse serial tasks or `< 40` short units local at `$0` unless split finer.
+- [ ] `[GATE]` Run `python3 <skill>/tools/preflight.py` (verifies clean `pyproject.toml`, no hardcoded home paths, no Modal `fork()`, thread pinning, timeouts, and runbook/state validity).
+- [ ] `[OPT]` Check whether an established open-source package (BLAS/LAPACK, SciPy, CuPy, Optuna, pymoo) replaces hand-written math.
+- [ ] `[GATE]` Check fixed-seed reports: if an optimization alters a specific fixed-seed draw cited in a committed report, stop and flag it before changing the RNG stream.
 
 ## Stage 2: Fine-tooth-comb local optimization
 
-Profile first (`cProfile`, `py-spy`, `sample`, `perf`, or `torch.profiler`). Attack the biggest hotspot in this exact order:
+**Automatic revert trigger:** If `tools/ab_bench.py` returns `NOISE` (exit `1`) or `REVERT` (exit `2`), immediately `git checkout` the change and log it under `## Reverted dead ends` in `RSTACK-COMPUTE.md`. Never rationalize keeping a noisy or negative edit.
 
-- [ ] **Delete work:** skip dead/inactive entities, add early-out range or horizon checks, cache invariant setup with lazy dirty flags, elide unused output heads or discarded Jacobian blocks.
-- [ ] **Attack the math:** replace iterative solvers or multi-step interpolations with closed-form analytical expressions when valid; replace hot `sin`/`cos`/`atan2`/`acos`/`exp`/`log` calls with dot/cross products, cosine-space math, Taylor/Horner polynomials, or lookup tables (LUTs); check for a smaller dual formulation (e.g., data-space Cholesky) or backward suffix accumulation to avoid cancellation.
-- [ ] **Fix memory and layout:** convert hot inner loops from Array of Structures (AoS) to Structure of Arrays (SoA); replace NumPy fancy-indexing copies with zero-copy contiguous slices; compact dead slots in place; tile inner loops for L1/L2 cache.
-- [ ] **Gate precision before GPU:** test FP32/BF16 accuracy against Tier 2 tolerances before porting to GPU (Apple GPUs have no FP64; consumer/L4/L40S GPUs run FP64 at ~1/30th speed).
-- [ ] **Compile the hot kernel:** port Python/JS inner loops to C99/C++20 with `-O3 -march=native -flto -fno-math-errno -ffp-contract=off` (plus 2-pass PGO when worthwhile), linking Apple Accelerate / OpenBLAS and pthreads/NEON/AVX2, with a pure-Python fallback toggle.
-- [ ] **Zero-edit option:** when upstream source files must stay untouched (to preserve code fingerprints), apply runtime acceleration via a reversible `install()` / `uninstall()` wrapper tested for full restoration.
-- [ ] **Prove every edit with interleaved A/B:** run `python3 <skill>/tools/ab_bench.py --reps 3 --warmup 1 --a ... --b ...` on identical seeds. Keep only verified wins; revert regressions and noise immediately and log them in `RSTACK-COMPUTE.md`.
+- [ ] `[GATE]` Check `## Reverted dead ends` in `RSTACK-COMPUTE.md` so you never retry an experiment a prior thread already proved slower.
+- [ ] `[GATE]` Profile one representative run (`cProfile`, `py-spy`, `sample`, `perf`, or `torch.profiler`) and name the single top hotspot (% of wall time).
+- [ ] `[OPT]` **Delete work:** skip dead/inactive entities, add early-out range or horizon checks, cache invariant setup with lazy dirty flags, elide unused heads or discarded Jacobian blocks.
+- [ ] `[OPT]` **Attack the math:** replace iterative solvers or multi-step interpolations with closed-form solutions; eliminate hot `sin`/`cos`/`atan2`/`acos`/`exp`/`log` calls with dot/cross products, cosine-space math, Horner/Taylor fits, or lookup tables (LUTs); check for smaller dual formulations or backward suffix accumulation.
+- [ ] `[OPT]` **Fix memory & layout:** convert hot inner loops from AoS to 32-byte aligned SoA; replace NumPy fancy-indexing copies with zero-copy slices; compact dead slots in place; tile for L1/L2 cache.
+- [ ] `[GATE]` **Precision gate before GPU:** prove FP32/BF16 passes Tier 2 tolerance (`tools/parity.py`) before porting to MPS/MLX or consumer/L4/L40S GPUs.
+- [ ] `[OPT]` **Compile hot kernels:** port inner loops to C99/C++20 (`-O3 -march=native -flto -fno-math-errno -ffp-contract=off`, optional 2-pass PGO) with BLAS/Accelerate/NEON/AVX2 and a `NO_ACCEL=1` fallback, or use a reversible `install()`/`uninstall()` wrapper when upstream files must stay untouched.
+- [ ] `[GATE]` Prove speedup on identical seeds via `python3 <skill>/tools/ab_bench.py --reps 3 --warmup 1 --a ... --b ...` (exit `0` = `KEEP`).
 
 ## Stage 3: Three-tier testing and parity gates
 
-- [ ] **Tier 1 (Internal invariants / wind tunnel):** fast (`< 15 s`), deterministic physics/math invariants and boundary tests run on every edit. Break the code once on purpose when writing a new test to verify it actually fails.
-- [ ] **Tier 2a (Numerical tolerance):** compare single-seed outputs against reference with `python3 <skill>/tools/parity.py tolerance ref.json cand.json --rtol ... --atol ...`.
-- [ ] **Tier 2b (Statistical parity for Monte Carlo):** run 2-stage Welch z-test (`python3 <skill>/tools/parity.py welch`, e.g., `N=64 -> 256`, `|z| <= 2.5`) across representative scenarios.
-- [ ] **Tier 2c (Cross-arch & export parity):** before shipping C/C++ to Linux cloud, verify zero-warning cross-compilation (`-arch x86_64 -march=x86-64-v3 -Wall -Wextra -Werror` on macOS). For exported weights/binaries, check discrete and continuous output parity.
-- [ ] **Tier 3 (Post-run anomaly / health audit):** run an automated health scanner checking completion rate, resource/fuel depletion, NaN/ghost entities, drift/stall rates, and action entropy collapse (catching silent bugs unit tests miss).
+**Automatic abort:** Never commit, merge, or deploy to cloud workers if any Tier 1 or Tier 2 gate fails.
+
+- [ ] `[GATE]` **Tier 1 (Internal invariants / wind tunnel):** fast (`< 15 s`) deterministic physics/math invariants pass (`exit 0`). When authoring a new invariant test, break the code once on purpose to prove it fails.
+- [ ] `[GATE]` **Tier 2a (Numerical tolerance):** `python3 <skill>/tools/parity.py tolerance ref.json cand.json --rtol ... --atol ...` exits `0`.
+- [ ] `[GATE]` **Tier 2b (Monte Carlo statistical parity):** `python3 <skill>/tools/parity.py welch ... --z-max 2.5` exits `0` across representative scenarios.
+- [ ] `[GATE]` **Tier 2c (Cross-arch & export parity):** before Linux cloud deploy of C/C++, `python3 <skill>/tools/preflight.py --check-cpp <files>` exits `0` (`x86-64-v3 -Wall -Wextra -Werror`). Exported weights/LUTs match within tolerance.
+- [ ] `[GATE]` **Tier 3 (Post-run anomaly / health audit):** automated scanner verifies completion rate, zero NaN/Inf, bounds, non-collapsed entropy, and expected event counts.
 
 ## Stage 4: Cloud and Modal launch
 
-- [ ] Verify credentials and hard budget cap (`MAX_BUDGET_USD`) before spawning anything; maintain a cumulative spend ledger in `RSTACK-COMPUTE.md`.
-- [ ] For runs over 15 minutes, launch **detached** (`app.run(detach=True)` + `.spawn()`) and write a spawn manifest JSON (`app_id`, `call_id`s) so laptop sleep or DNS drops never cancel the fleet.
-- [ ] Never call `fork()` inside a Modal container (deadlocks Modal heartbeat threads at scale); use `CORES = 1.0` with more containers, or threads with `threadpoolctl(1)` for GIL-releasing C/BLAS code.
-- [ ] Pin all BLAS/OpenMP/Accelerate thread env vars (`OMP_NUM_THREADS=1`, etc.) AND call `threadpoolctl.threadpool_limits(1)` inside the handler (Modal overrides env vars at runtime).
-- [ ] Upload shared inputs or checkpoints once to a `modal.Volume` via `batch_upload` instead of duplicating payloads across RPC spawns.
-- [ ] Set `scaledown_window=10` so finished containers shut down immediately, and set `timeout` to at least 5x expected task time (raise before launching coarse jobs).
-- [ ] For expensive GPU campaigns, use **speculative canary gating**: launch 1 to 2 fast canary workers alongside the main fleet, run the Tier 3 health audit when the canaries finish, and immediately `call.cancel(terminate_containers=True)` on the main fleet if the gate trips.
+**Automatic abort:** If `ESTIMATE > MAX_BUDGET_USD`, abort before spawning. If speculative canaries trip Tier 3, immediately call `call.cancel(terminate_containers=True)` on all main workers.
+
+- [ ] `[GATE]` Run `python3 <skill>/tools/preflight.py --strict` on the launcher script (catches `fork()`, missing `timeout`/`scaledown_window`, missing thread pins, `.map()` on GPU).
+- [ ] `[GATE]` Record hard budget cap (`MAX_BUDGET_USD`) and cumulative spend ledger in `RSTACK-COMPUTE.md`.
+- [ ] `[GATE]` For runs > 15 minutes, launch **detached** (`app.run(detach=True)` + `.spawn()`) and write a spawn manifest JSON (`app_id`, `call_id`s).
+- [ ] `[GATE]` **60-second liveness check:** within 60 seconds of launching GPU containers, verify containers booted past startup/cache init and have active GPU memory allocated (never walk away from 0%-GPU disk-sleep hangs).
+- [ ] `[GATE]` Keep `TORCHINDUCTOR_CACHE_DIR` and `TRITON_CACHE_DIR` on local NVMe (`/tmp`), never on a network FUSE `modal.Volume` mount (tens of thousands of tiny files over FUSE deadlock GPUs in disk sleep).
+- [ ] `[GATE]` Use content-addressed caching (`tools/cache.py` or `modal_driver.py`) and upload shared blobs once via `modal.Volume.batch_upload()`.
+- [ ] `[OPT]` For expensive GPU waves, run speculative 2-canary + N-main workers in one detached app wired to Tier 3 health audit cancellation.
 
 ## Stage 5: GPU and PyTorch tuning
 
-- [ ] Enable TF32 (`torch.set_float32_matmul_precision("high")`), BF16 AMP on Ampere/Hopper+, and `AdamW(fused=True)`.
-- [ ] Use **coarser static shape buckets** for CUDA Graphs (e.g., `(16, 32, 48, 64, 96, 128)`, not fine `{8, 12, 16, 24}`) to avoid spending 30 to 70% of GPU wall time in mid-run recompiles.
-- [ ] Gate `torch.compile` with `torch._dynamo.explain(...)` confirming `0` graph breaks, unify auxiliary/non-auxiliary compiled paths where possible, and set `TORCHINDUCTOR_FX_GRAPH_CACHE=1`.
-- [ ] Guard against silent SDPA `O(N^2)` Math fallback (e.g., differentiable `attn_mask` causing OOM): cap active agents/sequences per backward pass via exact micro-batch gradient accumulation and set `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
-- [ ] Eliminate GPU-to-CPU sync stalls: use contiguous pinned staging buffers with `non_blocking=True`, pack alive-only rows, and fuse scalar `.item()` logs into one `torch.stack(...).tolist()` per log interval.
-- [ ] Replace Python `GRUCell`/RNN loops with fused cuDNN sequence kernels (`torch._VF.gru` or `nn.GRU`).
+- [ ] `[OPT]` Enable TF32 (`torch.set_float32_matmul_precision("high")`), BF16 AMP on Ampere/Hopper+, and `AdamW(fused=True)`.
+- [ ] `[GATE]` Use coarser static shape buckets for CUDA Graphs (e.g., `(16, 32, 48, 64, 96, 128)`, never fine `{8, 12, 16, 24}`).
+- [ ] `[GATE]` Confirm `0` graph breaks via `torch._dynamo.explain(...)` and set `TORCHINDUCTOR_FX_GRAPH_CACHE=1`.
+- [ ] `[GATE]` Guard against SDPA `O(N^2)` Math fallback OOMs with micro-batch gradient accumulation and `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
+- [ ] `[OPT]` Use contiguous pinned staging buffers (`non_blocking=True`), alive-only packing, fused cuDNN RNNs (`torch._VF.gru`), and zero-sync scalar logging (`torch.stack(...).tolist()`).
 
 ## Stage 6: Teardown, auto-land, and retrospective
 
-- [ ] Verify zero orphaned cloud resources (`modal app list` shows 0 active project apps; `aws ec2 describe-instances` shows 0 leftover instances).
-- [ ] If the change passed all 3 tiers and beat baseline on `ab_bench.py`, commit cleanly and fast-forward/merge onto the active branch (or leave on `rstack-compute/<job>` with a one-line conflict note).
-- [ ] Record measured wall-clock time, speedup, spend, cumulative budget, and next ranked bottlenecks in `RSTACK-COMPUTE.md`.
-- [ ] Call `state.py finish` (or `state.py heartbeat` if continuing to the next target).
-- [ ] For runs over an hour, account for parallel overhead (planning, staging, startup, ramp-up, serial fraction, stragglers, retries) and update `~/.config/rstack/accounts.md` with any provider lessons.
+- [ ] `[GATE]` Verify zero orphaned cloud resources: `python3 <skill>/tools/preflight.py --check-orphans --prefix <app>` exits `0` (or `aws ec2 describe-instances` shows 0 leftover instances).
+- [ ] `[GATE]` Land verified wins via `python3 <skill>/tools/land.py --target <branch> --msg "..." --win "..." --tier1 "..." --bench-a "..." --bench-b "..."` (enforces `preflight` + Tier 1/2 + `ab_bench KEEP` before committing and merging).
+- [ ] `[GATE]` Record wall time, speedup, spend, remaining budget, and ranked next targets in `RSTACK-COMPUTE.md`, and run `tools/state.py finish`.
+- [ ] `[OPT]` For runs > 1 hour, account for parallel overhead in `RSTACK-COMPUTE.md` and record provider lessons in `~/.config/rstack/accounts.md`.

@@ -32,6 +32,7 @@ Every one of these comes from real multi-hundred-dollar production runs:
   ```
   Never stop unrelated deployed user apps when cleaning up an orphaned ephemeral app ID.
 - **Upload shared blobs once via `modal.Volume.batch_upload()`.** Do not pass 50 MB checkpoints or datasets repeatedly inside RPC spawn arguments.
+- **Keep Inductor and Triton compile caches on local NVMe (`/tmp`), never on a `modal.Volume`.** Copying tens of thousands of tiny compile-cache files over a network FUSE volume puts GPU containers into disk sleep at 0% utilization. Verify within 60 seconds of launch that containers booted past startup with GPU memory allocated.
 - **Use GPU fallback lists and record actual hardware.** `GPU = ["L40S", "L4"]` avoids capacity stalls; `modal_driver.py` logs `nvidia-smi` GPU names in `.telemetry.jsonl`.
 - **Use speculative canary gating for expensive GPU campaigns.** See [examples/modal-gpu-canary/launch_canary.py](../examples/modal-gpu-canary/launch_canary.py) for the complete pattern (`2` fast canaries + `N` main workers in one detached app, cancelling main workers via `call.cancel(terminate_containers=True)` if the Tier 3 audit fails).
 - **Dynamic worktree paths:** Mount `Path.cwd().resolve()` so Modal jobs run cleanly from any git worktree.

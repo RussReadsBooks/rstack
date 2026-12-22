@@ -47,6 +47,10 @@ Level 7  Hardware              Local CPU/GPU (Apple Silicon, CUDA) and cloud (Mo
 ## What ships in the box
 
 - **Universal stdlib Python tools (zero extra dependencies):**
+  - [tools/preflight.py](tools/preflight.py): Deterministic static linter & pre-flight checker (`pyproject.toml` hygiene, Modal `fork()` ban, thread pinning, hardcoded paths, PyTorch GPU flags, cross-arch `x86-64-v3` C++ syntax check, and `modal app list` orphan check).
+  - [tools/price.py](tools/price.py): Local-vs-cloud scope pricer, useful parallelism calculator, and coarse-job crossover detector.
+  - [tools/cache.py](tools/cache.py): Drop-in `ContentCache` class (stage + version + non-default params + SHA-256 file memo + atomic writes + self-test).
+  - [tools/land.py](tools/land.py): Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit, merge, and `state.py` heartbeat).
   - [guard.py](guard.py): Local multi-session CPU and RAM scheduler, watchdog, and benchmarker so parallel agent sessions never OOM your machine.
   - [tools/state.py](tools/state.py): Resumable `.rstack-compute/state.json` heartbeat, staleness/commit detector, and one-line design-thread summary.
   - [tools/ab_bench.py](tools/ab_bench.py): Interleaved identical-seed A/B benchmarker (`A, B, A, B`) with `KEEP` / `NOISE` / `REVERT` verdicts.

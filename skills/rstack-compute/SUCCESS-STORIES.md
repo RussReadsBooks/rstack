@@ -98,6 +98,7 @@ Half the value of `rstack-compute` is what it refuses to ship or stops before bu
 | 40 | **FP32 precision failure before GPU porting** | Ran Tier 2 precision gate (`spotrf`/`spotri`) on ill-conditioned matrix (`cond ~ 1.6e6`) | Caught `3.24e-2` relative error (failed `1e-3` gate) in seconds, avoiding a wasted GPU port. |
 | 41 | **I-cache and outlining regressions** | Interleaved 3-rep identical-seed A/B benchmarks (`ab_bench.py` discipline) | Immediately caught and reverted `+16 KB` inline `fastAcos`, `+2.31%` `noinline` outlining, `+1.61%` struct growth, and `+15%` MPS `torch.cat` regressions. |
 | 42 | **Fixed-seed report reproducibility** | Agent found an `18x` Monte Carlo speedup (`75 ms -> 4 ms`) that kept identical statistics but altered a specific fixed-seed draw cited in a committed report | Stopped and flagged the trade-off to the user instead of silently invalidating published numbers. |
+| 43 | **6x H100 FUSE disk-sleep hang** | Live container check caught all 6 H100s stuck in disk sleep copying tens of thousands of tiny Inductor/Triton cache files off a network FUSE volume | Switched compile caches to local NVMe (`/tmp`), cutting boot to `15 s` with active GPU memory, and added a deterministic lint rule in `preflight.py` plus a 60-second GPU liveness gate. |
 
 ---
 
@@ -105,6 +106,6 @@ Half the value of `rstack-compute` is what it refuses to ship or stops before bu
 
 | # | Workload | Before | After | Measured gain | What changed |
 | --- | --- | --- | --- | --- | --- |
-| 43 | **Zero-edit runtime accelerator** | Upstream source files locked to preserve committed fingerprints | Reversible `install()` / `uninstall()` runtime patch + full restoration test | **7.89x** tune / **1.60x** sim with **0 edits** to upstream package | Passed `rel=1e-6, abs=1e-9` parity across 7 topologies. |
-| 44 | **Physics & unit test suites** | `>15 min` JS suite; `48.05 s` Python physics suite; `56 s` C++ wind tunnel | `< 16 s` JS; `4.58 s` Python; `14 s` C++ (117+ tests) | **4x to >56x** faster feedback | Fast Tier 1 suites let the orchestrator iterate dozens of times per hour. |
-| 45 | **Automated 100-seed anomaly scanner** | Manual visual inspection of episodes/logs | `22.7 s` local headless audit checking 7 hard gates across 8 scenarios (`$0`) | Caught **7/8 physics defects** and **99% policy collapse** in 23 seconds | Wired directly into Tier 3 verification and speculative cloud canary gates. |
+| 44 | **Zero-edit runtime accelerator** | Upstream source files locked to preserve committed fingerprints | Reversible `install()` / `uninstall()` runtime patch + full restoration test | **7.89x** tune / **1.60x** sim with **0 edits** to upstream package | Passed `rel=1e-6, abs=1e-9` parity across 7 topologies. |
+| 45 | **Physics & unit test suites** | `>15 min` JS suite; `48.05 s` Python physics suite; `56 s` C++ wind tunnel | `< 16 s` JS; `4.58 s` Python; `14 s` C++ (117+ tests) | **4x to >56x** faster feedback | Fast Tier 1 suites let the orchestrator iterate dozens of times per hour. |
+| 46 | **Automated 100-seed anomaly scanner** | Manual visual inspection of episodes/logs | `22.7 s` local headless audit checking 7 hard gates across 8 scenarios (`$0`) | Caught **7/8 physics defects** and **99% policy collapse** in 23 seconds | Wired directly into Tier 3 verification and speculative cloud canary gates. |

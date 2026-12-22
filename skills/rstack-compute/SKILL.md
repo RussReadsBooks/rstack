@@ -99,6 +99,10 @@ For any job over ten minutes, or whenever running as the background compute orch
 | [recipes/MODAL.md](recipes/MODAL.md) & [recipes/modal_driver.py](recipes/modal_driver.py) | Battle-tested Modal driver (detached `.spawn()`, `spawn`-safe workers, stall watchdog, budget cap, orphan check) |
 | [recipes/AWS.md](recipes/AWS.md) | AWS Batch array jobs and S3-leased EC2 Fleet |
 | [guard.py](guard.py) | Local multi-session CPU/RAM scheduler, watchdog, and benchmarker |
+| [tools/preflight.py](tools/preflight.py) | Deterministic linter & checker (`pyproject.toml`, Modal `fork()`, thread pins, paths, cross-arch C++, orphan apps) |
+| [tools/price.py](tools/price.py) | Local-vs-cloud scope pricer, useful parallelism calculator, and coarse-job crossover detector |
+| [tools/cache.py](tools/cache.py) | Reusable stdlib `ContentCache` (content-addressed keys, file-hash memo, atomic writes, `--self-test`) |
+| [tools/land.py](tools/land.py) | Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit & merge -> `state.py`) |
 | [tools/state.py](tools/state.py) | Heartbeat, staleness check, and one-line design-thread summary |
 | [tools/ab_bench.py](tools/ab_bench.py) | Interleaved identical-seed A/B benchmarker (`KEEP` / `NOISE` / `REVERT`) |
 | [tools/parity.py](tools/parity.py) | Numerical tolerance and 2-sample Welch z-test parity checker |

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Gate-enforced auto-landing helper for verified rstack-compute optimizations.
+
+Runs all required verification gates before committing and fast-forward/merging
+onto the target branch:
+1. preflight.py (static safety lint)
+2. Tier 1 fast invariant command (--tier1)
+3. Tier 2 parity command (--tier2, optional)
+4. Interleaved A/B benchmark (--bench-a / --bench-b, must return KEEP)
+
+Only when every gate passes does it commit on the current branch, attempt to merge
+onto --target (falling back cleanly with a one-line conflict note on conflict), and
+update .rstack-compute/state.json via state.py.
+
+Usage:
+    python3 land.py --target main --msg "2.1x faster solver" --win "2.1x solver" \
+      --tier1 "pytest tests/test_invariants.py -q" \
+      --bench-a "./sim_before" --bench-b "./sim_after"
+"""
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+TOOLS_DIR = Path(__file__).resolve().parent
+
+
+def run(cmd, shell=False, check=True):
+    res = subprocess.run(cmd, shell=shell, text=True)
+    if check and res.returncode != 0:
+        sys.exit(res.returncode)
+    return res.returncode
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--target", default=None, help="Target branch to merge verified commit into (optional)")
+    p.add_argument("--msg", required=True, help="Git commit message")
+    p.add_argument("--win", required=True, help="Short win summary for state.py")
+    p.add_argument("--tests", default="all gates PASS", help="Short test summary for state.py")
+    p.add_argument("--tier1", required=True, help="Tier 1 fast invariant test command")
+    p.add_argument("--tier2", default=None, help="Optional Tier 2 parity command")
+    p.add_argument("--bench-a", default=None, help="Baseline command for interleaved A/B")
+    p.add_argument("--bench-b", default=None, help="Candidate command for interleaved A/B")
+    p.add_argument("--reps", type=int, default=3)
+    p.add_argument("--skip-preflight", action="store_true")
+    a = p.parse_args()
+
+    if not a.skip_preflight:
+        print("=== Gate 0: preflight.py ===", flush=True)
+        run([sys.executable, str(TOOLS_DIR / "preflight.py")])
+
+    print("=== Gate 1: Tier 1 internal invariants ===", flush=True)
+    run(a.tier1, shell=True)
+
+    if a.tier2:
+        print("=== Gate 2: Tier 2 parity ===", flush=True)
+        run(a.tier2, shell=True)
+
+    if a.bench_a and a.bench_b:
+        print("=== Gate 3: Interleaved A/B benchmark (must return KEEP) ===", flush=True)
+        rc = run([
+            sys.executable, str(TOOLS_DIR / "ab_bench.py"),
+            "--reps", str(a.reps), "--a", a.bench_a, "--b", a.bench_b,
+        ], check=False)
+        if rc != 0:
+            sys.exit("ABORTED: A/B benchmark did not return KEEP. Revert changes and log under Reverted dead ends.")
+
+    print("=== All gates passed: committing ===", flush=True)
+    run(["git", "add", "-A"])
+    run(["git", "commit", "-m", a.msg])
+    sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+
+    note = None
+    if a.target:
+        cur = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
+        if cur != a.target:
+            print(f"=== Merging {cur} ({sha}) into {a.target} ===", flush=True)
+            rc = run(["git", "checkout", a.target], check=False)
+            if rc == 0:
+                mrc = run(["git", "merge", "--no-edit", cur], check=False)
+                if mrc != 0:
+                    run(["git", "merge", "--abort"], check=False)
+                    run(["git", "checkout", cur], check=False)
+                    note = f"merge conflict into {a.target}; left verified win on {cur} ({sha})"
+                    print(f"CONFLICT: {note}", flush=True)
+                else:
+                    run(["git", "checkout", cur], check=False)
+
+    hb = [sys.executable, str(TOOLS_DIR / "state.py"), "heartbeat", "--commit", sha, "--win", a.win, "--tests", a.tests]
+    if note:
+        hb += ["--note", note]
+    run(hb)
+
+
+if __name__ == "__main__":
+    main()
