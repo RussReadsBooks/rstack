@@ -4,9 +4,9 @@
 
 Unlike prompt-only optimization skills that tell an agent to "make the code faster" and hope it does not break your physics or burn cloud money, `rstack-compute` ships working Python tools (`guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `modal_driver.py`), stage-by-stage checklists, three-tier parity gates, and clone-ready starter templates in one MIT-licensed package.
 
-## What it actually did (real measured wins)
+## What it actually did (headline wins)
 
-Every rule, checklist, and script in `rstack-compute` was distilled from roughly twenty-five real engineering runs across four production codebases:
+Every rule, checklist, and script in `rstack-compute` was distilled from roughly twenty-five real engineering runs across four production codebases. Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for the full catalog of **45 measured before-and-after wins** across math, C++/SIMD kernels, H100 PyTorch/CUDA Graphs, Modal/AWS bursts, and automatically caught bugs.
 
 | Workload (anonymized) | Before | After | Speedup & cost | What `rstack-compute` did |
 | --- | --- | --- | --- | --- |

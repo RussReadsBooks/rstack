@@ -19,7 +19,7 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
 | [how-to-ask-good-questions](skills/how-to-ask-good-questions/SKILL.md) | (automatic before any question) | Makes the agent decide small things itself and send every real decision in one message you answer with "1A 2B". |
-| [rstack-compute](skills/rstack-compute/SKILL.md) | "rstack compute" or "go, go, go" (automatic with standing rule) | Runs an autonomous local and cloud compute orchestrator in an isolated worktree: attacks math, kernels, GPU graphs, and cloud fan-out behind three-tier parity gates, auto-lands verified speedups, and keeps your design thread clean. [Overview & wins](skills/rstack-compute/README.md), [Checklists](skills/rstack-compute/CHECKLISTS.md), [Examples](skills/rstack-compute/examples/README.md) |
+| [rstack-compute](skills/rstack-compute/SKILL.md) | "rstack compute" or "go, go, go" (automatic with standing rule) | Runs an autonomous local and cloud compute orchestrator in an isolated worktree: attacks math, kernels, GPU graphs, and cloud fan-out behind three-tier parity gates, auto-lands verified speedups, and keeps your design thread clean. [Overview](skills/rstack-compute/README.md), [45 Success Stories](skills/rstack-compute/SUCCESS-STORIES.md), [Checklists](skills/rstack-compute/CHECKLISTS.md), [Examples](skills/rstack-compute/examples/README.md) |
 | [setup-rstack](skills/setup-rstack/SKILL.md) | "set up rstack" | Asks six questions, then writes the standing rules you pick into your agent file. Run it once after you install. |
 
 ## Install
@@ -225,7 +225,7 @@ You reply `1B`.
 - **Attacks the math, not just the parallelism.** Works down a fine-tooth-comb ladder: delete dead work, replace iterative and trig loops with closed-form expressions or lookup tables, switch AoS to SoA, gate FP32/BF16 precision, compile C99/C++20/Accelerate/SIMD kernels, tune PyTorch CUDA Graphs, and scale out to Modal or AWS with detached `.spawn()` and speculative canary gating.
 - **Universal Python tools and clone-ready templates.** Ships `guard.py` (local multi-session CPU/RAM scheduler), `tools/state.py` (resumable heartbeat), `tools/ab_bench.py` (interleaved identical-seed A/B benchmarker), `tools/parity.py` (tolerance and 2-sample Welch z-test checker), `recipes/modal_driver.py` (detached Modal fan-out with caching, circuit breaker, budget guard, and orphan check), seven stage-by-stage [checklists](skills/rstack-compute/CHECKLISTS.md), and sanitized starter [examples](skills/rstack-compute/examples/README.md).
 
-See the full write-up, measured wins, and FAQ in [skills/rstack-compute/README.md](skills/rstack-compute/README.md), and the Seven Levels hierarchy in [docs/GLOSSARY.md](docs/GLOSSARY.md).
+See the full write-up and FAQ in [skills/rstack-compute/README.md](skills/rstack-compute/README.md), all **45 measured wins** in [skills/rstack-compute/SUCCESS-STORIES.md](skills/rstack-compute/SUCCESS-STORIES.md), and the Seven Levels hierarchy in [docs/GLOSSARY.md](docs/GLOSSARY.md).
 
 Needs Python 3.
 

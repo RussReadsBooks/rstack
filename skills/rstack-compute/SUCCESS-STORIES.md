@@ -1,0 +1,110 @@
+# Success stories: 40+ measured wins from rstack-compute
+
+Every number below is a real before-and-after measurement from production engineering runs using `rstack-compute`, anonymized to remove project names, dates, file paths, and private data. Together they show what happens when an autonomous Level 4 compute orchestrator works down the fine-tooth-comb ladder behind three-tier parity gates.
+
+## Headline numbers at a glance
+
+- **Up to `326x` single-core speedup** (scripting language to C++20 FP64 + SoA + PGO/LTO + NEON SIMD, `$0` local)
+- **Up to `227x` Jacobian & radiative-transfer speedup** (C99 + Apple Accelerate BLAS + backward suffix accumulation, `$0` local)
+- **Up to `~50,000x` effective sample throughput** (1-core laptop to 50 cloud L40S GPUs: a 9-month job finished in an afternoon)
+- **`57x` to `74x` faster neural policy evaluation** (`202-265 s` on cloud CPU down to `3.57 s` on CUDA-Graphed H100)
+- **`18.2x` faster single-step GPU inference** (`9.08 ms -> 0.50 ms` via CUDA Graphs) and **`13.8x` faster RNN BPTT** (`21.33 ms -> 1.55 ms` via fused cuDNN)
+- **`$0.56` to `$1.04` per million simulation trials** on Modal CPU bursts (`1.58M` trials run with zero orphaned containers)
+- **`55%` to `70%` GPU spend saved automatically** on two separate runs via speculative 2-canary health gating
+
+---
+
+## 1. Algorithmic and mathematical breakthroughs
+
+Attacking the math before adding hardware consistently produced the biggest wins at `$0` spend.
+
+| # | Workload | Before | After | Measured gain | What changed |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Optimal estimation Cholesky** | Primal matrix assembly + `dpotrf`/`dpotri` | Exact Rodgers dual (data-space) formulation on $G = I + J S_a J^T$ | **25x-55x** (`84,375 sets/s`), **20-500x tighter accuracy** (`1.5e-8`) | Never inverts near-singular prior covariance; every submatrix has eigenvalues $\ge 1$ with zero rescaling cost. |
+| 2 | **Multi-angle radiative transfer** | 1 simulation per observation angle | Shared photon path serving all 33 angles at once (local estimate) | **33x** useful samples per photon | Algorithmic reformulation before any GPU or cluster scaling. |
+| 3 | **Limb-emission Jacobian** | `~700 s` Python (`float32` `L - seen` cancellation) | `3.08 s` C99 + backward suffix accumulation + precomputed `inv_k_shell` | **227x faster** + eliminated `3.48e-5` cancellation error | Cut transcendentals per step from 10 to 2, used FOV linearity (`58` rows vs `122` rays) and dense BLAS `sgemm`. |
+| 4 | **2-axis gimbal & attitude control** | Iterative trig / `atan2` / full 3D RK2 with duplicate stage | Closed-form 2-axis zero-roll solver + unit-circle `fastAtan2Unit` (`<= 2.5e-12 rad`) + 4-term Taylor exp-map | **-11.7%** full-engine runtime (9/9 presets) | Eliminated `atan2`, `acos`, `exp`, and redundant `sqrt` calls on every substep while keeping FP64 parity. |
+| 5 | **Control logic & lookup tables** | Multi-step interpolation with per-step `pow`/`asin`/`tan`/`cos` | Closed-form expressions + hoisted `static const` lookup tables + Padé `tanh` + Horner quartic | **3x-4x** on hot control paths (`-5.2%` to `-18.0%` full sim) | Removed transcendental calls from inner control loops; verified bit-exact or `<= 1e-12` parity. |
+| 6 | **ODE steady-state solver** | 10 s `solve_ivp(..., method="BDF")` fallback whenever `tau > 0.05 s` (80% of CPU) | Direct linearized analytical ceiling raised to `tau <= 0.35 s` (`exp(-10/0.35) = 3.9e-13`) + LRU memoization | **7.89x** (`27.86 s -> 3.53 s`) | Matched BDF to `5e-8 - 3e-7` relative difference while preserving BDF fallback above `0.35 s`. |
+| 7 | **Dense mid-air collision loop** | $O(N^2)$ pairwise scan (~29% of 6v6 CPU time) | 3D AABB reject + X-axis sweep-and-prune sorted by `(i, j)` | **2.12x** full 6v6 simulation (`1,858 ms -> 875 ms`) | Preserved exact deterministic pair ordering while eliminating quadratic scaling. |
+| 8 | **Block-structured normal matrix** | Full `(110000, 699)` Jacobian and gain allocations + 3D `np.einsum` | Active-height BLAS matmuls + batched zero-copy `dsyrk` + block-diagonal jitter + LAPACK Cholesky | **12.0x faster** (`3.01 s -> 0.25 s`), **12x less RAM** (`3.0 GB -> 0.25 GB`) | `max_rel <= 4.9e-12` parity; also eliminated `M - I` cancellation error. |
+| 9 | **Co-evolutionary & Pareto search** | Full-fidelity evaluation on every candidate | 2-stage Successive Halving multi-fidelity screening + exact lower-bound pruning | **2.17x-2.70x** search speedup | Converged to identical OOS Nash and Pareto knees at full fidelity. |
+| 10 | **Channel filter warm-up** | 17 separate Python slices/matmuls per filter (`1,520` filters x `6` cases) | Precomputed `_channel_stack` running 1 BLAS matmul per filter | **63x faster** (`37.04 s -> 0.59 s`) | Exact numerical agreement. |
+
+---
+
+## 2. Compiled kernels, SIMD, and memory layout
+
+Once the math was clean, compiling hot loops and fixing memory layout unlocked another 10x to 300x locally at `$0`.
+
+| # | Workload | Before | After | Measured gain | What changed |
+| --- | --- | --- | --- | --- | --- |
+| 11 | **3D engagement physics engine** | `4,208 ms` / run (1-core JS) | `13.0 ms` / run (C++20 FP64 + 2-pass PGO + LTO + NEON) | **326.8x** single-core; **`1,600 runs/s`** on 14 local cores (`$0`) | 32-byte aligned SoA kinematics, O(1) dry-entity elision, lazy dirty-flag mounts, verified via 2-stage Welch z-test. |
+| 12 | **Monte Carlo optical ray tracer** | Pure Python loop | Compiled C99 kernel across 18 local cores | **189.2x** local speedup | Enabled 206-candidate automated geometry sweeps in `16.6 s` locally. |
+| 13 | **Gas-cell forward model & Jacobian** | `27.45 s` forward / `~150 s` Jacobian | `0.365 s` forward / `1.684 s` Jacobian | **75x-90x** local speedup | L1/L2-tiled C99 + pthreads + Apple Accelerate (`vvexpf`, `cblas_sgemm`). |
+| 14 | **Spectroscopy absorption & sky RT** | `>20 s` absorption, `14.6 s` dual-sideband RT | `1.18 s` absorption, `1.0 s` dual-sideband RT | **14.6x-18x** (`max_abs = 8.5e-14 K`) | Auto-compiling C99 + pthreads with `NO_ACCEL=1` pure-Python fallback, Voigt core filtering, atomic cache writes. |
+| 15 | **Embedded micro-MLP inference** | Scalar fallback on Linux `x86-64-v3` containers | Register-tiled 6x8 and 6x16 AVX2+FMA & ARM64 NEON SoA GEMMs | **1.57x-1.67x** kernel speedup (`2.37x` full evolution loop) | Widened batch chunking to fill 8/12/16-wide SIMD lanes across both macOS ARM64 and Linux H100 containers. |
+| 16 | **Dead-entity zombie compaction** | 49-63% dead entries scanned every substep | In-place compaction above 6/32 entries + O(1) active watermarks | **+23.4%** C++ throughput (`273k -> 337k steps/s`, bit-exact) | Eliminated wasted iterations while keeping exact entity order. |
+| 17 | **Zero-copy folding & chunked MC** | Fancy integer-array indexing + `512 x 8192` full gamma array | Zero-copy forward/reverse slices + 16-row L2-friendly chunks | **9.7x faster**, **4.1x-13.5x less RAM** (`190.7 MB -> 14.1 MB`) | Eliminated 76 `ascontiguousarray` copies per call and preserved exact PCG64 RNG streams (`<= 1.12e-12`). |
+| 18 | **Flat rewind ring for RL bursts** | Single-threaded `std::deque<Sim>` heap allocations (`40.4 ms` / `62.5 ms`) | Pre-allocated parallel flat rewind ring + parallel `fork`/`restore` | **7.15x** faster C++ `step_packed` (`62.47 ms -> 8.74 ms`) | Zero heap allocations during counterfactual bursts; unused agent slots skipped after reset. |
+
+---
+
+## 3. PyTorch, CUDA Graphs, and H100 GPU acceleration
+
+Profiling real H100 training and evaluation waves exposed Python dispatch, dynamic shape recompilation, and memory-transfer bottlenecks that cut GPU bills by over half.
+
+| # | Workload | Before | After | Measured gain | What changed |
+| --- | --- | --- | --- | --- | --- |
+| 19 | **Single-step policy `act()` (H100)** | `9.083 ms` eager BF16 (`B=96, L=8`) | `0.500 ms` (`reduce-overhead` CUDA Graph) | **18.2x** (`5.21x` default compile, `2.30x` eager cleanup) | Removed Python `Categorical`/`Normal` objects, elided unused heads, fused tensor math, gated `0` Dynamo graph breaks. |
+| 20 | **Recurrent GRU BPTT (`T=48, B=96`)** | `21.33 ms` (48 sequential Python `GRUCell` calls) | `1.55 ms` (done-segmented fused cuDNN `torch._VF.gru`) | **13.8x** (zero weight/checkpoint key changes) | Exact done-boundary segmentation with zero `state_dict()` modifications. |
+| 21 | **60-game neural evaluation** | `202-265 s` on 2-CPU cloud container (`20.44 s` eager H100) | `3.57 s` on CUDA-Graphed H100 | **57x-74x** vs CPU (`5.7x` vs eager H100) | Amortized 19 s one-time graph warmup across all 16-32 wave pairs in one container. |
+| 22 | **End-to-end H100 RL training update** | `3,568 ms/upd` (`1,291 env-steps/s`, `$3.46`/run) | `1,062 ms/upd` (`4,339 env-steps/s`, `$1.27`/run) | **3.36x** steady-state (**2.73x** wall incl. compile, **-63% USD**) | Combined CUDA Graphs, cuDNN GRU, pinned contiguous DMA, overlapped critic encoding, and fused `AdamW`. |
+| 23 | **Dense 6v6 H100 training wave** | `7,157 ms/upd` (`71.6 min`, `$6.36`/worker) | `3,753 ms/upd` (`39.3 min`, `$3.49`/worker) | **1.91x** (**~$28.70 saved** per 10x H100 wave) | Single-pass H100 `micro_cap`, TF32 + BF16 AMP, zero-sync GPU loss accumulation. |
+| 24 | **Eliminating mid-run CUDA-Graph stalls** | Fine token buckets `(8,12,16,24,...)` caused 38-71% of H100 wall time in recompiles (`80-247 s`/container) | Coarser CUDA-Graph buckets `(16,32,48,64,96,128)` + unified `aux`/`noaux` compiled graphs | **60-120 s saved per H100 container** (-20% to -35% GPU-min) | Removed 15-20 s duplicate Inductor compile per container and mid-run `15-27 s` shape-change spikes. |
+| 25 | **Compact single-slot & sparse alive-only RL** | Fixed 6-to-12 agent slots (`act=8-17%`), full dense Transformer/PPO passes | Compact 1v1/sequential-slot packing (`act=98-100%`) + sparse alive-only `evaluate_actions` | **2.36x** GRPO BPTT (`200.5 ms -> 85.1 ms`), **6x-12x smaller buffers** | Enabled static `B=N` CUDA-Graph capture across rollout, opponent, and GRPO with `0.0` forward diff. |
+| 26 | **Deduplicated critic & zero-sync transfers** | Per-agent critic encoding + 22 GPU-to-CPU `.item()` syncs/step + fancy-index copies (`1.55 GB/upd`) | Per-env `encode_god()` + 1 fused pinned D2H transfer + zero-copy `slice()` views | **3x-12x** less critic work, **2.49x** local MPS speedup (`7.36x` PPO) | Eliminated `360 ms/upd` NumPy copy wall and up to `384` per-microbatch `.item()` syncs. |
+
+---
+
+## 4. Cloud fan-out, Modal bursts, and cost engineering
+
+Renting cloud machines only where parallelism beats local silicon turned multi-day and multi-month jobs into minutes for pennies to dollars.
+
+| # | Workload | Before | After | Measured gain & spend | What changed |
+| --- | --- | --- | --- | --- | --- |
+| 27 | **1-trillion-photon catalog build** | ~9-10 months on 18-core laptop (or ~25 years serial) | ~4.5 hours on 50 cloud L40S GPUs (`~60M photons/s`) | **~50,000x** effective sample rate (`$333` total GPU) | Combined local-estimate algorithm (`33x`) + GPU kernel (`1,700x`) + 50-GPU fan-out. |
+| 28 | **1.58M-trial Modal CPU bursts** | Hours locally | `304k` trials in `68.9 s` (`4,419 runs/s`); `1.58M` trials across 5 campaigns | **`$0.56-$1.04` / 1M trials** (`$2.03` total, `0` orphans) | Compiled `g++ -march=x86-64-v3 -flto` on `cpu=8.0` containers running **16 SMT workers** (`1.97x` faster/cheaper than 8 workers), `scaledown_window=10s`. |
+| 29 | **Monte Carlo tolerance & manifold sweeps** | `38.3 min` / `16.1 min` / `6.8 min` locally (16-17 cores) | `7.0 min` / `4.2 min` / `3.1 min` on 120-201 Modal containers | **2.18x-5.48x** wall speedup for **`$0.13-$0.53`/stage** | `chunk=25`, `1.4-1.5 s` median container startup, content-addressed unit cache, `threadpoolctl(1)`. |
+| 30 | **Parallel cloud payoff matrix evaluation** | `~34 min` sequential local MPS evaluation | `~1 min` on `36 x 2` Modal vCPUs (`$0.06`) | **~30x** faster for six cents | Uploaded shared checkpoints once via `Volume.batch_upload` instead of duplicating `72 MB x 10` over RPC. |
+| 31 | **L40S + local eval -> H100 + CPU-burst campaign** | `~97 min` wall, `~$26` cloud (`~$511` total cost at `$300/hr`) | `27.6 min` wall, `$14.10` cloud (`$152` total cost) | **3.5x faster wall, -46% cloud USD, -$359 total cost** | Switched to `10 x H100` single-pass microbatching + parallel Modal CPU-burst Nash evaluation + automated Round 2 consolidation. |
+| 32 | **Warm-image cloud fan-out** | `171.4 s` cold image build + run (`18.9M` rays) | `13.6 s` warm image (`1.39M rays/s`, `$0.00094`) | **12.6x** faster repeat launch | Layered code last on the Modal image so edits rebuild nothing. |
+| 33 | **Local C outrunning AWS staging** | Planned 6.5 GB S3 upload + EC2 fleet boot | Local C99 + Accelerate finished all 17 heavy retrievals first | **`$0.00` AWS spend**, 0 EC2 instances launched | Cleaned up S3 staging prefix automatically once local speedups beat cloud staging time. |
+| 34 | **Honest local-vs-cloud crossover** | Sent `<= 8` coarse serial tasks to Modal (`48.5 min` vs `31.6 min` local) | Measured **0.65x** on Modal, moved coarse jobs back to local Apple Silicon | **Saved 17 min/run + `$0.40`/run** | Proved modern local cores are ~3.5x faster than cloud vCPUs; keep `<= 8` unsplit tasks or `< 40` short units local. |
+
+---
+
+## 5. Bugs, OOMs, regressions, and silent failures caught automatically
+
+Half the value of `rstack-compute` is what it refuses to ship or stops before burning money.
+
+| # | Failure mode caught | How `rstack-compute` caught it | Impact |
+| --- | --- | --- | --- |
+| 35 | **Entropy explosion & physics blind zone on `10 x H100`** | Speculative 2-canary workers finished first, tripped Tier 3 `physics_audit.py`, and called `call.cancel(terminate_containers=True)` on all 8 main workers | **Saved 55-70% of GPU spend twice**, catching silent bugs that passed every unit test. |
+| 36 | **43.8 GiB CUDA OOM on update 1** | 10-update live L40S calibration smoke test (`$0.05`) caught differentiable `attn_mask` silently forcing PyTorch `O(N^2)` Math SDPA fallback | Fixed to `< 12 GiB` peak VRAM via exact micro-batch gradient accumulation + `expandable_segments:True` before launching a `$15+` wave. |
+| 37 | **Scale-only `fork()` heartbeat deadlock** | 2,400-scene Modal battery hit random 900 s heartbeat timeouts (invisible at 16 scenes) from forking inside containers running Modal's network threads | Banned `fork()` inside Modal containers in `modal_driver.py` and `CHECKLISTS.md`. |
+| 38 | **Silent dropped inputs in `Function.map`** | Runs hung at `79/80` with 0 containers for 14+ minutes without raising an exception | Added stall watchdog + automatic single-unit resubmission + explicit `LOST:` tracking. |
+| 39 | **Laptop DNS drop at minute 49 of a GPU wave** | Switched from `.map()` (which cancelled a `$4.25` run on disconnect) to `app.run(detach=True)` + `.spawn()` + spawn manifest JSON | Next wave survived a mid-run DNS blink at 49 min with zero interrupted containers and 5/5 checkpoints saved. |
+| 40 | **FP32 precision failure before GPU porting** | Ran Tier 2 precision gate (`spotrf`/`spotri`) on ill-conditioned matrix (`cond ~ 1.6e6`) | Caught `3.24e-2` relative error (failed `1e-3` gate) in seconds, avoiding a wasted GPU port. |
+| 41 | **I-cache and outlining regressions** | Interleaved 3-rep identical-seed A/B benchmarks (`ab_bench.py` discipline) | Immediately caught and reverted `+16 KB` inline `fastAcos`, `+2.31%` `noinline` outlining, `+1.61%` struct growth, and `+15%` MPS `torch.cat` regressions. |
+| 42 | **Fixed-seed report reproducibility** | Agent found an `18x` Monte Carlo speedup (`75 ms -> 4 ms`) that kept identical statistics but altered a specific fixed-seed draw cited in a committed report | Stopped and flagged the trade-off to the user instead of silently invalidating published numbers. |
+
+---
+
+## 6. Zero-edit acceleration and test-suite speedups
+
+| # | Workload | Before | After | Measured gain | What changed |
+| --- | --- | --- | --- | --- | --- |
+| 43 | **Zero-edit runtime accelerator** | Upstream source files locked to preserve committed fingerprints | Reversible `install()` / `uninstall()` runtime patch + full restoration test | **7.89x** tune / **1.60x** sim with **0 edits** to upstream package | Passed `rel=1e-6, abs=1e-9` parity across 7 topologies. |
+| 44 | **Physics & unit test suites** | `>15 min` JS suite; `48.05 s` Python physics suite; `56 s` C++ wind tunnel | `< 16 s` JS; `4.58 s` Python; `14 s` C++ (117+ tests) | **4x to >56x** faster feedback | Fast Tier 1 suites let the orchestrator iterate dozens of times per hour. |
+| 45 | **Automated 100-seed anomaly scanner** | Manual visual inspection of episodes/logs | `22.7 s` local headless audit checking 7 hard gates across 8 scenarios (`$0`) | Caught **7/8 physics defects** and **99% policy collapse** in 23 seconds | Wired directly into Tier 3 verification and speculative cloud canary gates. |
