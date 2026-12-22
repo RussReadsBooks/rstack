@@ -1,6 +1,20 @@
-# Success stories: 40+ measured wins from rstack-compute
+# Success stories and Community Hall of Fame
 
-Every number below is a real before-and-after measurement from production engineering runs using `rstack-compute`, anonymized to remove project names, dates, file paths, and private data. Together they show what happens when an autonomous Level 4 compute orchestrator works down the fine-tooth-comb ladder behind three-tier parity gates.
+## Community Hall of Fame (user-submitted wins)
+
+Ran `rstack-compute` on your own workload, ported legacy Fortran/Python/MATLAB to a GPU, or uncovered a cloud or compiler trap that belongs in `tools/preflight.py` or the 30-pattern cookbook?
+
+**[Submit your sanitized win, runbook, or pattern ->](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)** (or let your agent draft and submit a [field report](FIELD-REPORT.md) after you review it). Verified measured wins get credited here by GitHub handle!
+
+| Contributor | Workload | Before | After | Measured gain & spend | What `rstack-compute` did |
+| --- | --- | --- | --- | --- | --- |
+| *(Be the first!)* | Submit a measured before-and-after win or sanitized `RSTACK-COMPUTE.md` runbook via the link above. | - | - | - | Featured here with your GitHub handle (or anonymous) and folded into future versions of the skill. |
+
+---
+
+## Founding wins (Russell Newman)
+
+These 46 measured before-and-after wins are the founding runs by Russell Newman that built `rstack-compute` 1.0, anonymized to remove project names, dates, file paths, and private data. Together they show what happens when an autonomous Level 4 compute orchestrator works down the fine-tooth-comb ladder behind three-tier parity gates.
 
 ## Headline numbers at a glance
 

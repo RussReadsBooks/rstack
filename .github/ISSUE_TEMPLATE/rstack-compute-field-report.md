@@ -1,23 +1,29 @@
 ---
-name: rstack-compute field report
-about: An agent's report, after a run, of something that would make the rstack-compute skill faster for everyone
-title: "rstack-compute field report: "
+name: rstack-compute field report & Hall of Fame
+about: Submit a sanitized speedup for the Hall of Fame, a sanitized RSTACK-COMPUTE.md runbook, or a new optimization pattern / provider trap to make rstack-compute faster for everyone
+title: "rstack-compute: "
 labels: rstack-compute, field-report
 ---
 
-<!-- Written by an agent after a rstack-compute retrospective, and sent only after the user read it and said yes.
-     It holds no project names, paths, data, results, account or resource IDs, hostnames, emails or credentials. -->
+<!-- Written by a user or by an agent after a rstack-compute retrospective (sent by an agent only after the user read it and said yes).
+     Hold no project names, paths, proprietary data, results, account or resource IDs, hostnames, emails, or credentials. -->
 
-**Skill version:** Draft X.Y
+**Skill version:** 1.0
 
-**Where it ran:** provider, instance types and GPU types, and whether a laptop or a workstation took part
+**Credit for the Hall of Fame (optional):** your GitHub handle (e.g. `@your-handle`) or `anonymous`
 
-**Measured:** launch rate, startup time, throughput per worker, burst-test result, what the account limit counts
+**Hall of Fame win (measured before -> after):**
+- **Kind of work (generic):** e.g., legacy Fortran finite-element solver, 3D Monte Carlo ray tracer, PyTorch RL wave
+- **Before (measured):** how it ran and its wall-clock time (e.g., 1 core, 4.2 hours)
+- **After (measured):** how it runs now and its wall-clock time (e.g., 1 GPU, 14 seconds)
+- **Measured speedup & spend:** e.g., `1,080x`, `$0.00` local (or `$1.40` Modal)
+- **What `rstack-compute` did:** 1 to 2 sentences on the key optimization or catch
 
-**What cost wall-clock time:** the parallel overhead the checklist found, with seconds
+**Where it ran:** local hardware class and/or cloud provider, instance/GPU types
 
-**Win, for the leaderboard (optional):** the kind of work, how the old way ran and its wall-clock time, this run's wall-clock time, the speedup, the spend, and a name or handle only if the user asked for credit
+**New lesson, trap, or pattern for the skill (optional):**
+- What cost wall-clock time or failed unexpectedly?
+- Proposed lint rule for `tools/preflight.py`, checklist gate for `CHECKLISTS.md`, or snippet for `examples/patterns/`
 
-**Proposed change:** the file and step of the skill, and the new wording or code
-
-**Recipe:** for a provider with no recipe yet, the launch recipe that worked, with placeholders for every name and ID
+**Sanitized `RSTACK-COMPUTE.md` runbook or recipe (optional):**
+Paste a sanitized runbook or launch recipe with placeholders (`<bucket>`, `<region>`, `<app>`) if you want it promoted or added to `examples/`.
