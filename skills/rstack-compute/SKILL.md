@@ -68,7 +68,7 @@ When a one-off request (refresh figures, convert a folder, rerun a small sweep) 
 
 For any job over ten minutes, or whenever running as the background compute orchestrator:
 
-1. **Read state and runbooks first:** `RSTACK-COMPUTE.md`, `.rstack-compute/state.json`, and `~/.config/rstack/accounts.md` (if present). Check [CHECKLISTS.md](CHECKLISTS.md) Stage 0.
+1. **Read state and runbooks first:** Run `python3 <skill>/tools/doctor.py` (or `--init` if `RSTACK-COMPUTE.md` does not exist yet), then read `RSTACK-COMPUTE.md` and `~/.config/rstack/accounts.md`. Check [CHECKLISTS.md](CHECKLISTS.md) Stage 0 and [DIAGNOSIS.md](DIAGNOSIS.md).
 2. **Establish the 3-tier verification gate before the first edit** ([TESTS.md](TESTS.md)):
    - Tier 1: Fast internal physics/math invariants ("wind tunnel", `< 15 s`).
    - Tier 2: Numerical tolerance, statistical parity (`tools/parity.py`), cross-arch compile check, and interleaved A/B benchmark (`tools/ab_bench.py`).
@@ -87,6 +87,7 @@ For any job over ten minutes, or whenever running as the background compute orch
 | File | Purpose |
 |---|---|
 | [CHECKLISTS.md](CHECKLISTS.md) | Stage-by-stage checklists (Start/Resume, Pre-Flight, Local Fine-Tooth Comb, 3-Tier Tests, Cloud/Canary, GPU/PyTorch, Teardown) |
+| [DIAGNOSIS.md](DIAGNOSIS.md) | 25-symptom profiler/telemetry lookup matrix mapping directly to exact Pattern # and verification gate |
 | [TESTS.md](TESTS.md) | Three-tier testing architecture (internal invariants, cross-arch/statistical parity, post-run anomaly audit) |
 | [LOCAL.md](LOCAL.md) | Fine-tooth-comb single-core ladder, local all-core scheduling via `guard.py`, and zero-edit runtime patching |
 | [REMOTE.md](REMOTE.md) | Pricing, local-vs-remote crossover, guardrails, speculative canaries, and teardown |
@@ -100,6 +101,8 @@ For any job over ten minutes, or whenever running as the background compute orch
 | [recipes/MODAL.md](recipes/MODAL.md) & [recipes/modal_driver.py](recipes/modal_driver.py) | Battle-tested Modal driver (detached `.spawn()`, `spawn`-safe workers, stall watchdog, budget cap, orphan check) |
 | [recipes/AWS.md](recipes/AWS.md) | AWS Batch array jobs and S3-leased EC2 Fleet |
 | [guard.py](guard.py) | Local multi-session CPU/RAM scheduler, watchdog, and benchmarker |
+| [tools/doctor.py](tools/doctor.py) | Single-command repo auditor, hardware/smell detector, Action Plan generator, and `--init` bootstrap |
+| [tools/test_all.py](tools/test_all.py) | 5-second automated self-test suite verifying every shipped tool and runnable example |
 | [tools/preflight.py](tools/preflight.py) | Deterministic linter & checker (`pyproject.toml`, Modal `fork()`, thread pins, paths, cross-arch C++, orphan apps) |
 | [tools/price.py](tools/price.py) | Local-vs-cloud scope pricer, useful parallelism calculator, and coarse-job crossover detector |
 | [tools/cache.py](tools/cache.py) | Reusable stdlib `ContentCache` (content-addressed keys, file-hash memo, atomic writes, `--self-test`) |

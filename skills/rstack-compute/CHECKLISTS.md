@@ -6,6 +6,7 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 
 **Automatic trigger:** If `tools/state.py check` exits `10`, launch or restart an isolated Level 4 compute orchestrator immediately without asking.
 
+- [ ] `[GATE]` Run `python3 <skill>/tools/doctor.py` (or `--init` on a new repo) to check `state.py`, `preflight.py`, hardware, and high-leverage smells in one command.
 - [ ] `[GATE]` Run `python3 <skill>/tools/state.py check` and act on exit code (`0` = live/up-to-date, `10` = start/restart).
 - [ ] `[GATE]` Read `RSTACK-COMPUTE.md` (especially `## Ranked next optimization targets` and `## Reverted dead ends`) and `~/.config/rstack/accounts.md` (if present) before editing anything.
 - [ ] `[GATE]` Work in an isolated git worktree (`rstack-compute/<job>`) and call `tools/state.py start --branch <branch> --thread <id>`.
