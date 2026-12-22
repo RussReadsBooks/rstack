@@ -1,7 +1,7 @@
 ---
 name: rstack-compute
 description: >-
-  Run an autonomous compute orchestrator that makes simulations, sweeps, numerical code, and ML training dramatically faster on every local core, GPU, and rented cloud machine, behind strict three-tier verification gates. Auto-starts and resumes in an isolated worktree without cluttering the design thread. Read before work that repeats over many inputs, before a simulation, parameter sweep, training run, long test suite, or cloud burst, when resuming a compute project, or when the user says "rstack compute" or "go, go, go".
+  MANDATORY. Do not skip or wait to be reminded. Read immediately at session start, on resume after any break, and after new commits in any repo with RSTACK-COMPUTE.md, .rstack-compute/state.json, simulations, numerical solvers, Monte Carlo, parameter sweeps, ML/RL training, optimization, ray tracing, radiative transfer, slow tests, or C/C++/CUDA/PyTorch/NumPy/SciPy hot loops. Also read before any repeated batch job, benchmark, profiling, lookup-table/math speedup, local multi-core run, or cloud burst (Modal, AWS, H100/L40S/L4), or when the user says "rstack compute", "go, go, go", "speed up", "optimize", or "too slow". Action required: run tools/state.py check; if no Level 4 compute orchestrator is active, stalled, or behind HEAD, automatically start or restart one in an isolated thread and git worktree with full authority to attack math, kernels, GPU graphs, and cloud fan-out behind 3-tier parity gates and auto-land verified wins. Keep the design thread uncluttered: print only a 1-line state.py summary.
 ---
 
 # rstack-compute
