@@ -100,6 +100,7 @@ For any job over ten minutes, or whenever running as the background compute orch
 | [FIELD-REPORT.md](FIELD-REPORT.md) | Anonymized lessons and leaderboard wins back to `rstack` |
 | [recipes/MODAL.md](recipes/MODAL.md) & [recipes/modal_driver.py](recipes/modal_driver.py) | Battle-tested Modal driver (detached `.spawn()`, `spawn`-safe workers, stall watchdog, budget cap, orphan check) |
 | [recipes/AWS.md](recipes/AWS.md) | AWS Batch array jobs and S3-leased EC2 Fleet |
+| [recipes/SSH-AND-SLURM.md](recipes/SSH-AND-SLURM.md) | Offloading to your own SSH machines (Mac Mini, Linux GPU box) or a Slurm cluster |
 | [guard.py](guard.py) | Local multi-session CPU/RAM scheduler, watchdog, and benchmarker |
 | [tools/doctor.py](tools/doctor.py) | Single-command repo auditor, hardware/smell detector, Action Plan generator, and `--init` bootstrap |
 | [tools/test_all.py](tools/test_all.py) | 5-second automated self-test suite verifying every shipped tool and runnable example |

@@ -38,8 +38,21 @@ SMELLS = [
 ]
 
 
+def detect_ram_gb():
+    try:
+        if platform.system() == "Darwin":
+            out = subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=3).strip()
+            return round(int(out) / (1024 ** 3), 1)
+        if hasattr(os, "sysconf") and "SC_PHYS_PAGES" in os.sysconf_names:
+            return round(os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / (1024 ** 3), 1)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return None
+
+
 def detect_hardware():
     cores = os.cpu_count() or 1
+    ram_gb = detect_ram_gb()
     arch = platform.machine()
     sys_name = platform.system()
     gpu = "none"
@@ -52,8 +65,64 @@ def detect_hardware():
             pass
     elif sys_name == "Darwin" and arch == "arm64":
         gpu = "Apple Silicon Metal/MPS (FP32 only, no FP64)"
-    tools = {t: bool(shutil.which(t)) for t in ("clang++", "g++", "uv", "pytest", "modal", "aws", "parallel")}
-    return {"system": sys_name, "arch": arch, "cores": cores, "gpu": gpu, "tools": tools}
+    tools = {t: bool(shutil.which(t)) for t in ("clang++", "g++", "uv", "pytest", "modal", "aws", "gcloud", "sbatch", "parallel")}
+    return {
+        "system": sys_name,
+        "arch": arch,
+        "cores": cores,
+        "ram_gb": ram_gb,
+        "low_ram": (ram_gb is not None and ram_gb <= 16.0),
+        "gpu": gpu,
+        "tools": tools,
+    }
+
+
+def check_accounts():
+    """Read-only probe of available compute backends and credential persistence."""
+    out = {}
+    home = Path.home()
+
+    # Modal (~/.modal.toml is a persistent token that does not expire hourly)
+    modal_cfg = home / ".modal.toml"
+    out["modal"] = {
+        "configured": modal_cfg.exists(),
+        "note": "persistent ~/.modal.toml token found" if modal_cfg.exists() else "not configured (modal.com gives instant per-second CPU/GPU bursts)",
+    }
+
+    # AWS: check live identity AND audit for short-lived SSO / credential_process prompts
+    aws_info = {"configured": False, "live": False, "persistence": "unknown", "note": "not configured"}
+    aws_cfg = home / ".aws" / "config"
+    if aws_cfg.exists() or (home / ".aws" / "credentials").exists():
+        aws_info["configured"] = True
+        cfg_text = aws_cfg.read_text(encoding="utf-8", errors="ignore") if aws_cfg.exists() else ""
+        if "sso_start_url" in cfg_text or "credential_process" in cfg_text:
+            aws_info["persistence"] = "short-lived"
+            aws_info["note"] = "uses SSO/credential_process (can expire hourly mid-run); prefer a scoped project IAM role or Keychain-backed persistent profile"
+        else:
+            aws_info["persistence"] = "persistent"
+            aws_info["note"] = "static/profile credentials present"
+        if shutil.which("aws"):
+            res = subprocess.run(["aws", "sts", "get-caller-identity"], capture_output=True, text=True, timeout=6)
+            aws_info["live"] = (res.returncode == 0)
+            if not aws_info["live"]:
+                aws_info["note"] = "AWS credentials expired or invalid (refresh or switch to a persistent scoped IAM role / Keychain profile)"
+    out["aws"] = aws_info
+
+    # Owned remote machines in ~/.ssh/config
+    ssh_hosts = []
+    ssh_cfg = home / ".ssh" / "config"
+    if ssh_cfg.exists():
+        for line in ssh_cfg.read_text(encoding="utf-8", errors="ignore").splitlines():
+            m = re.match(r"^\s*Host\s+(.+)$", line)
+            if m:
+                for h in m.group(1).split():
+                    if "*" not in h and "?" not in h and h not in ssh_hosts:
+                        ssh_hosts.append(h)
+    out["ssh"] = {"hosts": ssh_hosts[:10], "count": len(ssh_hosts)}
+
+    # Slurm cluster
+    out["slurm"] = {"available": bool(shutil.which("sbatch"))}
+    return out
 
 
 def scan_smells(root):
@@ -95,12 +164,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--root", default=".", help="Project root to audit")
     p.add_argument("--init", action="store_true", help="Scaffold RSTACK-COMPUTE.md and .rstack-compute/ if missing")
+    p.add_argument("--check-accounts", action="store_true", help="Audit cloud credentials, persistence, SSH hosts, and Slurm")
     p.add_argument("--json", action="store_true")
     a = p.parse_args()
 
     root = Path(a.root).resolve()
     created = init_workspace(root) if a.init else []
     hw = detect_hardware()
+    accounts = check_accounts() if a.check_accounts else None
     st_rc, st_out = run_subtool("state.py", ["--root", str(root), "check"])
     pf_rc, pf_out = run_subtool("preflight.py", ["--root", str(root)])
     smells = scan_smells(root)
@@ -112,6 +183,12 @@ def main():
         plan.append(f"Start/restart Level 4 orchestrator in isolated worktree: python3 {TOOLS_DIR / 'state.py'} start --branch rstack-compute/opt")
     if pf_rc != 0:
         plan.append(f"Fix preflight ERRORs first: python3 {TOOLS_DIR / 'preflight.py'} --root {root}")
+    if hw["low_ram"]:
+        plan.append(f"Low-RAM machine ({hw['ram_gb']} GB): measure peak RSS with guard.py benchmark first; cap workers by RAM, prefer threads/memmap/chunking/float32 (LOCAL.md)")
+    if accounts and not accounts["modal"]["configured"] and not accounts["aws"]["live"]:
+        plan.append("No cloud account active: maximize local speed first, then run price.py — if a squeezed job still takes >30m locally, offer a $1-$5 Modal burst comparison")
+    if accounts and accounts["aws"]["configured"] and accounts["aws"]["persistence"] == "short-lived":
+        plan.append("AWS uses short-lived SSO/prompt credentials: recommend switching to a persistent scoped IAM role / Keychain profile so long runs never stall for a fingerprint")
     plan.append(f"Profile 1 representative run: python3 {TOOLS_DIR / 'profile.py'} -- <script.py> [args]")
     plan.append(f"Price local vs cloud crossover: python3 {TOOLS_DIR / 'price.py'} --units <N> --unit-s <S> --local-cores {max(1, hw['cores'] - 2)}")
     for name, info in list(smells.items())[:5]:
@@ -122,6 +199,7 @@ def main():
         "root": str(root),
         "created": created,
         "hardware": hw,
+        "accounts": accounts,
         "state_exit_code": st_rc,
         "state_output": st_out,
         "preflight_exit_code": pf_rc,
@@ -138,8 +216,15 @@ def main():
     if created:
         print("Initialized: " + ", ".join(created))
     avail = ", ".join(k for k, v in hw["tools"].items() if v) or "none"
-    print(f"Hardware: {hw['system']} {hw['arch']}, {hw['cores']} cores, GPU: {hw['gpu']}")
+    ram_str = f", {hw['ram_gb']} GB RAM" + (" [LOW-RAM]" if hw["low_ram"] else "") if hw["ram_gb"] else ""
+    print(f"Hardware: {hw['system']} {hw['arch']}, {hw['cores']} cores{ram_str}, GPU: {hw['gpu']}")
     print(f"Tools:    {avail}")
+    if accounts:
+        print(f"Accounts: Modal={'yes' if accounts['modal']['configured'] else 'no'}, "
+              f"AWS={'live' if accounts['aws']['live'] else ('expired/configured' if accounts['aws']['configured'] else 'no')}, "
+              f"SSH hosts={accounts['ssh']['count']}, Slurm={'yes' if accounts['slurm']['available'] else 'no'}")
+        if accounts["aws"]["configured"] and accounts["aws"]["persistence"] == "short-lived":
+            print(f"Auth note: {accounts['aws']['note']}")
     print(f"State:    {st_out.splitlines()[0] if st_out else 'unknown'} (exit {st_rc})")
     print(f"Lint:     {pf_out.splitlines()[-1] if pf_out else 'unknown'} (exit {pf_rc})")
     if smells:

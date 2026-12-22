@@ -5,6 +5,9 @@ Read this when the user's rule names a cloud account and renting lowers the tota
 Before writing a custom launcher, start from the provider recipe:
 - Modal: [recipes/MODAL.md](recipes/MODAL.md) and [recipes/modal_driver.py](recipes/modal_driver.py)
 - AWS: [recipes/AWS.md](recipes/AWS.md)
+- Owned SSH machines or Slurm cluster: [recipes/SSH-AND-SLURM.md](recipes/SSH-AND-SLURM.md)
+
+Run `python3 <skill>/tools/doctor.py --check-accounts` to audit which accounts, persistent credentials, SSH hosts, and Slurm commands are live before launching (and catch short-lived hourly SSO/prompt tokens that would stall a long run).
 
 ## 1. Local vs. remote crossover
 

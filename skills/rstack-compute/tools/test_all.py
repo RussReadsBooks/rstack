@@ -45,12 +45,14 @@ def main():
     run([py, str(TOOLS_DIR / "telemetry.py"), "--self-test"])
     print("PASS [3/9] telemetry.py self-test")
 
-    # 4. price.py crossover & cloud win
+    # 4. price.py crossover, cloud win, and local time-is-money burst pitch
     out_local = run([py, str(TOOLS_DIR / "price.py"), "--units", "8", "--unit-s", "60", "--local-cores", "14", "--cloud-workers", "8"])
     assert "Recommendation: LOCAL" in out_local
     out_cloud = run([py, str(TOOLS_DIR / "price.py"), "--units", "2000", "--unit-s", "25", "--local-cores", "12", "--cloud-workers", "200", "--cloud-unit-s", "65"])
     assert "Recommendation: CLOUD" in out_cloud
-    print("PASS [4/9] price.py local/cloud crossover")
+    out_pitch = run([py, str(TOOLS_DIR / "price.py"), "--units", "2000", "--unit-s", "25", "--local-cores", "12"])
+    assert "TIME-IS-MONEY BURST" in out_pitch
+    print("PASS [4/9] price.py local/cloud crossover & burst pitch")
 
     # 5. parity.py tolerance & Welch
     with tempfile.TemporaryDirectory() as td:
@@ -85,8 +87,8 @@ def main():
         (Path(td) / "sim.py").write_text("import math\ns = sum(math.sin(i * 0.01) for i in range(60000))\n")
         run(["git", "add", "sim.py"], cwd=td)
         run(["git", "commit", "-qm", "init"], cwd=td)
-        out_doc = run([py, str(TOOLS_DIR / "doctor.py"), "--root", td, "--init"])
-        assert "trig_in_python" in out_doc and (Path(td) / "RSTACK-COMPUTE.md").exists()
+        out_doc = run([py, str(TOOLS_DIR / "doctor.py"), "--root", td, "--init", "--check-accounts"])
+        assert "trig_in_python" in out_doc and "Accounts:" in out_doc and (Path(td) / "RSTACK-COMPUTE.md").exists()
         run([py, str(TOOLS_DIR / "state.py"), "--root", td, "start", "--branch", "rstack-compute/t"])
         run([py, str(TOOLS_DIR / "state.py"), "--root", td, "check"], expect_rc=0)
         out_prof = run([py, str(TOOLS_DIR / "profile.py"), "--top", "5", "--", str(Path(td) / "sim.py")])

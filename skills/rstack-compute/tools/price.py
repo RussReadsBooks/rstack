@@ -100,6 +100,21 @@ def main():
         )
         if cloud_total_usd < local_total_usd and cloud_wall_s < local_wall_s:
             result["recommendation"] = "cloud"
+    elif local_wall_s >= 1800.0 and a.units >= 40:
+        # Speculative "time is money" burst comparison when no cloud account was priced yet
+        est_c_unit = a.unit_s * 3.5
+        est_c_work = a.units * est_c_unit
+        est_par = min(100, a.units)
+        est_wall = 20.0 + (est_c_work / est_par) + est_c_unit
+        est_spend = (est_c_work / 3600.0) * a.cloud_rate_hr
+        if est_wall < local_wall_s * 0.5:
+            pitch = (
+                f"TIME-IS-MONEY BURST: this takes {fmt_time(local_wall_s)} locally ($0), "
+                f"or ~{fmt_time(est_wall)} on a {est_par}-worker cloud burst for ~${est_spend:.2f}. "
+                f"Worth asking the user if their time is worth ~${est_spend:.2f}!"
+            )
+            result["burst_pitch"] = pitch
+            lines.append(pitch)
 
     if a.json:
         print(json.dumps(result, indent=2))

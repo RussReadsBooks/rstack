@@ -37,7 +37,18 @@ python3 <skill>/guard.py run --task-gb 0.5 --tasks 400 -- \
 - For I/O- or network-bound work, override core-tied parallelism with `--workers 32`.
 - Inside Python, use `concurrent.futures.ProcessPoolExecutor` with `max_workers = int(os.environ.get("GO_GO_GO_WORKERS", ...))`, or GNU `parallel -j {workers} --joblog run.log --resume-failed --retries 2 --halt soon,fail=20%`.
 
-## 3. Machine hygiene
+## 3. Memory-limited vs. CPU-limited machines (8-16 GB laptops)
+
+Before fanning out across every core on a memory-limited laptop (such as an 8 GB or 16 GB MacBook Air), measure whether a job is **memory-limited** or **CPU-limited** with `guard.py benchmark`:
+
+- **Memory-limited (`cores * peak_rss > 0.8 * total_ram`):** Spawning one Python process per core causes swap thrashing and makes the job *slower*. Instead:
+  1. Pass the measured `--task-gb` to `guard.py run` so parallelism caps automatically at available RAM.
+  2. Prefer `ThreadPoolExecutor` over GIL-releasing C/NumPy/BLAS kernels (**1x RAM** instead of `N x` process RAM).
+  3. Share read-only lookup tables across processes with `np.load(..., mmap_mode="r")` (Pattern 44), stream row chunks instead of full arrays (Pattern 12), and test `float32`/`int32` via Tier 2 parity (halves RAM immediately).
+- **Thermal behavior:** Never assume whether a laptop throttles; measure sustained vs. cold throughput directly with interleaved `tools/ab_bench.py`.
+- **When local is squeezed dry and still slow (`> 30 min`):** Run `tools/price.py` and show the user the exact time-vs-money trade in one line (e.g., *"1 hour locally at $0, or ~4 minutes in a cloud burst for ~$2. Want to burst?"*).
+
+## 4. Machine hygiene
 
 - **Ephemeral dependencies:** Run `uv run --with pytest-xdist pytest -n auto` or `uv run --with modal ...` instead of adding compute-harness tools to `pyproject.toml`.
 - **Dynamic worktree paths:** Resolve paths with `Path.cwd().resolve()`, never hardcoded absolute repo paths.
