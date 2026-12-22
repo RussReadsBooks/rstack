@@ -29,7 +29,7 @@ Attacking the math before adding hardware consistently produced the biggest wins
 | 7 | **Dense mid-air collision loop** | $O(N^2)$ pairwise scan (~29% of 6v6 CPU time) | 3D AABB reject + X-axis sweep-and-prune sorted by `(i, j)` | **2.12x** full 6v6 simulation (`1,858 ms -> 875 ms`) | Preserved exact deterministic pair ordering while eliminating quadratic scaling. |
 | 8 | **Block-structured normal matrix** | Full `(110000, 699)` Jacobian and gain allocations + 3D `np.einsum` | Active-height BLAS matmuls + batched zero-copy `dsyrk` + block-diagonal jitter + LAPACK Cholesky | **12.0x faster** (`3.01 s -> 0.25 s`), **12x less RAM** (`3.0 GB -> 0.25 GB`) | `max_rel <= 4.9e-12` parity; also eliminated `M - I` cancellation error. |
 | 9 | **Co-evolutionary & Pareto search** | Full-fidelity evaluation on every candidate | 2-stage Successive Halving multi-fidelity screening + exact lower-bound pruning | **2.17x-2.70x** search speedup | Converged to identical OOS Nash and Pareto knees at full fidelity. |
-| 10 | **Channel filter warm-up** | 17 separate Python slices/matmuls per filter (`1,520` filters x `6` cases) | Precomputed `_channel_stack` running 1 BLAS matmul per filter | **63x faster** (`37.04 s -> 0.59 s`) | Exact numerical agreement. |
+| 10 | **Combinatorial candidate warm-up** | 17 separate Python slices/matmuls per candidate (`1,520` candidates x `6` scenarios) | Precomputed stacked matrix running 1 BLAS matmul per candidate | **63x faster** (`37.04 s -> 0.59 s`) | Exact numerical agreement across the full combinatorial search space. |
 
 ---
 
