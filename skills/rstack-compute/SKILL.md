@@ -90,6 +90,7 @@ For any job over ten minutes, or whenever running as the background compute orch
 | [TESTS.md](TESTS.md) | Three-tier testing architecture (internal invariants, cross-arch/statistical parity, post-run anomaly audit) |
 | [LOCAL.md](LOCAL.md) | Fine-tooth-comb single-core ladder, local all-core scheduling via `guard.py`, and zero-edit runtime patching |
 | [REMOTE.md](REMOTE.md) | Pricing, local-vs-remote crossover, guardrails, speculative canaries, and teardown |
+| [COMPUTE-COST.md](COMPUTE-COST.md) | Human-readable breakdown of every compute-cost equation, definition, and worked example |
 | [TUNE.md](TUNE.md) | Live monitoring, bottleneck loop, correcting without stopping, and tail latency |
 | [OPTIMIZE.md](OPTIMIZE.md) | Enumeration vs. search, established optimizers, multi-fidelity screening |
 | [INCREMENTAL.md](INCREMENTAL.md) | Content-addressed stage caching without over-invalidation |

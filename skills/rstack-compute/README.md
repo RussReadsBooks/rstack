@@ -58,9 +58,10 @@ Level 7  Hardware              Local CPU/GPU (Apple Silicon, CUDA) and cloud (Mo
   - [recipes/modal_driver.py](recipes/modal_driver.py): Battle-tested Modal fan-out driver with content-addressed caching, detached `.spawn()` + spawn manifest JSON (immune to laptop sleep and DNS drops), thread-safe workers (no `fork()` deadlocks), circuit breaker, budget guard, `scaledown_window=10`, and `--check-orphans`.
 - **Stage-by-stage checklists and playbooks:**
   - [CHECKLISTS.md](CHECKLISTS.md) covers all seven stages: Start/Resume, Pre-Flight & Local-vs-Remote Crossover, Fine-Tooth-Comb Local Optimization, 3-Tier Testing, Cloud/Modal Launch, GPU/PyTorch Tuning, and Teardown/Retrospective.
+  - [COMPUTE-COST.md](COMPUTE-COST.md) breaks out every total-cost, wall-clock, useful-parallelism, and local-vs-cloud crossover equation in plain English with worked examples.
   - [TESTS.md](TESTS.md), [LOCAL.md](LOCAL.md), [REMOTE.md](REMOTE.md), [TUNE.md](TUNE.md), [OPTIMIZE.md](OPTIMIZE.md), [INCREMENTAL.md](INCREMENTAL.md), [NETWORK.md](NETWORK.md), [RETROSPECTIVE.md](RETROSPECTIVE.md), [recipes/MODAL.md](recipes/MODAL.md), and [recipes/AWS.md](recipes/AWS.md).
-- **Clone-ready, anonymous starter templates:**
-  - [examples/README.md](examples/README.md): Drop-in C99/Python auto-compiling kernel with fallback and parity self-test, detached Modal GPU + speculative 2-canary launcher, and `RSTACK-COMPUTE.md` runbook template.
+- **Clone-ready, anonymous starter templates and 30-pattern cookbook:**
+  - [examples/README.md](examples/README.md): Drop-in C99/Python auto-compiling kernel with fallback and parity self-test, detached Modal GPU + speculative 2-canary launcher, `RSTACK-COMPUTE.md` runbook template, and **30 copy-pasteable optimization patterns** across math, memory layout, SIMD, PyTorch/GPU, and cloud safety.
 
 ## How rstack-compute differs from prompt-only optimization skills
 
