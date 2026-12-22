@@ -1,8 +1,8 @@
 /* Sanitized C99 kernel template: Structure-of-Arrays (SoA) inner loop with zero
- * heap allocation and strict FP64 parity against the Python reference.
+ * heap allocation, hardware FMA enabled, and NaN/Inf guards kept intact.
  *
- * Compile locally:
- *   cc -O3 -march=native -fno-math-errno -ffp-contract=off -shared -fPIC kernel.c -o libkernel.so -lm
+ * Compile locally (FMA on, NaN-safe; never blanket -ffast-math):
+ *   cc -O3 -march=native -fno-math-errno -fno-trapping-math -shared -fPIC kernel.c -o libkernel.so -lm
  *
  * Cross-arch check before Linux cloud deploy (on macOS):
  *   clang -O3 -arch x86_64 -march=x86-64-v3 -Wall -Wextra -Werror -fsyntax-only kernel.c

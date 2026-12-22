@@ -28,7 +28,7 @@ def _load_lib():
     if not LIB.exists() or LIB.stat().st_mtime < SRC.stat().st_mtime:
         cc = os.environ.get("CC", "cc")
         cmd = [
-            cc, "-O3", "-march=native", "-fno-math-errno", "-ffp-contract=off",
+            cc, "-O3", "-march=native", "-fno-math-errno", "-fno-trapping-math",
             "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC",
             str(SRC), "-o", str(LIB), "-lm",
         ]

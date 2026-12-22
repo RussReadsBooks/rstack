@@ -71,6 +71,8 @@ def check_python_file(path, root, errors, warnings):
     for lineno, line in enumerate(text.splitlines(), 1):
         if HOME_PATH_RE.search(line) and "noqa" not in line:
             errors.append(f"{rel}:{lineno}: hardcoded home path (use Path.cwd().resolve() or Path(__file__).resolve())")
+        if re.search(r"""(?:^|[\s"'])-f(?:fast-math|finite-math-only)(?:[\s"']|$)""", line) and "noqa" not in line:
+            errors.append(f"{rel}:{lineno}: blanket -ffast-math/-ffinite-math-only deletes isnan()/isinf() guards; use -fno-math-errno -fno-trapping-math (FMA stays on)")
 
     uses_modal = False
     uses_torch = False
@@ -187,6 +189,11 @@ def main():
     for py in iter_files(root, {".py"}):
         py_count += 1
         check_python_file(py, root, errors, warnings)
+    for sh in iter_files(root, {".sh", ".mk"}) :
+        rel = sh.relative_to(root)
+        for lineno, line in enumerate(sh.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+            if re.search(r"""(?:^|[\s"'])-f(?:fast-math|finite-math-only)(?:[\s"']|$)""", line):
+                errors.append(f"{rel}:{lineno}: blanket -ffast-math/-ffinite-math-only deletes isnan()/isinf() guards; use -fno-math-errno -fno-trapping-math")
 
     for w in warnings:
         print(f"WARN:  {w}")

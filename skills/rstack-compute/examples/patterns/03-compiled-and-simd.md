@@ -22,7 +22,7 @@ def load_kernel():
     if not LIB.exists() or LIB.stat().st_mtime < SRC.stat().st_mtime:
         subprocess.run([
             os.environ.get("CC", "cc"), "-O3", "-march=native", "-flto",
-            "-fno-math-errno", "-ffp-contract=off", "-Wall", "-Wextra", "-Werror",
+            "-fno-math-errno", "-fno-trapping-math", "-Wall", "-Wextra", "-Werror",
             "-shared", "-fPIC", str(SRC), "-o", str(LIB), "-lm",
         ], check=True)
     return ctypes.CDLL(str(LIB))
@@ -30,20 +30,20 @@ def load_kernel():
 
 ---
 
-## Pattern 14: 2-pass Profile-Guided Optimization (PGO) + LTO + strict FP64 build
+## Pattern 14: 2-pass Profile-Guided Optimization (PGO) + LTO + FMA-on NaN-safe build
 
 **When to use:** Branch-heavy C/C++ physics engines where `-O3` alone leaves 10% to 25% on the table due to branch prediction and cold-path code layout.
-**Why it wins:** Training PGO on a representative workload moves hot loops into contiguous I-cache lines while `-ffp-contract=off` preserves strict IEEE-754 parity across Apple Clang and Linux GCC.
+**Why it wins:** Training PGO on a representative workload moves hot loops into contiguous I-cache lines. Keeping FMA on (`-fno-math-errno -fno-trapping-math`, without blanket `-ffast-math`) delivers full NEON/AVX2 FMA speed while keeping `isnan()`/`isinf()` guards intact and staying within 6 to 10 digits across architectures.
 
 ```bash
 # Pass 1: build instrumented binary and collect representative profile
-clang++ -std=c++20 -O3 -march=native -flto -fno-math-errno -ffp-contract=off \
+clang++ -std=c++20 -O3 -march=native -flto -fno-math-errno -fno-trapping-math \
   -fprofile-instr-generate=pgo.profraw native/main.cpp -o native/sim_pgo
 ./native/sim_pgo --bench-pgo
 xcrun llvm-profdata merge -output=pgo.profdata pgo.profraw
 
-# Pass 2: build final PGO+LTO binary
-clang++ -std=c++20 -O3 -march=native -flto -fno-math-errno -ffp-contract=off \
+# Pass 2: build final PGO+LTO binary (add -ffp-contract=off only if bit-exact replay is required)
+clang++ -std=c++20 -O3 -march=native -flto -fno-math-errno -fno-trapping-math \
   -fprofile-instr-use=pgo.profdata native/main.cpp -o native/sim
 rm -f pgo.profraw pgo.profdata native/sim_pgo
 ```

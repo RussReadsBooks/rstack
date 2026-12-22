@@ -16,7 +16,7 @@ Profile one representative run first. Attack the dominant hotspot from top to bo
    - Replace NumPy fancy-indexing copies with zero-copy contiguous slices.
    - Tile inner loops to fit L1/L2 cache and reuse pre-allocated arena/ring buffers.
 4. **Use an established package or compiled kernel:**
-   - Never keep hand-written numerical loops in Python or JS when BLAS/LAPACK, SciPy, or a compiled C99/C++20 kernel (`-O3 -march=native -flto -fno-math-errno -ffp-contract=off`, optional 2-pass PGO) gives 10 to 300x speedup.
+   - Never keep hand-written numerical loops in Python or JS when BLAS/LAPACK, SciPy, or a compiled C99/C++20 kernel (`-O3 -march=native -flto -fno-math-errno -fno-trapping-math`, FMA on, NaN-safe, optional 2-pass PGO) gives 10 to 300x speedup. Never use blanket `-ffast-math` (breaks `isnan`/`isinf` checks).
    - Keep a pure-Python fallback toggle (e.g., `NO_ACCEL=1`) so parity tests can always compare C against Python.
    - When upstream source files cannot be edited (to preserve code fingerprints), apply runtime acceleration via a reversible `install()` / `uninstall()` wrapper.
 5. **Gate precision before touching the local GPU:**

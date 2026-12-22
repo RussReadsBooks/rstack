@@ -32,7 +32,7 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 - [ ] `[OPT]` **Attack the math:** replace iterative solvers or multi-step interpolations with closed-form solutions; eliminate hot `sin`/`cos`/`atan2`/`acos`/`exp`/`log` calls with dot/cross products, cosine-space math, Horner/Taylor fits, or lookup tables (LUTs); check for smaller dual formulations or backward suffix accumulation.
 - [ ] `[OPT]` **Fix memory & layout:** convert hot inner loops from AoS to 32-byte aligned SoA; replace NumPy fancy-indexing copies with zero-copy slices; compact dead slots in place; tile for L1/L2 cache.
 - [ ] `[GATE]` **Precision gate before GPU:** prove FP32/BF16 passes Tier 2 tolerance (`tools/parity.py`) before porting to MPS/MLX or consumer/L4/L40S GPUs.
-- [ ] `[OPT]` **Compile hot kernels:** port inner loops to C99/C++20 (`-O3 -march=native -flto -fno-math-errno -ffp-contract=off`, optional 2-pass PGO) with BLAS/Accelerate/NEON/AVX2 and a `NO_ACCEL=1` fallback, or use a reversible `install()`/`uninstall()` wrapper when upstream files must stay untouched.
+- [ ] `[OPT]` **Compile hot kernels:** port inner loops to C99/C++20 (`-O3 -march=native -flto -fno-math-errno -fno-trapping-math`, FMA on, NaN-safe; never blanket `-ffast-math`, optional 2-pass PGO) with BLAS/Accelerate/NEON/AVX2 and a `NO_ACCEL=1` fallback, or use a reversible `install()`/`uninstall()` wrapper when upstream files must stay untouched.
 - [ ] `[GATE]` Prove speedup on identical seeds via `python3 <skill>/tools/ab_bench.py --reps 3 --warmup 1 --a ... --b ...` (exit `0` = `KEEP`).
 
 ## Stage 3: Three-tier testing and parity gates
