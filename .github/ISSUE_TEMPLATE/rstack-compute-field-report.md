@@ -1,6 +1,6 @@
 ---
-name: rstack-compute field report & Hall of Fame
-about: Submit a sanitized speedup for the Hall of Fame, a sanitized RSTACK-COMPUTE.md runbook, or a new optimization pattern / provider trap to make rstack-compute faster for everyone
+name: rstack-compute field report & Field Leaderboard
+about: Submit a sanitized speedup for the Field Leaderboard, a sanitized RSTACK-COMPUTE.md runbook, or a new optimization pattern / provider trap to make rstack-compute faster for everyone
 title: "rstack-compute: "
 labels: rstack-compute, field-report
 ---
@@ -10,9 +10,9 @@ labels: rstack-compute, field-report
 
 **Skill version:** 1.0
 
-**Credit for the Hall of Fame (optional):** your GitHub handle (e.g. `@your-handle`) or `anonymous`
+**Credit for the Field Leaderboard (optional):** your GitHub handle (e.g. `@your-handle`) or `anonymous`
 
-**Hall of Fame win (measured before -> after):**
+**Field Leaderboard win (measured before -> after):**
 - **Kind of work (generic):** e.g., legacy Fortran finite-element solver, 3D Monte Carlo ray tracer, PyTorch RL wave
 - **Before (measured):** how it ran and its wall-clock time (e.g., 1 core, 4.2 hours)
 - **After (measured):** how it runs now and its wall-clock time (e.g., 1 GPU, 14 seconds)
