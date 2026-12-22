@@ -1,0 +1,96 @@
+# rstack-compute
+
+`rstack-compute` is an [Agent Skill](https://agentskills.io) inside [rstack](../../README.md) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI. It is an autonomous local-and-cloud compute orchestrator that makes simulations, parameter sweeps, numerical solvers, and ML/RL training runs orders of magnitude faster behind strict three-tier verification gates, without cluttering your main design thread.
+
+Unlike prompt-only optimization skills that tell an agent to "make the code faster" and hope it does not break your physics or burn cloud money, `rstack-compute` ships working Python tools (`guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `modal_driver.py`), stage-by-stage checklists, three-tier parity gates, and clone-ready starter templates in one MIT-licensed package.
+
+## What it actually did (real measured wins)
+
+Every rule, checklist, and script in `rstack-compute` was distilled from roughly twenty-five real engineering runs across four production codebases:
+
+| Workload (anonymized) | Before | After | Speedup & cost | What `rstack-compute` did |
+| --- | --- | --- | --- | --- |
+| **3D physics & Monte Carlo simulation** | `4,208 ms` / run (1 core) | `13.0 ms` / run (`1,600 runs/s` on laptop) | **326x** single-core (`$0` local); **`$0.56-$1.04` / 1M trials** on Modal CPU | Rewrote hot loops into C++20 SoA + PGO/LTO + NEON SIMD, replaced trig/iterative math with closed-form and lookup tables, and fanned out 1.58M cloud trials behind a 2-stage Welch z-test gate. |
+| **Multi-GPU RL & game-theory training** | `3,568 ms` / update, `202-265 s` eval | `1,062 ms` / update, `3.57 s` eval | **3.36x** H100 training, **57-74x** eval, **55-70% spend saved** on caught bugs | Replaced Python GRU loops with fused cuDNN, collapsed fine CUDA-Graph token buckets (which had wasted 38-71% of GPU time in recompiles), added detached `.spawn()` + speculative 2-canary health gating. |
+| **Radiative transfer & optimal estimation** | `~700 s` Jacobian, `37.0 s` warm-up | `3.08 s` Jacobian, `0.59 s` warm-up | **63x-227x** (`$0` cloud spend) | Switched to Rodgers dual-space Cholesky + C99/Accelerate/pthreads; FP32 precision gate caught a `3.24e-2` error before touching a GPU; local C outran uploading 6.5 GB to AWS. |
+| **Optical ray tracing & retrieval suites** | 1 core, serial loops (~9 months est.) | 18-core C99 locally; 50 L40S GPUs in cloud | **189x** local; **~50,000x** effective sample rate (finished in an afternoon) | Compiled C99 local engine + warm-image Modal fan-out; caught a scale-only `fork()` heartbeat deadlock at 2,400 containers and added a stall watchdog for silently dropped cloud inputs. |
+| **Fluid-valve ODE sweeps & MC tolerance** | `27.9 s` tune; `38 min` local MC | `3.53 s` tune; `7.0 min` Modal MC | **7.89x** single-core; **2.18x-5.48x** cloud (`$0.13-$0.53`/stage) | Built a zero-edit reversible runtime patch (`install()`/`uninstall()`) to preserve upstream fingerprints; proved local Apple Silicon beats Modal (`0.65x`) when `<= 8` coarse serial tasks cannot fan out. |
+
+## How it works: quiet in the design thread, relentless in the background
+
+`rstack-compute` separates engineering work into the **Seven Levels of Engineering Abstraction** (see [docs/GLOSSARY.md](../../docs/GLOSSARY.md)):
+
+```
+Level 1  Human Engineer        Goals, requirements, one-way doors, budgets
+  |
+Level 2  Design Orchestrator   Design loop, scope, trade studies, 1-line compute status
+  |        \
+  |         -> Level 3  Domain Subagents (physics, CAD, optics, reports)
+  |
+  |  <-- contract: scope in, verified results + speedups back -->
+  |
+Level 4  Compute Orchestrator  Runs in an isolated worktree/thread, auto-lands verified wins
+  |        \
+  |         -> Level 5  Compute Subagents (kernels, tests, profiling, roll-up)
+  |
+Level 6  Compute Infrastructure  guard.py, modal_driver.py, state.py, ab_bench.py, parity.py
+  |
+Level 7  Hardware              Local CPU/GPU (Apple Silicon, CUDA) and cloud (Modal, AWS)
+```
+
+- **Auto-start, auto-restart, and resumable across weeks:** With the `rstack-compute` standing rule installed via `setup-rstack`, any design thread runs `tools/state.py check` on start, resume, or after new commits. If no optimizer is running, if a previous run stopped or stalled, or if `HEAD` moved past `last_audited_commit`, it launches a fresh Level 4 compute orchestrator in its own isolated thread and git worktree automatically.
+- **One-line "good vibes" updates only:** The compute orchestrator never clutters your design chat with profiling dumps or diffs. Your design thread prints a single line:
+  > Compute optimizer active in background (last win: 2.3x faster solver step, 129/129 tests passing).
+- **Unprompted fine-tooth-comb optimization:** Instead of waiting for you to ask for lookup tables or closed-form math, the orchestrator systematically works down the speedup ladder: delete dead work, replace iterative/trig loops with closed-form expressions or lookup tables, switch AoS to SoA, gate FP32/BF16 precision, compile C99/C++20/Accelerate/SIMD kernels, tune PyTorch CUDA Graphs, and scale out locally or to cloud.
+- **Auto-landing behind three-tier verification:** Every change must pass Tier 1 fast internal invariants ("wind tunnel"), Tier 2 numerical tolerance / 2-stage Welch z-test / cross-arch compile / interleaved A/B speedup (`tools/ab_bench.py`), and Tier 3 post-run anomaly audits. Verified wins commit and fast-forward or merge onto your active branch automatically; regressions revert immediately and are logged so no future thread retries a dead end.
+
+## What ships in the box
+
+- **Universal stdlib Python tools (zero extra dependencies):**
+  - [guard.py](guard.py): Local multi-session CPU and RAM scheduler, watchdog, and benchmarker so parallel agent sessions never OOM your machine.
+  - [tools/state.py](tools/state.py): Resumable `.rstack-compute/state.json` heartbeat, staleness/commit detector, and one-line design-thread summary.
+  - [tools/ab_bench.py](tools/ab_bench.py): Interleaved identical-seed A/B benchmarker (`A, B, A, B`) with `KEEP` / `NOISE` / `REVERT` verdicts.
+  - [tools/parity.py](tools/parity.py): Numerical tolerance (`rtol`/`atol`) and 2-sample Welch z-test Monte Carlo parity checker.
+  - [recipes/modal_driver.py](recipes/modal_driver.py): Battle-tested Modal fan-out driver with content-addressed caching, detached `.spawn()` + spawn manifest JSON (immune to laptop sleep and DNS drops), thread-safe workers (no `fork()` deadlocks), circuit breaker, budget guard, `scaledown_window=10`, and `--check-orphans`.
+- **Stage-by-stage checklists and playbooks:**
+  - [CHECKLISTS.md](CHECKLISTS.md) covers all seven stages: Start/Resume, Pre-Flight & Local-vs-Remote Crossover, Fine-Tooth-Comb Local Optimization, 3-Tier Testing, Cloud/Modal Launch, GPU/PyTorch Tuning, and Teardown/Retrospective.
+  - [TESTS.md](TESTS.md), [LOCAL.md](LOCAL.md), [REMOTE.md](REMOTE.md), [TUNE.md](TUNE.md), [OPTIMIZE.md](OPTIMIZE.md), [INCREMENTAL.md](INCREMENTAL.md), [NETWORK.md](NETWORK.md), [RETROSPECTIVE.md](RETROSPECTIVE.md), [recipes/MODAL.md](recipes/MODAL.md), and [recipes/AWS.md](recipes/AWS.md).
+- **Clone-ready, anonymous starter templates:**
+  - [examples/README.md](examples/README.md): Drop-in C99/Python auto-compiling kernel with fallback and parity self-test, detached Modal GPU + speculative 2-canary launcher, and `RSTACK-COMPUTE.md` runbook template.
+
+## How rstack-compute differs from prompt-only optimization skills
+
+| Capability | Prompt-only speed/compute skills | `rstack-compute` in `rstack` |
+| --- | --- | --- |
+| Triggering and lifecycle | Manual prompt every time; forgotten after a break or new commits. | Auto-starts, auto-restarts, and resumes across weeks via `tools/state.py` + `.rstack-compute/state.json` + standing rule. |
+| Design-thread hygiene | Dumps profiling logs and diffs into your main chat. | Works in an isolated git worktree/thread and emits one-line status summaries only. |
+| Verification gates | "Run tests" after edits. | Three-tier gates: Tier 1 internal invariants, Tier 2 tolerance/Welch z-test/cross-arch/interleaved A/B (`parity.py`, `ab_bench.py`), Tier 3 post-run anomaly audit. |
+| Local multi-session safety | Parallel runs fight over cores and OOM sibling sessions. | Ships `guard.py` with 20% reserve, RAM preemption watchdog, and BLAS thread pinning. |
+| Cloud production readiness | Generic cloud snippets that break at scale. | Battle-tested `modal_driver.py` and recipes: detached `.spawn()`, no `fork()` deadlocks, Volume dedup, speculative canary cancellation, budget ledger, and zero-orphan checks. |
+| Starter templates | Prose advice only. | Working, sanitized C99, Modal CPU, Modal GPU+canary, and `RSTACK-COMPUTE.md` templates ready to clone. |
+
+## Common questions
+
+### Does rstack-compute require a cloud account or spend money automatically?
+
+No. By default it uses only your local machine (`$0` spend) through `guard.py`, compiled kernels, math speedups, and local GPUs. It rents cloud compute (such as Modal or AWS) only when your project or standing rule explicitly configures an account and budget cap, and it respects a local-vs-remote crossover rule so coarse serial jobs stay local when your laptop is faster.
+
+### How does it prevent optimizations from breaking physics or numerical accuracy?
+
+Every optimization must pass three tiers before it can land: fast internal physics/math invariants (Tier 1), single-seed tolerance or 2-stage Welch z-test Monte Carlo parity plus interleaved A/B timing (Tier 2), and automated post-run health audits (Tier 3). Anything that fails parity or regresses speed is reverted immediately.
+
+### How does it avoid cluttering my main design conversation?
+
+The compute orchestrator runs in its own isolated thread and git worktree (`rstack-compute/<job>`). All benchmarks, profiling tables, dead ends, and spend ledgers go into `RSTACK-COMPUTE.md`. Your design thread prints only one-line status updates from `tools/state.py summary`.
+
+### What happens if I close a project for two weeks and come back?
+
+When you start a new thread in that repo, `tools/state.py check` compares `git HEAD` against `last_audited_commit` and checks for queued targets in `.rstack-compute/state.json`. If new commits landed or targets remain, it automatically spins up a fresh compute orchestrator reading `RSTACK-COMPUTE.md` with zero cold-start amnesia.
+
+### Why does it catch Modal and PyTorch failures that normal scripts miss?
+
+Its checklists and `modal_driver.py` encode hard-won production fixes: using detached `.spawn()` instead of `.map()` so laptop sleep or DNS drops do not cancel a fleet, banning `fork()` inside Modal containers to prevent 900-second heartbeat deadlocks, collapsing fine CUDA-Graph token buckets to eliminate 38-71% recompile overhead, gating expensive GPU waves with speculative canaries, and verifying zero active apps with `modal app list` after every run.
+
+### Which AI coding agents support rstack-compute?
+
+`rstack-compute` follows the open [Agent Skills](https://agentskills.io) format and ships inside the free, MIT-licensed [rstack](../../README.md) plugin for Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, and `npx skills add RussReadsBooks/rstack`.
