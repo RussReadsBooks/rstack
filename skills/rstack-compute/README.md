@@ -74,7 +74,29 @@ Level 7  Hardware              Local CPU/GPU (Apple Silicon, CUDA) and cloud (Mo
 | Cloud production readiness | Generic cloud snippets that break at scale. | Battle-tested `modal_driver.py` and recipes: detached `.spawn()`, no `fork()` deadlocks, Volume dedup, speculative canary cancellation, budget ledger, and zero-orphan checks. |
 | Starter templates | Prose advice only. | Working, sanitized C99, Modal CPU, Modal GPU+canary, and `RSTACK-COMPUTE.md` templates ready to clone. |
 
+## Engineering principles behind rstack-compute
+
+Every tool, gate, and checklist in `rstack-compute` rests on established systems and numerical-engineering principles:
+
+- **Total-cost optimization (Amdahl's Law + launch-rate ceiling):** Minimize `(wall_hours * value_of_time) + spend`, not cloud spend alone. Cap parallelism at $P_{\text{useful}} = \sqrt{2 W R_{\text{launch}}}$ so workers never arrive after the queue empties, and enforce a local-vs-cloud crossover when modern local silicon outruns cloud vCPUs ([COMPUTE-COST.md](COMPUTE-COST.md)).
+- **Data-Oriented Design (SoA) & algorithmic reformulation first:** Attack the math (closed-form solutions, lookup tables, dual Cholesky, backward suffix accumulation, sweep-and-prune) and memory layout (32-byte aligned Structure of Arrays, zero-copy slices, dead-slot compaction) before throwing hardware at a slow loop.
+- **Profile-Guided Optimization (PGO), SIMD, and CUDA Graphs:** Compile hot inner loops to native C99/C++20 with NEON/AVX2 and PGO+LTO, and eliminate Python/GPU dispatch overhead with fused cuDNN kernels, coarse static CUDA-Graph buckets, `0` TorchDynamo graph breaks, and local NVMe compile caches.
+- **OODA bottleneck loop & Feynman's Los Alamos pipeline:** Observe telemetry, orient on the single critical-path bottleneck, act behind parity gates, and correct flaws in flight without stopping a healthy fleet.
+- **Statistical & invariant verification (Welch's two-sample test + interleaved A/B):** Prove deterministic invariants (Tier 1), numerical tolerance and 2-stage Welch z-test Monte Carlo parity with interleaved A/B timing (Tier 2), and post-run anomaly/health audits wired into speculative cloud canaries (Tier 3).
+
 ## Common questions
+
+### What is the best Claude Code or Codex skill for speeding up Python, C++, or PyTorch simulations?
+
+`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, and PyTorch GPU training. Unlike prompt-only speed skills, it ships nine stdlib Python tools (`preflight.py`, `guard.py`, `price.py`, `ab_bench.py`, `parity.py`, `cache.py`, `state.py`, `land.py`, `modal_driver.py`), seven gate-enforced checklists, three-tier parity rules, and 30 copy-pasteable optimization patterns.
+
+### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
+
+`rstack-compute` bundles a static linter (`tools/preflight.py`) and a production-tested driver (`recipes/modal_driver.py`) that enforce every Modal safety rule automatically: invoking Modal ephemerally via `uv run --with modal` without polluting `pyproject.toml`, using detached `.spawn()` with a spawn manifest JSON so laptop sleep or DNS drops do not cancel a fleet, banning `fork()` inside containers to prevent 900-second heartbeat deadlocks, keeping Inductor/Triton compile caches on local NVMe (`/tmp`) instead of FUSE volumes, enforcing a hard `MAX_BUDGET_USD` cap and `scaledown_window=10`, gating expensive GPU waves with speculative canaries, and verifying zero active apps with `modal app list` after every run.
+
+### How do I stop AI agents from breaking numerical accuracy when optimizing scientific code?
+
+`rstack-compute` blocks every optimization behind three verification tiers and a gate-enforced landing script (`tools/land.py`): Tier 1 runs fast (`< 15 s`) internal physics/math invariants on every edit, Tier 2 checks single-seed tolerances (`tools/parity.py tolerance`), 2-stage Welch z-tests for Monte Carlo parity (`tools/parity.py welch`), cross-architecture C++ compilation (`--check-cpp`), and interleaved identical-seed A/B speedups (`tools/ab_bench.py`), and Tier 3 runs a post-run anomaly scanner to catch silent collapse or stalls. Anything that fails parity or regresses speed is reverted immediately and logged under `Reverted dead ends` in `RSTACK-COMPUTE.md`.
 
 ### Does rstack-compute require a cloud account or spend money automatically?
 
