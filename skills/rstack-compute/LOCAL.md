@@ -1,0 +1,47 @@
+# Local compute and fine-tooth-comb optimization
+
+Read this for every job that runs on this machine, and always before renting cloud compute. A single modern Apple Silicon or workstation core is 3 to 4x faster than a cloud vCPU, and local algorithmic speedups often outrun cloud staging completely at `$0`.
+
+## 1. The fine-tooth-comb ladder (largest speedup first)
+
+Profile one representative run first. Attack the dominant hotspot from top to bottom, proving every step with [TESTS.md](TESTS.md) and `tools/ab_bench.py`:
+
+1. **Delete work:** Skip dead or out-of-range entities, compact dead slots in place, add lazy dirty flags for invariant geometry/transforms, and elide unused output heads or discarded Jacobian blocks.
+2. **Attack the math itself:**
+   - Replace iterative solvers or multi-step interpolations with closed-form analytical solutions when valid.
+   - Eliminate hot `sin`, `cos`, `atan2`, `acos`, `exp`, and `log` calls using vector dot/cross products, cosine-space geometry, Horner/Taylor polynomials, or precomputed lookup tables (LUTs).
+   - Reformulate linear algebra into the smaller space (for example, Rodgers dual/data-space Cholesky when observations are smaller than state, or backward suffix accumulation to avoid catastrophic cancellation).
+3. **Fix memory layout and copies:**
+   - Convert hot loops from Array of Structures (AoS) to Structure of Arrays (SoA).
+   - Replace NumPy fancy-indexing copies with zero-copy contiguous slices.
+   - Tile inner loops to fit L1/L2 cache and reuse pre-allocated arena/ring buffers.
+4. **Use an established package or compiled kernel:**
+   - Never keep hand-written numerical loops in Python or JS when BLAS/LAPACK, SciPy, or a compiled C99/C++20 kernel (`-O3 -march=native -flto -fno-math-errno -ffp-contract=off`, optional 2-pass PGO) gives 10 to 300x speedup.
+   - Keep a pure-Python fallback toggle (e.g., `NO_ACCEL=1`) so parity tests can always compare C against Python.
+   - When upstream source files cannot be edited (to preserve code fingerprints), apply runtime acceleration via a reversible `install()` / `uninstall()` wrapper.
+5. **Gate precision before touching the local GPU:**
+   - Apple Silicon GPUs have no FP64. Always test FP32 on Tier 2 regression units before porting to MPS/MLX. If FP32 fails tolerance, stay in FP64 on all CPU cores with Accelerate/OpenBLAS.
+6. **Fan out across every core with `guard.py`:**
+   - Use `guard.py run` so sibling agent sessions share cores and RAM safely without OOM crashes.
+
+Stop going down the ladder only when the next item would cost more engineering time than it will save across expected runs.
+
+## 2. Launch through guard.py
+
+```bash
+python3 <skill>/guard.py run --task-gb 0.5 --tasks 400 -- \
+  python3 run_sweep.py --workers {workers}
+```
+
+- Always pass `--task-gb` (measured peak memory per worker, or twice your guess). Without it, the run is first in line for watchdog preemption if memory gets tight.
+- For I/O- or network-bound work, override core-tied parallelism with `--workers 32`.
+- Inside Python, use `concurrent.futures.ProcessPoolExecutor` with `max_workers = int(os.environ.get("GO_GO_GO_WORKERS", ...))`, or GNU `parallel -j {workers} --joblog run.log --resume-failed --retries 2 --halt soon,fail=20%`.
+
+## 3. Machine hygiene
+
+- **Ephemeral dependencies:** Run `uv run --with pytest-xdist pytest -n auto` or `uv run --with modal ...` instead of adding compute-harness tools to `pyproject.toml`.
+- **Dynamic worktree paths:** Resolve paths with `Path.cwd().resolve()`, never hardcoded absolute repo paths.
+- **No cloud-synced cache folders:** Keep caches and temp outputs outside iCloud Drive and Dropbox.
+- **Thread pinning:** `guard.py` sets `GO_GO_GO_THREADS` and BLAS/OpenMP thread vars automatically so workers do not oversubscribe cores.
+- **Core types and power:** Apple efficiency cores run at ~1/3 speed; keep chunks small enough to avoid tail stragglers. Keep laptops on power for long runs (`guard.py` runs `caffeinate` on macOS).
+- **Reserve and preemption:** `guard.py` keeps 20% of cores and memory reserved and preempts runaway processes if free RAM drops below 10%. Keep those defaults intact.

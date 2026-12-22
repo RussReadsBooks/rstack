@@ -6,7 +6,7 @@ description: >-
 
 # Set up rstack
 
-A standing rule is a short instruction the agent reads at the start of every session, such as "write American English". rstack has five. They are files in `rules/` beside this file, with one file for each spelling convention, and `install.py`, also beside this file, writes the ones the user chooses into their agent file between two marker lines. Everything outside the markers stays as it was.
+A standing rule is a short instruction the agent reads at the start of every session, such as "write American English". rstack has six. They are files in `rules/` beside this file, with one file for each spelling convention, and `install.py`, also beside this file, writes the ones the user chooses into their agent file between two marker lines. Everything outside the markers stays as it was.
 
 Run `install.py` by its full path with `python3`, or with `python` or `py` on a machine that has no `python3`.
 
@@ -43,10 +43,11 @@ Send the message below and keep its wording, with the path of the file from step
 > - **how-to-ask-good-questions** sends you questions you can answer with "1A 2B".
 > - **vomit-draft** gets a rough first draft onto the page from your notes and figures.
 > - **edit-with-me** helps edit your document with you, a few approved changes at a time.
+> - **rstack-compute** runs an autonomous local and cloud compute orchestrator behind strict verification gates.
 >
-> rstack also has five standing rules, short instructions your agent reads at the start of every session. Pick the ones you want. They go into `~/.claude/CLAUDE.md`, and nothing else in that file changes.
+> rstack also has six standing rules, short instructions your agent reads at the start of every session. Pick the ones you want. They go into `~/.claude/CLAUDE.md`, and nothing else in that file changes.
 >
-> Reply "yes" to take every recommendation, or answer by number and letter, such as "1A 2A 3A 4B 5B".
+> Reply "yes" to take every recommendation, or answer by number and letter, such as "1A 2A 3A 4B 5B 6A".
 >
 > **1. Tired of writing that sounds like a bad AI?**
 > Agents overuse em dashes, "delve", and "not just X, but Y", and it makes you look bad. With this rule, the agent runs the deslop-writing skill on everything it writes for you before you see it. Without the rule, you have to ask each time.
@@ -78,6 +79,12 @@ Send the message below and keep its wording, with the path of the file from step
 > - A. (recommended) American spelling convention.
 > - B. British spelling convention.
 > - C. Add no rule.
+>
+> **6. Want an autonomous compute optimizer running in the background on heavy projects?**
+> Whenever you start or resume a project with simulations, sweeps, numerical code, or ML training, the agent automatically launches or restarts a compute orchestrator in an isolated worktree. It profiles, optimizes math and kernels, runs three-tier parity tests, auto-lands verified speedups, and keeps your design thread clean with one-line status updates.
+>
+> - A. (recommended) Turn it on.
+> - B. Skip it. The skill still runs whenever you ask for "rstack compute" or "go, go, go".
 
 When the file already holds rstack rules, replace everything above question 1 with the list below, showing each rule's state now.
 
@@ -88,10 +95,11 @@ When the file already holds rstack rules, replace everything above question 1 wi
 > 3. TK: on
 > 4. Voice transcription: off
 > 5. Spelling: American
+> 6. rstack-compute: off
 >
-> Answer only the ones you want to change, such as "4A 5B". They are in `~/.claude/CLAUDE.md`, and nothing else in that file changes.
+> Answer only the ones you want to change, such as "4A 5B 6A". They are in `~/.claude/CLAUDE.md`, and nothing else in that file changes.
 
-The answers map to rule names: 1A is `deslop-writing`, 2A is `questions`, 3A is `tk`, 4A is `voice-transcription`, 5A is `american-spelling`, and 5B is `british-spelling`.
+The answers map to rule names: 1A is `deslop-writing`, 2A is `questions`, 3A is `tk`, 4A is `voice-transcription`, 5A is `american-spelling`, 5B is `british-spelling`, and 6A is `rstack-compute`.
 
 ## 4. Write
 
@@ -103,7 +111,7 @@ If no Python is installed, make the same edit by hand: a `<!-- rstack:start NAME
 
 ## 5. Report
 
-Reply with one line for each rule the script lists as added or removed, in the order of the questions, then the closing below. Add nothing more, apart from anything the script told you to raise in step 4. The lines read "Added deslop writing.", "Added how to ask questions.", "Added TK.", "Added voice transcription.", and "Added American spelling." or "Added British spelling." A rule turned off on a later run reads "Removed voice transcription.", and a change of spelling reads "Switched to British spelling."
+Reply with one line for each rule the script lists as added or removed, in the order of the questions, then the closing below. Add nothing more, apart from anything the script told you to raise in step 4. The lines read "Added deslop writing.", "Added how to ask questions.", "Added TK.", "Added voice transcription.", "Added American spelling." or "Added British spelling.", and "Added rstack-compute." A rule turned off on a later run reads "Removed voice transcription.", and a change of spelling reads "Switched to British spelling."
 
 > Awesome, you're set. These start with your next session. Run setup again any time to change them.
 >

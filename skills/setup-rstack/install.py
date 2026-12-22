@@ -16,7 +16,7 @@ from pathlib import Path
 
 RULES_DIR = Path(__file__).resolve().parent / "rules"
 ORDER = ["deslop-writing", "questions", "tk", "voice-transcription",
-         "american-spelling", "british-spelling"]
+         "american-spelling", "british-spelling", "rstack-compute"]
 NOTE = ("<!-- Standing rules from rstack. The setup-rstack skill writes this block and "
         "overwrites any edit made inside it. Run the skill again to change the rules. -->")
 END = "<!-- rstack:end -->"

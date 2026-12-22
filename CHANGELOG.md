@@ -2,6 +2,11 @@
 
 The version here matches `version` in every plugin manifest. `scripts/check.py` fails when they differ.
 
+## 0.5.0 (2026-12-21)
+
+- New skill: `rstack-compute` 1.0, an autonomous local and cloud compute orchestrator distilled from ~25 real-world engineering runs. Includes the Seven Levels of Engineering Abstraction hierarchy and [docs/GLOSSARY.md](docs/GLOSSARY.md), stage-by-stage checklists (`CHECKLISTS.md`), three-tier verification gates (`TESTS.md`), fine-tooth-comb local optimization (`LOCAL.md`), detached Modal/AWS cloud orchestration with speculative canary gating (`REMOTE.md`, `recipes/MODAL.md`, `recipes/modal_driver.py`), universal stdlib tools (`guard.py`, `tools/state.py`, `tools/ab_bench.py`, `tools/parity.py`), and anonymous clone-ready starter templates (`examples/`).
+- Added the `rstack-compute` standing rule to `setup-rstack` so design threads automatically start and restart an isolated background compute orchestrator and print only one-line status updates.
+
 ## 0.4.4 (2026-12-08)
 
 - `deslop-figures` 1.3. Added Ashby plot and trade-space scatter rules M21 (merit arrow), M22 (suitability marks with white halos and upward merit z-ordering), and M23 (soft family domains and gray vs. red named regions), updated W6 for ordered footnotes (one to three sentences), and updated L1 to end axes on clean round ticks.

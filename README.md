@@ -19,7 +19,8 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
 | [how-to-ask-good-questions](skills/how-to-ask-good-questions/SKILL.md) | (automatic before any question) | Makes the agent decide small things itself and send every real decision in one message you answer with "1A 2B". |
-| [setup-rstack](skills/setup-rstack/SKILL.md) | "set up rstack" | Asks five questions, then writes the standing rules you pick into your agent file. Run it once after you install. |
+| [rstack-compute](skills/rstack-compute/SKILL.md) | "rstack compute" or "go, go, go" (automatic with standing rule) | Runs an autonomous local and cloud compute orchestrator in an isolated worktree: attacks math, kernels, GPU graphs, and cloud fan-out behind three-tier parity gates, auto-lands verified speedups, and keeps your design thread clean. |
+| [setup-rstack](skills/setup-rstack/SKILL.md) | "set up rstack" | Asks six questions, then writes the standing rules you pick into your agent file. Run it once after you install. |
 
 ## Install
 
@@ -211,6 +212,19 @@ The agent decides the small things itself. Everything that needs you arrives in 
 > - C. Keep 16-bit and add switchable gain.
 
 You reply `1B`.
+
+</details>
+
+<details>
+<summary><strong>rstack-compute</strong>: autonomous local and cloud compute orchestrator with universal tools and three-tier verification</summary>
+
+`rstack-compute` turns your agent into a Level 4 compute orchestrator that works in an isolated worktree without cluttering your design thread. With its standing rule enabled, any design thread checks `.rstack-compute/state.json` on start or resume and automatically launches or restarts the optimizer whenever new commits land or a prior run stops, printing only a one-line status update:
+
+> Compute optimizer active in background (last win: 2.3x faster solver step, 129/129 tests passing).
+
+It bundles stage-by-stage checklists ([CHECKLISTS.md](skills/rstack-compute/CHECKLISTS.md)), three-tier verification rules ([TESTS.md](skills/rstack-compute/TESTS.md)), anonymous starter templates ([examples](skills/rstack-compute/examples/README.md)), the Seven Levels glossary ([docs/GLOSSARY.md](docs/GLOSSARY.md)), and universal Python scripts: `guard.py` (local multi-session scheduler), `tools/state.py` (resumable heartbeat), `tools/ab_bench.py` (interleaved identical-seed A/B benchmarker), `tools/parity.py` (tolerance and 2-sample Welch z-test checker), and `recipes/modal_driver.py` (detached Modal fan-out with caching and circuit breaker).
+
+Needs Python 3.
 
 </details>
 

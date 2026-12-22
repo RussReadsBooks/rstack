@@ -1,0 +1,62 @@
+# Rented machines (cloud compute)
+
+Read this when the user's rule names a cloud account and renting lowers the total cost: `total_cost = wall_hours * value_of_time + spend`.
+
+Before writing a custom launcher, start from the provider recipe:
+- Modal: [recipes/MODAL.md](recipes/MODAL.md) and [recipes/modal_driver.py](recipes/modal_driver.py)
+- AWS: [recipes/AWS.md](recipes/AWS.md)
+
+## 1. Local vs. remote crossover
+
+Do not assume cloud is faster:
+- A modern local core (such as Apple Silicon) is roughly 3 to 4x faster than a cloud vCPU.
+- Cloud wins overwhelmingly on **high fan-out** jobs (dozens to thousands of independent chunks, Monte Carlo sweeps, or multi-GPU training/eval waves) where parallelism beats single-core speed plus cold start.
+- Local wins on **coarse serial jobs** (`<= 8` unsplit tasks, `< 40` short units, or workloads where a 50x local C/math speedup finishes faster than uploading gigabytes of input data).
+
+Always price both honestly before launching.
+
+## 2. Accounts, limits, and budget ledger
+
+1. **Check credentials in the first minute:**
+   - Modal: `~/.modal.toml` (`uv run --with modal modal app list`)
+   - AWS: `aws sts get-caller-identity`
+   - GCP: `gcloud auth list`
+   Put every sign-in or fingerprint needed into one message, and proceed with whatever already works.
+2. **Know the binding limit:** Is it concurrent GPUs, concurrent CPUs, containers, or launch rate per app/region? Request a quota raise immediately when the account limit is the bottleneck.
+3. **Keep a hard budget ledger in `RSTACK-COMPUTE.md`:** Record every cloud run's app ID, wall time, GPU/core-minutes, actual USD spend, and remaining budget against the user's cap. Set `MAX_BUDGET_USD` in the launcher so an accidental misconfiguration aborts before spawning.
+
+## 3. Environment, data, and thread pinning
+
+- **Build the environment once** with project code mounted as the last layer (`add_local_python_source` / worktree `Path.cwd().resolve()`) so code edits rebuild in seconds.
+- **Deduplicate large uploads:** Upload shared datasets or model checkpoints once to a persistent volume (`Volume.batch_upload`) instead of duplicating megabytes across every RPC spawn payload.
+- **Pin math threads inside the handler:** Set `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `VECLIB_MAXIMUM_THREADS=1` AND call `threadpoolctl.threadpool_limits(1)` inside the container handler. Cloud runtimes often override image env vars at runtime.
+- **Cross-compile check first:** Before shipping C/C++ code from macOS to Linux cloud, run a local `-arch x86_64 -march=x86-64-v3 -Wall -Wextra -Werror` check.
+
+## 4. Parallelism and wall-clock formulas
+
+Workers arrive at the provider's launch rate; workers arriving after the queue empties waste time:
+
+```
+useful_parallelism = sqrt(2 * work_in_worker_seconds * launch_rate)
+parallelism        = min(0.9 * account_limit, useful_parallelism, num_tasks)
+wall_clock_time    = staging + fan_out + startup + 0.5 * (parallelism / launch_rate)
+                     + work / parallelism + longest_task + roll_up
+spend              = worker_hours * price_per_hour
+total_cost         = wall_clock_hours * value_of_time + spend
+```
+
+## 5. Detached execution and speculative canary gating
+
+- **Outlive the laptop:** For any cloud run longer than ~15 minutes, launch **detached** (`app.run(detach=True)` + `.spawn()` on Modal) and write a spawn manifest JSON (`app_id`, `call_id`s) to disk immediately. A closed lid or Wi-Fi/DNS drop must never cancel a running fleet.
+- **Speculative canary gating for expensive GPU runs:** Launch 1 to 2 fast canary workers (short step count) alongside the full main fleet inside one detached run. Await the canaries first and run your Tier 3 health audit ([TESTS.md](TESTS.md)). If the audit fails (entropy collapse, NaN, stalls, wrong physics), immediately cancel all main workers (`call.cancel(terminate_containers=True)`). This adds zero critical-path delay when healthy and cuts failed-run spend by 50 to 70%.
+
+## 6. Guardrails and zero-orphan teardown
+
+Set all five before launch:
+1. **Task timeout:** 5x expected task time (raise before launching long serial tasks; never leave a 45-minute task under a 30-minute timeout).
+2. **Fast scaledown:** `scaledown_window=10` (or equivalent idle timeout) so finished containers stop billing immediately.
+3. **Memory limit:** 2x expected peak (exit code 137 means OOM; raise limit or add micro-batching).
+4. **Spend alert + hard cap:** alert at 1.6x estimate; abort launch above the user's budget cap.
+5. **Resource tags:** tag every app/instance with the project and run ID.
+
+**Mandatory teardown check:** After every run (and after any abort), verify zero active project containers or instances remain (`uv run --with modal modal app list` or `aws ec2 describe-instances`) and record `0 active` in `RSTACK-COMPUTE.md`.
