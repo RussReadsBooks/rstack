@@ -86,24 +86,25 @@ Send the message below and keep its wording, with the path of the file from step
 > - A. (recommended) Turn it on.
 > - B. Skip it. The skill still runs whenever you ask for "rstack compute" or "go, go, go".
 
-When the file already holds rstack rules, replace everything above question 1 with the list below, showing each rule's state now.
+When the file already holds rstack rules, **do not re-ask questions for rules that are already on**. Show what is already installed in one short line, and ask **only** the question(s) for rules printed under `Not yet enabled:` (keeping their original numbers, such as question 6 for `rstack-compute`):
 
-> You have these rstack rules now:
+> You already have these rstack rules in `~/.claude/CLAUDE.md`: Deslop writing, How to ask questions, TK, Voice transcription, and American spelling.
 >
-> 1. Deslop writing: on
-> 2. How to ask questions: on
-> 3. TK: on
-> 4. Voice transcription: off
-> 5. Spelling: American
-> 6. rstack-compute: off
+> One new rule is available (reply with your choice, e.g. "6A", or say "refresh" to update existing rules in place, or "all" to review every rule):
 >
-> Answer only the ones you want to change, such as "4A 5B 6A". They are in `~/.claude/CLAUDE.md`, and nothing else in that file changes.
+> **6. Want an autonomous compute optimizer running in the background on heavy projects?**
+> ...
+
+If `Not yet enabled:` is `none` (every rule is already installed), skip asking completely: run `install.py FILE --refresh` to update the rules in place to the latest text, and tell the user in one line that all rules are already on and refreshed.
 
 The answers map to rule names: 1A is `deslop-writing`, 2A is `questions`, 3A is `tk`, 4A is `voice-transcription`, 5A is `american-spelling`, 5B is `british-spelling`, and 6A is `rstack-compute`.
 
 ## 4. Write
 
-Run `install.py FILE --rules NAMES`, with the chosen names separated by commas. On a later run, a rule the user did not mention stays as it is, so pass its name too. When the user chose no rules, run `install.py FILE --remove`.
+- On a first run, or when the user changed existing rules, run `install.py FILE --rules NAMES` with the full chosen list separated by commas.
+- On a repeat run where the user is only adding newly available rules, run `install.py FILE --add NAMES` (which keeps and refreshes all existing rules automatically).
+- When the user chose "refresh", run `install.py FILE --refresh`.
+- When the user chose no rules, run `install.py FILE --remove`.
 
 Follow what the script prints. It may name a section of the user's own that covers the same subject as a new rule, or marker lines it could not pair up, and it says what to do about each.
 
