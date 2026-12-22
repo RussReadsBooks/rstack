@@ -1,6 +1,6 @@
 # rstack-compute
 
-`rstack-compute` is an [Agent Skill](https://agentskills.io) inside [rstack](../../README.md) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI. It is an autonomous local-and-cloud compute orchestrator that makes simulations, parameter sweeps, numerical solvers, and ML/RL training runs orders of magnitude faster behind strict three-tier verification gates, without cluttering your main design thread.
+`rstack-compute` is an [Agent Skill](https://agentskills.io) inside [rstack](../../README.md) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI. It is an autonomous **engineering compute orchestrator** that makes simulations, parameter sweeps, numerical solvers, and ML/RL training runs orders of magnitude faster on local hardware and rented cloud machines behind strict three-tier verification gates, without cluttering your main design thread.
 
 Unlike prompt-only optimization skills that tell an agent to "make the code faster" and hope it does not break your physics or burn cloud money, `rstack-compute` ships working Python tools (`guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `modal_driver.py`), stage-by-stage checklists, three-tier parity gates, and clone-ready starter templates in one MIT-licensed package.
 
@@ -38,6 +38,16 @@ Level 6  Compute Infrastructure  guard.py, modal_driver.py, state.py, ab_bench.p
 Level 7  Hardware              Local CPU/GPU (Apple Silicon, CUDA) and cloud (Modal, AWS)
 ```
 
+### Why split the design loop from the compute loop?
+
+When one AI agent tries to design hardware or physics *and* optimize C++ kernels, PyTorch graphs, and cloud fleets inside the same conversation, three things break at once:
+
+1. **Context explodes.** Compiler warnings, profiler dumps, and container logs push the actual engineering requirements out of the window.
+2. **The human gets drowned in compute noise.** Instead of deciding between two designs, you spend your evening babysitting CUDA OOMs and orphaned containers.
+3. **Momentum dies between sessions.** Close the thread for a week, come back to add a new feature, and nobody remembers the baseline timings, the dead ends, or the next bottleneck.
+
+Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering Compute Orchestrator)** fixes all three. Level 2 owns the scope, requirements, and trade-offs with the human. Level 4 lives in its own isolated git worktree and thread, holds full authority over *how* numbers are computed (never *what* is asked), proves every speedup behind three-tier parity gates, auto-lands clean wins, and sends back only a one-line status update. Every time the design loop asks its next question, it lands on faster code for free.
+
 - **Auto-start, auto-restart, and resumable across weeks:** With the `rstack-compute` standing rule installed via `setup-rstack`, any design thread runs `tools/state.py check` on start, resume, or after new commits. If no optimizer is running, if a previous run stopped or stalled, or if `HEAD` moved past `last_audited_commit`, it launches a fresh Level 4 compute orchestrator in its own isolated thread and git worktree automatically.
 - **One-line "good vibes" updates only:** The compute orchestrator never clutters your design chat with profiling dumps or diffs. Your design thread prints a single line:
   > Compute optimizer active in background (last win: 2.3x faster solver step, 129/129 tests passing).
@@ -74,15 +84,16 @@ Level 7  Hardware              Local CPU/GPU (Apple Silicon, CUDA) and cloud (Mo
 | Cloud production readiness | Generic cloud snippets that break at scale. | Battle-tested `modal_driver.py` and recipes: detached `.spawn()`, no `fork()` deadlocks, Volume dedup, speculative canary cancellation, budget ledger, and zero-orphan checks. |
 | Starter templates | Prose advice only. | Working, sanitized C99, Modal CPU, Modal GPU+canary, and `RSTACK-COMPUTE.md` templates ready to clone. |
 
-## Engineering principles behind rstack-compute
+## Engineering inspiration and principles behind rstack-compute
 
-Every tool, gate, and checklist in `rstack-compute` rests on established systems and numerical-engineering principles:
+Every tool, gate, and checklist in `rstack-compute` draws on classic systems, aerospace, and numerical-engineering ideas adapted for autonomous AI coding agents:
 
+- **The two-loop engineering model & Musk's five-step algorithm:** Question requirements, delete the step, simplify, accelerate, and automate, in that order. The compute orchestrator always asks "can this work be deleted?" before optimizing it.
 - **Total-cost optimization (Amdahl's Law + launch-rate ceiling):** Minimize `(wall_hours * value_of_time) + spend`, not cloud spend alone. Cap parallelism at $P_{\text{useful}} = \sqrt{2 W R_{\text{launch}}}$ so workers never arrive after the queue empties, and enforce a local-vs-cloud crossover when modern local silicon outruns cloud vCPUs ([COMPUTE-COST.md](COMPUTE-COST.md)).
-- **Data-Oriented Design (SoA) & algorithmic reformulation first:** Attack the math (closed-form solutions, lookup tables, dual Cholesky, backward suffix accumulation, sweep-and-prune) and memory layout (32-byte aligned Structure of Arrays, zero-copy slices, dead-slot compaction) before throwing hardware at a slow loop.
-- **Profile-Guided Optimization (PGO), SIMD, and CUDA Graphs:** Compile hot inner loops to native C99/C++20 with NEON/AVX2 and PGO+LTO, and eliminate Python/GPU dispatch overhead with fused cuDNN kernels, coarse static CUDA-Graph buckets, `0` TorchDynamo graph breaks, and local NVMe compile caches.
-- **OODA bottleneck loop & Feynman's Los Alamos pipeline:** Observe telemetry, orient on the single critical-path bottleneck, act behind parity gates, and correct flaws in flight without stopping a healthy fleet.
-- **Statistical & invariant verification (Welch's two-sample test + interleaved A/B):** Prove deterministic invariants (Tier 1), numerical tolerance and 2-stage Welch z-test Monte Carlo parity with interleaved A/B timing (Tier 2), and post-run anomaly/health audits wired into speculative cloud canaries (Tier 3).
+- **Data-Oriented Design (SoA) & numerical reformulation (Rodgers, Golub & Van Loan, Higham):** Attack the math (closed-form solutions, lookup tables, Rodgers dual Cholesky, backward suffix accumulation, sweep-and-prune) and memory layout (32-byte aligned Structure of Arrays, zero-copy slices, dead-slot compaction) before throwing hardware at a slow loop.
+- **Modern compiler & GPU engineering (PGO+LTO, SIMD, CUDA Graphs, TorchInductor):** Compile hot inner loops to native C99/C++20 with FMA-on NaN-safe flags (`-fno-math-errno -fno-trapping-math`, never blanket `-ffast-math`), NEON/AVX2, and 2-pass PGO; eliminate Python/GPU dispatch overhead with fused cuDNN kernels, coarse static CUDA-Graph buckets, `0` TorchDynamo graph breaks, and local NVMe compile caches.
+- **Boyd's OODA bottleneck loop & Feynman's Los Alamos punched-card pipeline:** Observe telemetry, orient on the single critical-path bottleneck, decide and act behind parity gates, and correct flaws in flight without stopping a healthy fleet.
+- **Mission command ("fast flow") & three-tier verification (Welch's test + interleaved A/B):** Act without asking permission on reversible compute choices, prove deterministic invariants (Tier 1), numerical tolerance and 2-stage Welch z-test Monte Carlo parity with interleaved A/B timing (Tier 2), and post-run anomaly audits wired into speculative cloud canaries (Tier 3).
 
 ## Common questions
 
