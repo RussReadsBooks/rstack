@@ -40,12 +40,25 @@ SMELLS = [
 
 def detect_ram_gb():
     try:
-        if platform.system() == "Darwin":
+        sys_name = platform.system()
+        if sys_name == "Darwin":
             out = subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=3).strip()
             return round(int(out) / (1024 ** 3), 1)
+        if sys_name == "Windows":
+            import ctypes
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                            ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                            ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                            ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+            stat = MEMORYSTATUSEX()
+            stat.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
+                return round(stat.ullTotalPhys / (1024 ** 3), 1)
         if hasattr(os, "sysconf") and "SC_PHYS_PAGES" in os.sysconf_names:
             return round(os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / (1024 ** 3), 1)
-    except (OSError, ValueError, subprocess.SubprocessError):
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
         pass
     return None
 
@@ -186,7 +199,7 @@ def main():
     if hw["low_ram"]:
         plan.append(f"Low-RAM machine ({hw['ram_gb']} GB): measure peak RSS with guard.py benchmark first; cap workers by RAM, prefer threads/memmap/chunking/float32 (LOCAL.md)")
     if accounts and not accounts["modal"]["configured"] and not accounts["aws"]["live"]:
-        plan.append("No cloud account active: maximize local speed first, then run price.py — if a squeezed job still takes >30m locally, offer a $1-$5 Modal burst comparison")
+        plan.append("No cloud account active: maximize local speed first, then run price.py; if a squeezed job still takes >30m locally, offer a $1-$5 cloud burst comparison")
     if accounts and accounts["aws"]["configured"] and accounts["aws"]["persistence"] == "short-lived":
         plan.append("AWS uses short-lived SSO/prompt credentials: recommend switching to a persistent scoped IAM role / Keychain profile so long runs never stall for a fingerprint")
     plan.append(f"Profile 1 representative run: python3 {TOOLS_DIR / 'profile.py'} -- <script.py> [args]")

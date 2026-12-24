@@ -1,7 +1,7 @@
 ---
 name: rstack-compute
 description: >-
-  MANDATORY. Do not skip or wait to be reminded. Read immediately at session start, on resume after any break, and after new commits in any repo with RSTACK-COMPUTE.md, .rstack-compute/state.json, simulations, numerical solvers, Monte Carlo, parameter sweeps, ML/RL training, optimization, ray tracing, radiative transfer, slow tests, or C/C++/CUDA/PyTorch/NumPy/SciPy hot loops. Also read before any repeated batch job, benchmark, profiling, lookup-table/math speedup, local multi-core run, or cloud burst (Modal, AWS, H100/L40S/L4), or when the user says "rstack compute", "go, go, go", "speed up", "optimize", or "too slow". Action required: run tools/state.py check; if no Level 4 compute orchestrator is active, stalled, or behind HEAD, automatically start or restart one in an isolated thread and git worktree with full authority to attack math, kernels, GPU graphs, and cloud fan-out behind 3-tier parity gates and auto-land verified wins. Keep the design thread uncluttered: print only a 1-line state.py summary.
+  MANDATORY. Do not skip or wait to be reminded. Read immediately at session start, on resume after any break, and after new commits in any repo with RSTACK-COMPUTE.md, .rstack-compute/state.json, simulations, numerical solvers, Monte Carlo, parameter sweeps, ML/RL training, optimization, ray tracing, radiative transfer, slow tests, or C/C++/CUDA/PyTorch/NumPy/SciPy hot loops. Also read before any repeated batch job, benchmark, profiling, lookup-table/math speedup, local multi-core run, or cloud burst (Modal, AWS, H100/L40S/L4), or when the user says "rstack compute", "speed up", "optimize", or "too slow". Action required: run tools/state.py check; if no Level 4 compute orchestrator is active, stalled, or behind HEAD, automatically start or restart one in an isolated git worktree and background agent/thread (or prompt the user in one line to open one if the host agent cannot spawn subthreads) with full authority to attack math, kernels, GPU graphs, and cloud fan-out behind 3-tier parity gates and auto-land verified wins. Keep the design thread uncluttered: print only a 1-line state.py summary.
 ---
 
 # rstack-compute
@@ -49,7 +49,7 @@ This orchestrator is designed to run unprompted and survive weeks between sessio
    python3 <skill>/tools/state.py check
    ```
    - Exit `0`: an orchestrator is already active and fresh, or `HEAD` has no new commits and no queued targets. Print the one-line summary and move on.
-   - Exit `10` (`START` or `RESTART`): no orchestrator is running, the heartbeat is stale, `HEAD` moved past `last_audited_commit`, or `next_target` is queued. Launch a fresh compute orchestrator in its own thread and worktree (`t3_thread_launch` in T3 Code, or a background session on other harnesses) pointing at `RSTACK-COMPUTE.md` and this skill.
+   - Exit `10` (`START` or `RESTART`): no orchestrator is running, the heartbeat is stale, `HEAD` moved past `last_audited_commit`, or `next_target` is queued. Launch a fresh Level 4 compute orchestrator in its own git worktree and background agent/thread (such as a subagent in a worktree, `t3_thread_launch` in T3 Code, or, if the host agent does not support spawning subthreads, print a one-line prompt inviting the user to open a dedicated compute thread) pointing at `RSTACK-COMPUTE.md` and this skill.
 2. **While running**, call `state.py start` at launch and `state.py heartbeat --win "..." --tests "..."` after each verified win.
 3. **Before stopping or hitting a context limit**, update `RSTACK-COMPUTE.md` with ranked remaining targets and call:
    ```bash
@@ -60,7 +60,7 @@ This orchestrator is designed to run unprompted and survive weeks between sessio
 ## Small-job fast path (under ~10 minutes)
 
 When a one-off request (refresh figures, convert a folder, rerun a small sweep) will finish locally in under ten minutes:
-1. Parallelize independent items with `ProcessPoolExecutor` using `GO_GO_GO_WORKERS` (top-level worker function, `if __name__ == "__main__":`, explicit `matplotlib.use("Agg")` and styles at module top, call `.result()` on every future).
+1. Parallelize independent items with `ProcessPoolExecutor` using `RSTACK_COMPUTE_WORKERS` (top-level worker function, `if __name__ == "__main__":`, explicit `matplotlib.use("Agg")` and styles at module top, call `.result()` on every future).
 2. Run through `python3 <skill>/guard.py run --tasks N -- <cmd>` so sibling sessions keep their share of cores and RAM.
 3. Keep output filenames unchanged, verify one output, and report the wall-clock time in one line. Skip the rest of this skill.
 

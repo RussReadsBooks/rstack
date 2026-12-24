@@ -35,7 +35,7 @@ python3 <skill>/guard.py run --task-gb 0.5 --tasks 400 -- \
 
 - Always pass `--task-gb` (measured peak memory per worker, or twice your guess). Without it, the run is first in line for watchdog preemption if memory gets tight.
 - For I/O- or network-bound work, override core-tied parallelism with `--workers 32`.
-- Inside Python, use `concurrent.futures.ProcessPoolExecutor` with `max_workers = int(os.environ.get("GO_GO_GO_WORKERS", ...))`, or GNU `parallel -j {workers} --joblog run.log --resume-failed --retries 2 --halt soon,fail=20%`.
+- Inside Python, use `concurrent.futures.ProcessPoolExecutor` with `max_workers = int(os.environ.get("RSTACK_COMPUTE_WORKERS", ...))`, or GNU `parallel -j {workers} --joblog run.log --resume-failed --retries 2 --halt soon,fail=20%`.
 
 ## 3. Memory-limited vs. CPU-limited machines (8-16 GB laptops)
 
@@ -53,6 +53,6 @@ Before fanning out across every core on a memory-limited laptop (such as an 8 GB
 - **Ephemeral dependencies:** Run `uv run --with pytest-xdist pytest -n auto` or `uv run --with modal ...` instead of adding compute-harness tools to `pyproject.toml`.
 - **Dynamic worktree paths:** Resolve paths with `Path.cwd().resolve()`, never hardcoded absolute repo paths.
 - **No cloud-synced cache folders:** Keep caches and temp outputs outside iCloud Drive and Dropbox.
-- **Thread pinning:** `guard.py` sets `GO_GO_GO_THREADS` and BLAS/OpenMP thread vars automatically so workers do not oversubscribe cores.
+- **Thread pinning:** `guard.py` sets `RSTACK_COMPUTE_THREADS` and BLAS/OpenMP thread vars automatically so workers do not oversubscribe cores.
 - **Core types and power:** Apple efficiency cores run at ~1/3 speed; keep chunks small enough to avoid tail stragglers. Keep laptops on power for long runs (`guard.py` runs `caffeinate` on macOS).
 - **Reserve and preemption:** `guard.py` keeps 20% of cores and memory reserved and preempts runaway processes if free RAM drops below 10%. Keep those defaults intact.

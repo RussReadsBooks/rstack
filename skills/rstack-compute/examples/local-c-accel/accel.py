@@ -15,7 +15,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "kernel.c"
-LIB = HERE / ("libkernel.dylib" if sys.platform == "darwin" else "libkernel.so")
+EXT = ".dylib" if sys.platform == "darwin" else (".dll" if sys.platform == "win32" else ".so")
+LIB = HERE / f"libkernel{EXT}"
 _DLL = None
 
 

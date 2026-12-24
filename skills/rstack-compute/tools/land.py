@@ -32,6 +32,18 @@ def run(cmd, shell=False, check=True):
     return res.returncode
 
 
+def find_worktree_for_branch(branch):
+    """Return the checkout path where `branch` is checked out, or None."""
+    out = subprocess.check_output(["git", "worktree", "list", "--porcelain"], text=True)
+    wt_path = None
+    for line in out.splitlines():
+        if line.startswith("worktree "):
+            wt_path = line.split(" ", 1)[1].strip()
+        elif line == f"branch refs/heads/{branch}" and wt_path:
+            return wt_path
+    return None
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--target", default=None, help="Target branch to merge verified commit into (optional)")
@@ -76,15 +88,22 @@ def main():
         cur = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
         if cur != a.target:
             print(f"=== Merging {cur} ({sha}) into {a.target} ===", flush=True)
-            rc = run(["git", "checkout", a.target], check=False)
-            if rc == 0:
-                mrc = run(["git", "merge", "--no-edit", cur], check=False)
+            target_wt = find_worktree_for_branch(a.target)
+            if target_wt:
+                # Target branch is already checked out in another worktree; merge there directly
+                mrc = run(["git", "-C", target_wt, "merge", "--no-edit", cur], check=False)
                 if mrc != 0:
-                    run(["git", "merge", "--abort"], check=False)
-                    run(["git", "checkout", cur], check=False)
+                    run(["git", "-C", target_wt, "merge", "--abort"], check=False)
                     note = f"merge conflict into {a.target}; left verified win on {cur} ({sha})"
                     print(f"CONFLICT: {note}", flush=True)
-                else:
+            else:
+                rc = run(["git", "checkout", a.target], check=False)
+                if rc == 0:
+                    mrc = run(["git", "merge", "--no-edit", cur], check=False)
+                    if mrc != 0:
+                        run(["git", "merge", "--abort"], check=False)
+                        note = f"merge conflict into {a.target}; left verified win on {cur} ({sha})"
+                        print(f"CONFLICT: {note}", flush=True)
                     run(["git", "checkout", cur], check=False)
 
     hb = [sys.executable, str(TOOLS_DIR / "state.py"), "heartbeat", "--commit", sha, "--win", a.win, "--tests", a.tests]

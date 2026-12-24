@@ -8,8 +8,8 @@
     guard.py run [--task-gb G] [--tasks N] [--max-workers M | --workers N] [--wait] -- CMD ARG...
         Make a resource request, take the allocation, and execute CMD under the
         watchdog. "{workers}" in CMD becomes the number of workers allocated,
-        which is also in the environment as GO_GO_GO_WORKERS. Each worker's math
-        libraries are held to GO_GO_GO_THREADS threads: one, or more when there
+        which is also in the environment as RSTACK_COMPUTE_WORKERS. Each worker's math
+        libraries are held to RSTACK_COMPUTE_THREADS threads: one, or more when there
         are fewer workers than idle cores. --workers sets the number of workers
         outright, for I/O-bound work such as downloads and uploads.
     guard.py status
@@ -17,7 +17,7 @@
 
 Allocations are first come, first served, and pending runs are granted in the
 order they asked. Each allocation is a file in the scheduler state
-(~/.cache/go-go-go, or $GO_GO_GO_DIR), and every `plan` and `run` subtracts the
+(~/.cache/rstack-compute, or $RSTACK_COMPUTE_DIR), and every `plan` and `run` subtracts the
 allocations of the runs that started earlier. A reserve of the machine's cores
 and memory is never allocated. When free memory falls below the low-memory
 threshold, the watchdog preempts the run that has grown furthest past its
@@ -52,7 +52,7 @@ PENDING = 75       # exit code of `run` when no allocation fits and --wait was n
 THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
                "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS", "NUMBA_NUM_THREADS", "RAYON_NUM_THREADS",
                "POLARS_MAX_THREADS", "JULIA_NUM_THREADS")
-STATE = Path(os.environ.get("GO_GO_GO_DIR") or Path.home() / ".cache" / "go-go-go")
+STATE = Path(os.environ.get("RSTACK_COMPUTE_DIR") or Path.home() / ".cache" / "rstack-compute")
 DARWIN = sys.platform == "darwin"
 
 
@@ -530,7 +530,7 @@ def supervise(a, watch):
     got = None
     if watch:
         got = allocate(a)
-        env["GO_GO_GO_WORKERS"] = str(got["workers"])
+        env["RSTACK_COMPUTE_WORKERS"] = str(got["workers"])
         a.cmd = [arg.replace("{workers}", str(got["workers"])) for arg in a.cmd]
         threads = got["threads"]
         if DARWIN:   # a sleeping Mac stops the run, so keep it awake while this process lives
@@ -538,10 +538,10 @@ def supervise(a, watch):
                 subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
     else:
         threads = a.threads   # a benchmark runs the way one worker in a full run does
-    env["GO_GO_GO_THREADS"] = str(threads)
+    env["RSTACK_COMPUTE_THREADS"] = str(threads)
     for v in THREAD_VARS:   # set outright, so that a value from the shell or conda cannot override the allocation
         env[v] = str(threads)
-    scratch = tempfile.mkdtemp(prefix="go-go-go-")   # the run's own temporary folder, removed when it ends
+    scratch = tempfile.mkdtemp(prefix="rstack-compute-")   # the run's own temporary folder, removed when it ends
     env["TMPDIR"] = env["JOBLIB_TEMP_FOLDER"] = scratch
     try:
         _watch(a, watch, got, env, run)

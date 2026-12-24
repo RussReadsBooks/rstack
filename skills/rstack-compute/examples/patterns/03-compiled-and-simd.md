@@ -36,13 +36,13 @@ def load_kernel():
 **Why it wins:** Training PGO on a representative workload moves hot loops into contiguous I-cache lines. Keeping FMA on (`-fno-math-errno -fno-trapping-math`, without blanket `-ffast-math`) delivers full NEON/AVX2 FMA speed while keeping `isnan()`/`isinf()` guards intact and staying within 6 to 10 digits across architectures.
 
 ```bash
-# Pass 1: build instrumented binary and collect representative profile
+# Pass 1: build instrumented binary and collect representative profile (macOS/Linux/Windows Clang)
 clang++ -std=c++20 -O3 -march=native -flto -fno-math-errno -fno-trapping-math \
   -fprofile-instr-generate=pgo.profraw native/main.cpp -o native/sim_pgo
 ./native/sim_pgo --bench-pgo
-xcrun llvm-profdata merge -output=pgo.profdata pgo.profraw
+llvm-profdata merge -output=pgo.profdata pgo.profraw   # on macOS: xcrun llvm-profdata merge ...
 
-# Pass 2: build final PGO+LTO binary (add -ffp-contract=off only if bit-exact replay is required)
+# Pass 2: build final PGO+LTO binary (GCC equivalent: -fprofile-generate then -fprofile-use)
 clang++ -std=c++20 -O3 -march=native -flto -fno-math-errno -fno-trapping-math \
   -fprofile-instr-use=pgo.profdata native/main.cpp -o native/sim
 rm -f pgo.profraw pgo.profdata native/sim_pgo

@@ -84,7 +84,7 @@ Send the message below and keep its wording, with the path of the file from step
 > Whenever you start or resume a project with simulations, sweeps, numerical code, or ML training, the agent automatically launches or restarts a compute orchestrator in an isolated worktree. It profiles, optimizes math and kernels, runs three-tier parity tests, auto-lands verified speedups, and keeps your design thread clean with one-line status updates.
 >
 > - A. (recommended) Turn it on.
-> - B. Skip it. The skill still runs whenever you ask for "rstack compute" or "go, go, go".
+> - B. Skip it. The skill still runs whenever you ask for "rstack compute".
 
 When the file already holds rstack rules, **do not re-ask questions for rules that are already on**. Show what is already installed in one short line, and ask **only** the question(s) for rules printed under `Not yet enabled:` (keeping their original numbers, such as question 6 for `rstack-compute`):
 
