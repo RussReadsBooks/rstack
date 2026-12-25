@@ -41,9 +41,10 @@ def main():
     run([py, str(TOOLS_DIR / "cache.py")])
     print("PASS [2/9] cache.py self-test")
 
-    # 3. telemetry.py self-test
+    # 3. telemetry.py & modal_telemetry.py self-tests
     run([py, str(TOOLS_DIR / "telemetry.py"), "--self-test"])
-    print("PASS [3/9] telemetry.py self-test")
+    run([py, str(TOOLS_DIR / "modal_telemetry.py"), "--self-test"])
+    print("PASS [3/9] telemetry.py & modal_telemetry.py self-tests")
 
     # 4. price.py crossover, cloud win, and local time-is-money burst pitch
     out_local = run([py, str(TOOLS_DIR / "price.py"), "--units", "8", "--unit-s", "60", "--local-cores", "14", "--cloud-workers", "8"])

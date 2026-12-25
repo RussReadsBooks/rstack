@@ -109,6 +109,7 @@ For any job over ten minutes, or whenever running as the background compute orch
 | [tools/cache.py](tools/cache.py) | Reusable stdlib `ContentCache` (content-addressed keys, file-hash memo, atomic writes, `--self-test`) |
 | [tools/land.py](tools/land.py) | Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit & merge -> `state.py`) |
 | [tools/telemetry.py](tools/telemetry.py) | Retrospective `.telemetry.jsonl` analyzer (efficiency, stragglers, per-GPU throughput, runbook line) |
+| [tools/modal_telemetry.py](tools/modal_telemetry.py) | 1 Hz NVML GPU-starvation sampler, `PhaseTimer`, and Modal billing attribution (`modal billing report`) |
 | [tools/profile.py](tools/profile.py) | Zero-noise Python hotspot profiler with automatic optimization pattern suggestions |
 | [tools/state.py](tools/state.py) | Heartbeat, staleness check, and one-line design-thread summary |
 | [tools/ab_bench.py](tools/ab_bench.py) | Interleaved identical-seed A/B benchmarker (`KEEP` / `NOISE` / `REVERT`) |

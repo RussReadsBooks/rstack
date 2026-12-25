@@ -6,7 +6,7 @@ Unlike prompt-only optimization skills that tell an agent to "make the code fast
 
 ## What it actually did (headline wins)
 
-Every rule, checklist, and script in `rstack-compute` was distilled from roughly twenty-five real engineering runs across four production codebases. Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **46 Success Stories** and the **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
+Every rule, checklist, and script in `rstack-compute` was distilled from roughly twenty-five real engineering runs across four production codebases. Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **50 Success Stories** and the **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
 
 | Workload (anonymized) | Before | After | Speedup & cost | What `rstack-compute` did |
 | --- | --- | --- | --- | --- |
@@ -64,6 +64,7 @@ Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering 
   - [tools/land.py](tools/land.py): Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit, merge, and `state.py` heartbeat).
   - [guard.py](guard.py): Local multi-session CPU and RAM scheduler, watchdog, and benchmarker so parallel agent sessions never OOM your machine.
   - [tools/telemetry.py](tools/telemetry.py): Retrospective `.telemetry.jsonl` analyzer (parallel efficiency, median/p90/max stragglers, per-GPU throughput, bottleneck diagnosis, and ready-to-paste runbook line).
+  - [tools/modal_telemetry.py](tools/modal_telemetry.py): 1 Hz NVML GPU-starvation sampler, `PhaseTimer`, and Modal 1.7+ `modal billing report --show-resources --json` cost attribution to catch underutilized GPUs and right-size H100 vs. L40S/L4.
   - [tools/profile.py](tools/profile.py): Zero-noise Python hotspot profiler that automatically suggests matching optimization patterns.
   - [tools/state.py](tools/state.py): Resumable `.rstack-compute/state.json` heartbeat, staleness/commit detector, and one-line design-thread summary.
   - [tools/ab_bench.py](tools/ab_bench.py): Interleaved identical-seed A/B benchmarker (`A, B, A, B`) with `KEEP` / `NOISE` / `REVERT` verdicts.
@@ -104,7 +105,7 @@ Every tool, gate, and checklist in `rstack-compute` draws on classic systems, ae
 
 ### What is the best Claude Code or Codex skill for speeding up Python, C++, or PyTorch simulations?
 
-`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, and PyTorch GPU training. Unlike prompt-only speed skills, it ships twelve stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `ab_bench.py`, `parity.py`, `cache.py`, `state.py`, `land.py`, `modal_driver.py`), a 25-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 50 copy-pasteable optimization patterns.
+`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, and PyTorch GPU training. Unlike prompt-only speed skills, it ships thirteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `cache.py`, `state.py`, `land.py`, `modal_driver.py`), a 25-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 50 copy-pasteable optimization patterns.
 
 ### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
 

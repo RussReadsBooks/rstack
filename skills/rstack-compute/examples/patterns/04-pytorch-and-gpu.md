@@ -121,18 +121,26 @@ pg_val, vf_val, ent_val = (loss_sum / n_mb).tolist()  # 1 sync total
 
 ---
 
-## Pattern 24: Local NVMe compile cache (`/tmp`) + 60-second GPU liveness check
+## Pattern 24: Local NVMe compile cache (`/tmp`) + atomic tarball persistence + 60s GPU liveness
 
 **When to use:** Every cloud GPU container using `torch.compile` / Triton / Inductor alongside a network `modal.Volume` or NFS mount.
-**Why it wins:** Pointing `TORCHINDUCTOR_CACHE_DIR` or `TRITON_CACHE_DIR` at a network FUSE volume causes tens of thousands of tiny-file ops that put GPUs into uninterruptible disk sleep at 0% utilization. Keep caches on local NVMe (`/tmp`) and verify active GPU memory within 60 seconds of launch.
+**Why it wins:** Pointing `TORCHINDUCTOR_CACHE_DIR` or `TRITON_CACHE_DIR` directly at a network FUSE volume causes tens of thousands of tiny-file ops that put GPUs into uninterruptible disk sleep at 0% utilization. Keep active caches on local NVMe (`/tmp`), optionally unpack/repack **one atomic tarball** to persist across runs, and verify active GPU memory within 60 seconds of launch.
 
 ```python
-import os, subprocess
+import os, subprocess, tarfile
+from pathlib import Path
 
 # MUST be set BEFORE `import torch`, and MUST point to local NVMe (never /vol or /mnt)
 os.environ["TORCHINDUCTOR_FX_GRAPH_CACHE"] = "1"
 os.environ["TORCHINDUCTOR_CACHE_DIR"] = "/tmp/torchinductor_cache"
 os.environ["TRITON_CACHE_DIR"] = "/tmp/triton_cache"
+
+# Optional persistent cache without FUSE tiny-file hangs: 1 single tarball read/write
+vol_tar = Path("/vol/compile_cache.tar")
+if vol_tar.exists():
+    with tarfile.open(vol_tar, "r") as tf:
+        tf.extractall("/tmp")
+
 import torch  # noqa: E402 -- imported after cache env vars are set
 
 # Log GPU memory allocation right after model load so a 60s liveness check confirms progress

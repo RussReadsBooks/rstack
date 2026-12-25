@@ -63,6 +63,7 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 - [ ] `[OPT]` Enable TF32 (`torch.set_float32_matmul_precision("high")`), BF16 AMP on Ampere/Hopper+, and `AdamW(fused=True)`.
 - [ ] `[GATE]` Use coarser static shape buckets for CUDA Graphs (e.g., `(16, 32, 48, 64, 96, 128)`, never fine `{8, 12, 16, 24}`).
 - [ ] `[GATE]` Confirm `0` graph breaks via `torch._dynamo.explain(...)` and set `TORCHINDUCTOR_FX_GRAPH_CACHE=1`.
+- [ ] `[GATE]` **GPU right-sizing & starvation check:** Do not pay H100 rates for small-batch kernel-launch/CPU-bound evals when L40S/L4 runs at the same wall speed (~47% cheaper). Sample 1 Hz NVML utilization + CPU-vs-GPU phase timing (`tools/modal_telemetry.py`) to confirm GPUs are not starved (`mean_gpu_util >= 50%`).
 - [ ] `[GATE]` Guard against SDPA `O(N^2)` Math fallback OOMs with micro-batch gradient accumulation and `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
 - [ ] `[OPT]` Use contiguous pinned staging buffers (`non_blocking=True`), alive-only packing, fused cuDNN RNNs (`torch._VF.gru`), and zero-sync scalar logging (`torch.stack(...).tolist()`).
 

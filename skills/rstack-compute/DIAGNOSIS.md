@@ -21,7 +21,8 @@ Start with `python3 <skill>/tools/doctor.py` and `python3 <skill>/tools/profile.
 | H100 spends 35-70% wall time compiling | Fine token buckets + Dynamo limit `8` | Pattern 19 (coarse buckets + `cache_size_limit=64`) | **-25% to -60% GPU-min** | `torch._dynamo.explain` (`0` breaks) |
 | CUDA OOM with custom `attn_mask` | Silent $O(N^2)$ Math SDPA fallback | Pattern 21 (micro-batch grad accum + `expandable_segments`) | **3x-4x less VRAM** | Exact gradient parity (`< 1e-6`) |
 | GPU rollout stalled on host syncs | Per-step `.item()` / `.cpu()` calls | Pattern 23 (pinned DMA + `torch.stack().tolist()`) | **1.5x-3x** | `ab_bench.py` (`KEEP`) |
-| Cloud GPUs stuck at 0% util after launch | Inductor/Triton cache on FUSE `/vol` | Pattern 24 (local NVMe `/tmp` + 60s liveness check) | **15 s** boot vs hang | `preflight.py` + `nvidia-smi` check |
+| Cloud GPUs stuck at 0% util after launch | Inductor/Triton cache on FUSE `/vol` | Pattern 24 (local NVMe `/tmp` + atomic tarball + 60s liveness) | **15 s** boot vs hang | `preflight.py` + `nvidia-smi` check |
+| H100 GPU util < 50% on small-batch eval or rollout | CPU thread starvation or kernel-launch bound | `tools/modal_telemetry.py` (1 Hz NVML + `L40S` right-size + full CPU threads) | **-47% USD**, **2x-10x** speed | `modal billing report --show-resources --json` |
 | Modal run dies when laptop sleeps / DNS drops | `.map()` cancels on client disconnect | Pattern 25 (`app.run(detach=True)` + `.spawn()` + manifest) | 100% survival | `modal app list` check |
 | Modal containers hit 900s heartbeat timeout | `fork()` inside container deadlocks | Pattern 28 (`CORES=1.0` or threads + `threadpool_limits(1)`) | 0 deadlocks | `preflight.py` exit `0` |
 | Expensive GPU wave fails silently on subtle bug | Unit tests missed collapse / stalls | Pattern 26 (speculative 2-canary) + Pattern 30 (Tier 3 audit) | **55-70% USD saved** | `call.cancel(terminate_containers=True)` |
