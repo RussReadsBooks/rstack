@@ -78,8 +78,13 @@ def check_python_file(path, root, errors, warnings):
         if re.search(r"""\bwhile\b.*(?:time\.time|time\.perf_counter)\(\s*\)\s*-""", line) and "noqa" not in line:
             warnings.append(f"{rel}:{lineno}: wall-clock stopping condition makes search non-reproducible across machines; stop on evaluation count")
 
-    if "ProcessPoolExecutor" in text and '__name__ == "__main__"' not in text and "__name__ == '__main__'" not in text:
-        errors.append(f"{rel}: uses ProcessPoolExecutor without `if __name__ == \"__main__\":` guard (causes spawn-bomb crash on macOS)")
+    if "ProcessPoolExecutor" in text:
+        if '__name__ == "__main__"' not in text and "__name__ == '__main__'" not in text:
+            errors.append(f"{rel}: uses ProcessPoolExecutor without `if __name__ == \"__main__\":` guard (causes spawn-bomb crash on macOS)")
+        if "OMP_NUM_THREADS" not in text and "OPENBLAS_NUM_THREADS" not in text and "threadpool_limits" not in text:
+            warnings.append(f"{rel}: ProcessPoolExecutor without OMP/OPENBLAS thread pin risks N*N local BLAS oversubscription")
+        if "matplotlib" in text and "Agg" not in text:
+            warnings.append(f"{rel}: ProcessPoolExecutor + matplotlib without matplotlib.use('Agg') can crash on macOS/headless workers")
 
     if "cache_key" in text and (".write_bytes(" in text or ".write_text(" in text) and "replace(" not in text:
         warnings.append(f"{rel}: writes cached results without atomic os.replace()/Path.replace() (breaks idempotency on crash)")
@@ -119,11 +124,16 @@ def check_python_file(path, root, errors, warnings):
                     warnings.append(f"{rel}:{node.lineno}: @app.function missing scaledown_window= (idle containers waste USD)")
                 if "gpu" in kw and ".map(" in text and ".spawn(" not in text:
                     warnings.append(f"{rel}:{node.lineno}: GPU function paired with .map(); prefer detached .spawn() + manifest for runs >15m")
+        # Advisory H100 right-sizing check on eval/inference functions
+        if re.search(r"""gpu\s*=\s*["']H100["']""", text) and re.search(r"def\s+(?:eval|infer|benchmark|score)\w*\s*\(", text) and "noqa" not in text:
+            warnings.append(f"{rel}: H100 assigned to eval/infer function; verify GPU util >=50% or switch to L40S/L4 (~47% cheaper at same wall speed)")
 
     if uses_torch:
         has_compile = "torch.compile" in text or "compile_for_cuda" in text
         if has_compile and "TORCHINDUCTOR_FX_GRAPH_CACHE" not in text:
             warnings.append(f"{rel}: uses torch.compile without TORCHINDUCTOR_FX_GRAPH_CACHE=1")
+        if has_compile and re.search(r"\(\s*8\s*,\s*12\s*,\s*16\s*,\s*24", text):
+            warnings.append(f"{rel}: fine CUDA-Graph bucket list (8, 12, 16, 24...) wastes GPU time recompiling; use coarse buckets (16, 32, 48, 64, 96, 128)")
         if "cuda" in text.lower() and "backward(" in text and "expandable_segments" not in text:
             warnings.append(f"{rel}: CUDA training script without PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True")
         # Never point Inductor/Triton tiny-file compile caches at a network FUSE volume (/vol, /mnt, /efs)

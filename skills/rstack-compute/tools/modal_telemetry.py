@@ -7,6 +7,7 @@ fallback) and on the local driver (queries Modal 1.7+ `modal billing report
 
 Usage:
     python3 modal_telemetry.py --billing --for today
+    python3 modal_telemetry.py --watch spawn_manifest.json
     python3 modal_telemetry.py --self-test
 """
 import argparse
@@ -20,6 +21,7 @@ import sys
 import threading
 import time
 from collections import defaultdict
+from pathlib import Path
 
 
 class _NvmlUtilization(ctypes.Structure):
@@ -161,6 +163,30 @@ def fetch_modal_billing(period="today"):
     return parse_billing_json(res.stdout)
 
 
+def watch_manifest(manifest_path, period="today"):
+    """Check Modal app liveness from a spawn manifest JSON and print live billing spend."""
+    data = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    app_id = data.get("app_id") or data.get("app_name") or ""
+    if not app_id:
+        sys.exit(f"ERROR: {manifest_path} missing 'app_id' or 'app_name'")
+    cmd = ["modal", "app", "list"]
+    if not shutil.which("modal"):
+        cmd = ["uv", "run", "--with", "modal", *cmd]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    matches = [ln for ln in res.stdout.splitlines() if app_id in ln]
+    live = any(("ephemeral" in ln or "deployed" in ln) for ln in matches)
+    billing = fetch_modal_billing(period) if res.returncode == 0 else {}
+    app_spend = billing.get(app_id) or next((v for k, v in billing.items() if app_id in k), None)
+    out = {
+        "app_id": app_id,
+        "live": live,
+        "app_list_matches": matches,
+        "billing_today": app_spend,
+    }
+    print(json.dumps(out, indent=2))
+    sys.exit(0 if live else 1)
+
+
 def self_test():
     pt = PhaseTimer()
     with pt.phase("cpu_wait"):
@@ -185,11 +211,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--billing", action="store_true", help="Query live Modal billing report")
     p.add_argument("--for", dest="period", default="today", help="Modal billing period (e.g. today, yesterday, 7d)")
+    p.add_argument("--watch", metavar="MANIFEST", help="Check app liveness and live spend from a spawn manifest JSON")
     p.add_argument("--self-test", action="store_true")
     a = p.parse_args()
 
     if a.self_test:
         self_test()
+        return
+    if a.watch:
+        watch_manifest(a.watch, a.period)
         return
     if a.billing:
         print(json.dumps(fetch_modal_billing(a.period), indent=2))

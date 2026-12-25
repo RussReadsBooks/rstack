@@ -114,5 +114,7 @@ For any job over ten minutes, or whenever running as the background compute orch
 | [tools/state.py](tools/state.py) | Heartbeat, staleness check, and one-line design-thread summary |
 | [tools/ab_bench.py](tools/ab_bench.py) | Interleaved identical-seed A/B benchmarker (`KEEP` / `NOISE` / `REVERT`) |
 | [tools/parity.py](tools/parity.py) | Numerical tolerance and 2-sample Welch z-test parity checker |
+| [tools/audit.py](tools/audit.py) | Tier 3 post-run anomaly and health auditor (completion rate, NaN/Inf, bounds, collapse) |
+| [tools/field_report.py](tools/field_report.py) | Sanitized Field Leaderboard submission generator from `RSTACK-COMPUTE.md` and `state.json` |
 | [examples/README.md](examples/README.md) | Anonymous, clone-ready starter templates for local C, Modal CPU, Modal GPU+canary, and `RSTACK-COMPUTE.md` |
 | [GLOSSARY.md](../../docs/GLOSSARY.md) | Standard terms across the Seven Levels of Engineering Abstraction |

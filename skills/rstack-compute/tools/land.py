@@ -20,9 +20,30 @@ Usage:
 import argparse
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 TOOLS_DIR = Path(__file__).resolve().parent
+
+
+def log_dead_end(msg, reason):
+    """Append a dated entry under `## Reverted dead ends` in RSTACK-COMPUTE.md."""
+    rb = Path("RSTACK-COMPUTE.md")
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    entry = f"- **{stamp}:** {msg} ({reason})\n"
+    if not rb.exists():
+        rb.write_text(f"# RSTACK-COMPUTE\n\n## Reverted dead ends\n{entry}", encoding="utf-8")
+        return
+    text = rb.read_text(encoding="utf-8")
+    marker = "## Reverted dead ends"
+    if marker in text:
+        idx = text.index(marker) + len(marker)
+        nl = text.find("\n", idx)
+        pos = nl + 1 if nl != -1 else len(text)
+        text = text[:pos] + entry + text[pos:]
+    else:
+        text = text.rstrip("\n") + f"\n\n{marker}\n{entry}"
+    rb.write_text(text, encoding="utf-8")
 
 
 def run(cmd, shell=False, check=True):
@@ -56,6 +77,7 @@ def main():
     p.add_argument("--bench-b", default=None, help="Candidate command for interleaved A/B")
     p.add_argument("--reps", type=int, default=3)
     p.add_argument("--skip-preflight", action="store_true")
+    p.add_argument("--auto-revert", action="store_true", help="On A/B NOISE/REVERT, restore tracked edits and log under Reverted dead ends")
     a = p.parse_args()
 
     if not a.skip_preflight:
@@ -76,7 +98,12 @@ def main():
             "--reps", str(a.reps), "--a", a.bench_a, "--b", a.bench_b,
         ], check=False)
         if rc != 0:
-            sys.exit("ABORTED: A/B benchmark did not return KEEP. Revert changes and log under Reverted dead ends.")
+            verdict = "NOISE" if rc == 1 else "REVERT"
+            if a.auto_revert:
+                run(["git", "checkout", "--", "."], check=False)
+                log_dead_end(a.msg, f"ab_bench {verdict}")
+                sys.exit(f"AUTO-REVERTED ({verdict}): restored tracked files and logged in RSTACK-COMPUTE.md.")
+            sys.exit(f"ABORTED ({verdict}): A/B benchmark did not return KEEP. Revert changes and log under Reverted dead ends.")
 
     print("=== All gates passed: committing ===", flush=True)
     run(["git", "add", "-A"])

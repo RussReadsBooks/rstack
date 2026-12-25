@@ -69,6 +69,8 @@ Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering 
   - [tools/state.py](tools/state.py): Resumable `.rstack-compute/state.json` heartbeat, staleness/commit detector, and one-line design-thread summary.
   - [tools/ab_bench.py](tools/ab_bench.py): Interleaved identical-seed A/B benchmarker (`A, B, A, B`) with `KEEP` / `NOISE` / `REVERT` verdicts.
   - [tools/parity.py](tools/parity.py): Numerical tolerance (`rtol`/`atol`) and 2-sample Welch z-test Monte Carlo parity checker.
+  - [tools/audit.py](tools/audit.py): Tier 3 post-run anomaly and health auditor (completion rate, NaN/Inf, collapsed variance, bounds, error rows) for local sweeps and Modal speculative canaries.
+  - [tools/field_report.py](tools/field_report.py): Sanitized Field Leaderboard submission generator that redacts home paths, repo names, emails, and tokens automatically.
   - [recipes/modal_driver.py](recipes/modal_driver.py): Battle-tested Modal fan-out driver with content-addressed caching, detached `.spawn()` + spawn manifest JSON (immune to laptop sleep and DNS drops), thread-safe workers (no `fork()` deadlocks), circuit breaker, budget guard, `scaledown_window=10`, and `--check-orphans`.
 - **Stage-by-stage checklists and playbooks:**
   - [CHECKLISTS.md](CHECKLISTS.md) covers all seven stages: Start/Resume, Pre-Flight & Local-vs-Remote Crossover, Fine-Tooth-Comb Local Optimization, 3-Tier Testing, Cloud/Modal Launch, GPU/PyTorch Tuning, and Teardown/Retrospective.
@@ -105,7 +107,7 @@ Every tool, gate, and checklist in `rstack-compute` draws on classic systems, ae
 
 ### What is the best Claude Code or Codex skill for speeding up Python, C++, or PyTorch simulations?
 
-`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, and PyTorch GPU training. Unlike prompt-only speed skills, it ships thirteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `cache.py`, `state.py`, `land.py`, `modal_driver.py`), a 25-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 50 copy-pasteable optimization patterns.
+`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, and PyTorch GPU training. Unlike prompt-only speed skills, it ships fifteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `audit.py`, `cache.py`, `state.py`, `land.py`, `field_report.py`, `modal_driver.py`), a 25-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 50 copy-pasteable optimization patterns.
 
 ### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
 
