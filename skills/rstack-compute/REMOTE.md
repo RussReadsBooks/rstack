@@ -31,6 +31,9 @@ Always price both honestly before launching.
 ## 3. Environment, data, and thread pinning
 
 - **Build the environment once** with project code mounted as the last layer (`add_local_python_source` / worktree `Path.cwd().resolve()`) so code edits rebuild in seconds.
+- **Pre-bake one shared native math/SAT runtime on worker VMs:** Install compiled libraries (`numpy`, `scipy`, `gmpy2`, `ortools`, `z3-solver`, `g++ -O3`, `gp`) once under `/opt/` so workers never recreate `/tmp` virtualenvs per job or fall back to 600x slower pure-Python loops.
+- **Diff against each job's release commit and prune `/tmp`:** Checkpoint/archive diffs must compare against the job's release rev (not the initial baseline) to avoid committing duplicate integrated files, and worker scripts must prune orphaned `/tmp` job dirs and keep only the latest 2 to 3 release caches.
+- **Track rate limits per account, not globally:** When running across multiple provider accounts or profiles, maintain per-account cooldown maps so a rate limit on one account never idles healthy workers on another.
 - **Deduplicate large uploads:** Upload shared datasets or model checkpoints once to a persistent volume (`Volume.batch_upload`) instead of duplicating megabytes across every RPC spawn payload.
 - **Pin math threads inside the handler:** Set `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `VECLIB_MAXIMUM_THREADS=1` AND call `threadpoolctl.threadpool_limits(1)` inside the container handler. Cloud runtimes often override image env vars at runtime.
 - **Cross-compile check first:** Before shipping C/C++ code from macOS to Linux cloud, run a local `-arch x86_64 -march=x86-64-v3 -Wall -Wextra -Werror` check.

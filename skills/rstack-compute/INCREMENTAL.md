@@ -57,3 +57,9 @@ Done when these three checks pass, on a handful of units:
 In the report, give the cache hits and the cache misses as counts.
 
 In the retrospective, measure the over-invalidation: count the units that were recomputed and came out within the tolerance of the result already cached. For each, find what entered the key and should not have, and take it out.
+
+## 6. Reuse compiled/verified build caches with periodic clean rebuilds
+
+For compiled languages or formal-verification build trees (C++, Rust, Lean, Bazel), never rebuild the entire dependency tree from scratch on every publish or worker launch:
+- Key the verified build cache by the base commit SHA and ship pre-built caches alongside worker releases.
+- Force a full clean rebuild every Nth publish (for example, every 10th) to guarantee zero stale-artifact drift while keeping 90% of builds 5 to 8x faster.

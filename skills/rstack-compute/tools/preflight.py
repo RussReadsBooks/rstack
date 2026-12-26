@@ -211,11 +211,16 @@ def main():
     for py in iter_files(root, {".py"}):
         py_count += 1
         check_python_file(py, root, errors, warnings)
-    for sh in iter_files(root, {".sh", ".mk"}) :
+    for sh in iter_files(root, {".sh", ".mk"}):
         rel = sh.relative_to(root)
-        for lineno, line in enumerate(sh.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+        sh_text = sh.read_text(encoding="utf-8", errors="ignore")
+        for lineno, line in enumerate(sh_text.splitlines(), 1):
             if re.search(r"""(?:^|[\s"'])-f(?:fast-math|finite-math-only)(?:[\s"']|$)""", line):
                 errors.append(f"{rel}:{lineno}: blanket -ffast-math/-ffinite-math-only deletes isnan()/isinf() guards; use -fno-math-errno -fno-trapping-math")
+            if re.search(r"\bln\s+-(?:s|sf|fs)\s+", line) and "noqa" not in line:
+                warnings.append(f"{rel}:{lineno}: `ln -s` without `-n` nests symlinks inside existing directories; use `ln -sfn` (or `rm -rf` first)")
+        if "flock" in sh_text and re.search(r"[^&]&\s*$", sh_text, re.M) and ">&-" not in sh_text and "flock -o" not in sh_text:
+            warnings.append(f"{rel}: uses `flock` with backgrounded `&` child without closing lock FD (`exec 9>&-` or `flock -o`), which can hang rollouts")
 
     for w in warnings:
         print(f"WARN:  {w}")

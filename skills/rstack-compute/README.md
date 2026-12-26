@@ -6,7 +6,7 @@ Unlike prompt-only optimization skills that tell an agent to "make the code fast
 
 ## What it actually did (headline wins)
 
-Every rule, checklist, and script in `rstack-compute` was distilled from roughly twenty-five real engineering runs across four production codebases. Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **50 Success Stories** and the **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
+Every rule, checklist, and script in `rstack-compute` was distilled from roughly twenty-five real engineering runs across four production codebases. Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **56 Success Stories** and the **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
 
 | Workload (anonymized) | Before | After | Speedup & cost | What `rstack-compute` did |
 | --- | --- | --- | --- | --- |

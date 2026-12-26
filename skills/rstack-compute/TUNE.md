@@ -48,3 +48,10 @@ When a bug is found partway through a long run:
 - Shrink chunk size as the queue empties (`remaining_units / (2 * parallelism)`).
 - Retry failed or stalled units on a different worker while containers are still warm.
 - Checkpoint any single unit lasting > 10 minutes every few minutes.
+
+## 7. Fleet queue priority, collector backoff, and utilization telemetry
+
+On multi-VM fleets or long-running worker swarms:
+- **Never let retries invert queue priority:** Fresh critical-path / director tasks must always outrank automated retries (`attempt > 0`), or a burst of transient failures will starve new work.
+- **Back off failing collectors and exclude build caches:** Exponentially back off repeatedly failing collection targets so one stuck worker never doubles controller tick time, and exclude `.lake`/`build`/cache directories when collecting outputs.
+- **Measure units per billing dollar and `% fleet idle time`:** Compare throughput per billing unit across VM sizes (`default` vs. `large` often shows 25 to 55% higher output/dollar on larger RAM VMs due to less lock/memory contention) and track idle blackout windows caused by single-account quota limits.
