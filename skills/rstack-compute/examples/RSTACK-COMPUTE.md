@@ -33,6 +33,7 @@ uv run --with modal python scripts/modal_driver.py --check-orphans
 ## Current numbers (as of YYYY-MM-DD, commit `<sha>`)
 
 - **Unit:** One deterministic simulation (`N` steps, explicit seed).
+- **Landing mode:** `auto-merge` (options: `auto-merge` for solo repos, `branch-only` or `draft-pr` for branch-protected `main` repos).
 - **Local baseline vs. current:** `420 ms` -> `4.1 ms` per unit (`102x`, 16 cores via `guard.py`: `3,900 units/s`, `0.2 GB` RAM).
 - **Cloud best plan:** Modal `8-vCPU` CPU burst (`$0.85 / 1M` units) or `L40S`/`H100` GPU (`--detach` + 2-canary gate).
 - **Cache:** `.cache/compute/` (content-addressed by stage, `CACHE_VERSION`, non-default params, and input file SHA-256).
