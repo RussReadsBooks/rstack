@@ -127,3 +127,29 @@ def chunked_gamma_summary(rng, n_rows, n_cols, keep_idx, shape, chunk_rows=16):
         out[lo:hi] = block[:, keep_idx]
     return out
 ```
+
+---
+
+## Pattern 51: `rolloutMode` fast-clone + LPT-sorted 2D `(task, cand)` flattening
+
+**When to use:** Decision-time tree/rollout planners where `B=1` (live single-episode mode) underutilizes multi-core CPUs, or where rollout clones copy heavy telemetry/UI/observation buffers they never read.
+**Why it wins:** Skipping pure-observation/UI work inside `copyForRolloutFrom()` and flattening all `(taskIdx, candIdx)` pairs into one Longest-Processing-Time-first queue over per-worker L2-hot scratch buffers unlocks 4x-7x speedups even at `B=1` with 100% bit-exact parity.
+
+```cpp
+// Strip non-physics observation/UI/history fields inside rollout clones
+void copyForRolloutFrom(const SimState& src) {
+    rolloutMode = true;
+    copyPhysicsArrays(src);          // positions, velocities, timers, RNG state
+    // Skip: cinema buffers, RL obs tensors, critic caches, histogram vectors
+}
+
+// Flatten (batch, candidates) into 1D work items sorted longest-first (LPT)
+struct WorkItem { int taskIdx; int candIdx; int estCost; };
+std::sort(items.begin(), items.end(),
+          [](const WorkItem& a, const WorkItem& b) { return a.estCost > b.estCost; });
+pool.runParallelN(items.size(), [&](int wi, int workerId) {
+    SimState& scratch = workerScratch[workerId];  // L2-hot per-thread scratch
+    scratch.copyForRolloutFrom(envs[items[wi].taskIdx]);
+    scores[wi] = evaluateCandidate(scratch, items[wi].candIdx);
+});
+```

@@ -20,7 +20,7 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 - [ ] `[GATE]` Measure 1 unit locally and price local vs. cloud with `python3 <skill>/tools/price.py --units N --unit-s S ...`.
 - [ ] `[GATE]` Obey the local-vs-cloud crossover: keep `<= 8` coarse serial tasks or `< 40` short units local at `$0` unless split finer.
 - [ ] `[GATE]` Run `python3 <skill>/tools/preflight.py` (verifies clean `pyproject.toml`, no hardcoded home paths, no Modal `fork()`, thread pinning, timeouts, and runbook/state validity).
-- [ ] `[OPT]` Check whether an established open-source package (BLAS/LAPACK, SciPy, CuPy, Optuna, pymoo) replaces hand-written math.
+- [ ] `[GATE]` **Library & submodel hunt before custom code:** Search for an established compiled/Rust/C++ library (BLAS/LAPACK, `gmpy2`, `python-flint`, `PARI/GP`, `scipy.sparse`, `ortools`, `z3-solver`, `rustworkx`, `CuPy`, `Optuna`, `pymoo`) or a cheap specialized domain submodel before hand-writing any solver or search loop; pre-bake it into a shared `/opt/` runtime so workers never fall back to pure Python.
 - [ ] `[GATE]` Check fixed-seed reports: if an optimization alters a specific fixed-seed draw cited in a committed report, stop and flag it before changing the RNG stream.
 
 ## Stage 2: Fine-tooth-comb local optimization

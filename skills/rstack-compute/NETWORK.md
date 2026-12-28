@@ -52,6 +52,7 @@ When the data starts on this machine and the measured upload is slow, send fewer
 - **Compress what compresses.** Compress text, CSV and raw arrays with `zstd`, using several threads. Leave already-compressed formats alone, such as NetCDF-4, HDF5 with compression, Parquet, PNG and video.
 - **Send the first tasks' data first,** so workers can start before the upload ends.
 - **Use parallel transfer tools:** `s5cmd` or `aws s3 cp` with more concurrent requests for S3, `rclone --transfers 16` for most storage, and `vol.batch_upload()` for a Modal Volume.
+- **Multiplex repeated SSH/git ops & inline tiny deltas:** Enable SSH `ControlMaster` multiplexing (`2.85x` faster repeated git/SSH ops) and inline tiny deltas (`<= 48 KB`, e.g., base64 over an existing exec call) instead of paying a 1–2 s separate file-upload round trip.
 
 Done when the plan uses the fastest of these that the numbers support.
 

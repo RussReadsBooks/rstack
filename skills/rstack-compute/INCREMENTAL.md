@@ -61,5 +61,6 @@ In the retrospective, measure the over-invalidation: count the units that were r
 ## 6. Reuse compiled/verified build caches with periodic clean rebuilds
 
 For compiled languages or formal-verification build trees (C++, Rust, Lean, Bazel), never rebuild the entire dependency tree from scratch on every publish or worker launch:
-- Key the verified build cache by the base commit SHA and ship pre-built caches alongside worker releases.
-- Force a full clean rebuild every Nth publish (for example, every 10th) to guarantee zero stale-artifact drift while keeping 90% of builds 5 to 8x faster.
+- Key the verified build cache by the base commit SHA, sync build traces once on the verifier, and ship prebuilt deltas to workers seeded via same-filesystem hardlink `cp -al` (33x faster than byte-copy).
+- Bypass slow build-tool graph scans on incremental hot paths by invoking the compiler directly in topological parallel waves, while forcing a full clean rebuild every Nth publish with a minimum age floor (for example, `CLEAN_INTERVAL=100` and 2 hours) to cut clean-build downtime from ~38% to ~11% with zero stale-artifact drift.
+- Cache per-file canonical fingerprints by `(rel_path, size, mtime_ns)` (10x faster scans) and deduplicate checkpoint archives against `git ls-tree -r <rev>` blob SHA-1s (~99% smaller/faster commits).

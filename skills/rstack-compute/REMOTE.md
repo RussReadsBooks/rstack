@@ -66,3 +66,15 @@ Set all five before launch:
 5. **Resource tags:** tag every app/instance with the project and run ID.
 
 **Mandatory teardown check:** After every run (and after any abort), verify zero active project containers or instances remain (`uv run --with modal modal app list` or `aws ec2 describe-instances`) and record `0 active` in `RSTACK-COMPUTE.md`.
+
+## 7. Endurance / Swarm mode & two-step remote Compute Optimizer
+
+For multi-day autonomous agent fleets and continuous verification pipelines, optimize **verified yield per quota window and per billing dollar**, not just single-job wall time:
+
+- **Right-size `(model, effort, task_kind)` with live benchmarks:** Measure verified pass/survival rate and median wall time per `(model, effort)` cell. Route mechanical tasks to fast/cheap tiers and reserve frontier models for deep work. Inject automatic calibration probes for any under-sampled cell (`< 15` audits) so feedback lag drops from 12 hours to `< 10` minutes.
+- **Pull in specialized submodels:** Offload inner-loop domain queries (tactic search, scoring, code classification) to a cheap serverless open-weight submodel (e.g., an 8B model on L40S with Volume-cached weights at `< $0.01`/call and scale-to-zero) or a distilled `< 1M`-param C++20/NEON leaf network (`< 0.1 ms`) instead of burning frontier tokens.
+- **Pre-bake shared libraries & use `cp -al` / `tar --exclude`:** Stage one `/opt/` native math/SAT runtime and shared toolchain/dependency cache per VM; seed worker workspaces with same-filesystem hardlink `cp -al` (33x faster than byte-copy, zero extra disk) and `tar --exclude` (55x faster than `cp -R && rm -rf`).
+- **Avoid `systemd` `Type=oneshot` background kills & park idle quota-locked VMs:** Default `KillMode=control-group` kills backgrounded rollouts the moment a oneshot service exits; dispatch rollouts from a persistent daemon or set `KillMode=process`. Park idle VMs during long weekly quota lockouts (keeping 1 canary VM live) to cut cloud burn ~50%.
+- **Two-step credential-isolated remote Compute Optimizer:** To run `rstack-compute` unattended on a remote server (e.g., every 4 hours):
+  1. **Untrusted optimizer worker (zero git push or deploy keys):** Receives only a redacted `profile.md` (live queue/timing/error telemetry + recent runs) and a source tarball. Outputs only `summary.json` and `patch.diff` (or `noop`).
+  2. **Trusted controller gate:** Before launching, runs a **self-healing baseline check** in a clean sandbox (if unmodified tests fail, injects `"FIX THIS FIRST"` into `profile.md`). On completion, validates every touched path against a strict allowlist (forbidding self-modification of control/optimizer files), scans for secrets, applies `patch.diff` in a clean temporary clone, runs the full test suite, commits via a private `GIT_INDEX_FILE`, and restarts only affected services.
