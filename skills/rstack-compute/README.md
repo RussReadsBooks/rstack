@@ -16,6 +16,28 @@ Every rule, checklist, and script in `rstack-compute` was distilled from real en
 | **Optical ray tracing & retrieval suites** | 1 core, serial loops (~9 months est.) | 18-core C99 locally; 50 L40S GPUs in cloud | **189x** local; **~50,000x** effective sample rate (finished in an afternoon) | Compiled C99 local engine + warm-image Modal fan-out; caught a scale-only `fork()` heartbeat deadlock at 2,400 containers and added a stall watchdog for silently dropped cloud inputs. |
 | **Fluid-valve ODE sweeps & MC tolerance** | `27.9 s` tune; `38 min` local MC | `3.53 s` tune; `7.0 min` Modal MC | **7.89x** single-core; **2.18x-5.48x** cloud (`$0.13-$0.53`/stage) | Built a zero-edit reversible runtime patch (`install()`/`uninstall()`) to preserve upstream fingerprints; proved local Apple Silicon beats Modal (`0.65x`) when `<= 8` coarse serial tasks cannot fan out. |
 
+## How to invoke `rstack-compute` (3 ways, from best to simplest)
+
+When you install the `rstack` plugin and run `"set up rstack"`, `setup-rstack` writes the `rstack-compute` standing rule straight into your global agent file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, or Cursor Rules). From there, it works in three tiers depending on what your AI harness supports:
+
+1. **Tier 1 (Ideal: Automatic background orchestrator via `AGENTS.md` / `CLAUDE.md`):**
+   - Every design thread runs `tools/state.py check` automatically on session start, on resume after a break, and whenever new commits land.
+   - Whenever `state.py check` returns exit `10` (none active, stale heartbeat, new commits since `last_audited_commit`, or queued targets), your design thread spawns a **Level 4 Compute Orchestrator** in an isolated git worktree and background thread/subagent (for example, `t3_thread_launch` in T3 Code or a background worktree subagent in Claude Code/Codex).
+   - For multi-day fleets (**Endurance / Swarm Mode**), you can also trigger it on a recurring schedule (e.g., hourly local supervisor or a 4-hour remote cron/systemd timer using the two-step isolated pattern in [REMOTE.md](REMOTE.md) §7).
+   - Your main design thread stays quiet and prints only a one-line status from `tools/state.py summary`.
+
+2. **Tier 2 (Secondary: Dedicated compute thread or manual trigger):**
+   - If your host agent cannot spawn background threads/subagents (or if you skipped the standing rule during `setup-rstack`), open a second terminal/tab in the same repo and tell it: `"Run rstack-compute on this repo"` (or let the design thread print the one-line reminder to open one).
+   - It creates its own isolated git worktree (`rstack-compute/<job>`), reads `RSTACK-COMPUTE.md`, runs the exact same loop, and auto-lands verified wins (or leaves a branch/draft PR if `Landing mode` is `branch-only` or `draft-pr`).
+
+3. **Tier 3 (Tertiary: On-demand one-off or small-job fast path):**
+   - Say `"speed up this script"` or `"run rstack-compute"` inside any single thread. For jobs under ~10 minutes, it uses the Small-Job Fast Path (`guard.py` + `ProcessPoolExecutor`) without spinning up a separate worktree or cloud fleet.
+
+### Two operating modes: Sprint vs. Endurance (Swarm)
+
+- **Sprint Mode (finite problems):** Minimize total cost (`wall_hours * value_of_time + spend`) on a bounded job: parameter sweeps, Monte Carlo runs, ODE/Jacobian solvers, C++20/CUDA kernels, PyTorch training, or Modal bursts.
+- **Endurance / Swarm Mode (continuous fleets):** Maximize verified output per quota window and per billing dollar over days or weeks: live `(model, effort)` benchmarking and calibration probes, specialized submodels wrapped in 1-line CLIs, pre-baked shared `/opt/` libraries, context-token hygiene (`-91%` handoff trimming), and unattended two-step isolated remote optimization.
+
 ## How it works: quiet in the design thread, relentless in the background
 
 `rstack-compute` separates engineering work into the **Seven Levels of Engineering Abstraction** (see [docs/GLOSSARY.md](../../docs/GLOSSARY.md)):

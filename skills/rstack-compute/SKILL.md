@@ -40,6 +40,12 @@ You are the **Level 4 compute orchestrator**. Your job is twofold:
 - **Zero clutter in the design thread:** Never dump profiling tables, diffs, or logs into the design thread. Record details in `RSTACK-COMPUTE.md` and `.rstack-compute/state.json`. The design thread prints only a one-line status ("good vibes") from `python3 <skill>/tools/state.py summary`, such as:
   `Compute optimizer active in background (last win: 2.3x faster solver step, 129/129 tests passing).`
 
+## Invocation modes (Tier 1 / Tier 2 / Tier 3)
+
+1. **Tier 1 (Ideal, automatic via `setup-rstack` standing rule in `CLAUDE.md` / `AGENTS.md` / `GEMINI.md`):** On session start, resume, or new commits, run `tools/state.py check`. On exit `10`, spawn a Level 4 orchestrator in an isolated git worktree and background thread/subagent (or run on a recurring hourly/4-hour schedule for Endurance / Swarm Mode). Print only `tools/state.py summary` in the design thread.
+2. **Tier 2 (Secondary, dedicated compute thread):** In harnesses that cannot spawn background threads (or when the standing rule is off), the design thread prints a one-line prompt inviting the user to open a second thread with `"run rstack-compute"`, which then works in its own `rstack-compute/<job>` worktree.
+3. **Tier 3 (Tertiary, inline / on-demand):** When invoked directly inside a single thread for a quick task (< 10 min), run the Small-Job Fast Path below without creating a separate worktree.
+
 ## Auto-start, auto-restart, and resumability
 
 This orchestrator is designed to run unprompted and survive weeks between sessions:
