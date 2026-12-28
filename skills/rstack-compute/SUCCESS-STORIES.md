@@ -14,7 +14,7 @@ Ran `rstack-compute` on your own workload, ported legacy Fortran/Python/MATLAB t
 
 ## Success Stories (Russell Newman)
 
-These 70 measured before-and-after wins are Russell Newman's own runs that built `rstack-compute` 1.0, anonymized to remove project names, dates, file paths, and private data. Together they show what happens when an autonomous Level 4 compute orchestrator works down the fine-tooth-comb ladder behind three-tier parity gates.
+These 71 measured before-and-after wins are Russell Newman's own runs that built `rstack-compute` 1.0, anonymized to remove project names, dates, file paths, and private data. Together they show what happens when an autonomous Level 4 compute orchestrator works down the fine-tooth-comb ladder behind three-tier parity gates.
 
 ## Headline numbers at a glance
 
@@ -147,3 +147,4 @@ Half the value of `rstack-compute` is what it refuses to ship or stops before bu
 | 68 | **Zero-GIL C++20/NEON leaf value-net export + PyTorch prefix token trimming** | PyTorch single-leaf `B=1` `0.540 ms`; padded `B=64` batch `8.94 ms` | Pure C++20/NEON forward (`80.8 us`, `err 2e-7`) + trim sequence tokens to `T_valid` (`1.90 ms`, `err 6e-8`) | **6.7x single-leaf** (`80.8 us`), **4.7x batch PyTorch** | Eliminated Python GIL and padding waste for search-loop neural evaluators. |
 | 69 | **Multi-stage RAM prewarm cache + skipping unused CPU critic** | UI stage switch `21.6 s` cold miss; unused 8.2M-param critic ran on CPU every 2 steps | Prewarmed 2 hot battles per stage in RAM + skipped unused critic + unlocked 16 threads | **`< 50 ms` UI switch** (`430x+`), **2x faster cold gen** (`21.6 s -> 10.9 s`) | Turned multi-second UI waits into instant RAM hits. |
 | 70 | **Verified dead-end catch: Successive Halving on heuristic leaves** | Proposed coarse `16-24 s` heuristic pruning to speed up rollout planning | Tested via interleaved A/B + Tier 2 exam: K/D collapsed `32.0 -> 5.3` and wall time regressed (`66.2 s` vs `51.4 s`) | **Prevented silent accuracy & speed regression** | Kept opt-in disabled by default instead of shipping a flawed heuristic shortcut. |
+| 71 | **Swarm handoff-state trimming & dead-end node archiving** | Director `handoff.json` bloated to `450 KB` (`15,769` lines, 240 jobs + full queue); dependency graph hit 80/80 node cap | Trimmed handoff to rolling 60-job window + compact queued entries (`38 KB`) and archived 25 old `DEAD_END` nodes (`80 -> 55`) | **`-91%` orchestrator context tokens** (`450 KB -> 38 KB`), 25 graph slots freed | Prevented silent multi-month context pollution and token-quota burn in long-running swarms. |
