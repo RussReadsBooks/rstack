@@ -29,10 +29,10 @@ SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".cache", "
 SMELLS = [
     ("trig_in_python", re.compile(r"\bmath\.(?:sin|cos|atan2|acos|asin|tan)\("), "Pattern 1 (01-math-and-algorithms.md): replace hot trig with dot/cross products or cosine-space checks"),
     ("ode_solve_ivp", re.compile(r"\bsolve_ivp\("), "Pattern 3 (01-math-and-algorithms.md): add analytical steady-state fast path with ODE fallback"),
-    ("dense_cholesky_or_inv", re.compile(r"\b(?:np\.linalg\.inv|scipy\.linalg\.inv|cho_factor)\("), "Pattern 4 (01-math-and-algorithms.md): check Rodgers dual Cholesky or Pattern 40 (scipy.sparse)"),
+    ("dense_cholesky_or_inv", re.compile(r"\b(?:np\.linalg\.inv|scipy\.linalg\.inv|cho_factor)\("), "Pattern 4 (01-math-and-algorithms.md): check Rodgers dual Cholesky or scipy.sparse"),
     ("python_gru_cell", re.compile(r"\b(?:GRUCell|LSTMCell)\("), "Pattern 20 (04-pytorch-and-gpu.md): replace Python RNN cell loop with fused cuDNN torch._VF.gru"),
     ("numpy_einsum", re.compile(r"\bnp\.einsum\("), "Pattern 9 (02-memory-and-layout.md) / Pattern 16: check zero-copy slices or BLAS dgemm/dsyrk"),
-    ("csv_in_loop", re.compile(r"\b(?:csv\.reader|pd\.read_csv|np\.loadtxt)\("), "Pattern 45 (08-io-memory-and-testing.md): replace large CSV loads with Parquet/zstd or binary .npz"),
+    ("csv_in_loop", re.compile(r"\b(?:csv\.reader|pd\.read_csv|np\.loadtxt)\("), "Replace large CSV/text loads with Parquet/zstd, binary .npz, or np.memmap"),
     ("torch_compile", re.compile(r"\btorch\.compile\("), "Pattern 19 & 24 (04-pytorch-and-gpu.md): enforce coarse CUDA-Graph buckets, 0 graph breaks, and /tmp NVMe cache"),
     ("modal_app", re.compile(r"\bmodal\.App\("), "Pattern 25-28 (05-cloud-and-verification.md): verify detached .spawn(), no fork(), scaledown_window=10, and 60s GPU liveness"),
 ]

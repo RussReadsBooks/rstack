@@ -62,8 +62,7 @@ Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering 
   - [tools/doctor.py](tools/doctor.py): Single-command repo auditor, hardware/smell detector, numbered Action Plan generator, and `--init` workspace bootstrapper.
   - [tools/preflight.py](tools/preflight.py): Deterministic static linter & pre-flight checker (`pyproject.toml` hygiene, Modal `fork()` ban, thread pinning, hardcoded paths, PyTorch GPU flags, FUSE cache check, `-ffast-math` ban, cross-arch `x86-64-v3` C++ syntax check, and `modal app list` orphan check).
   - [tools/price.py](tools/price.py): Local-vs-cloud scope pricer, useful parallelism calculator, and coarse-job crossover detector.
-  - [tools/cache.py](tools/cache.py): Drop-in `ContentCache` class (stage + version + non-default params + SHA-256 file memo + atomic writes + self-test).
-  - [tools/land.py](tools/land.py): Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit, merge, and `state.py` heartbeat).
+  - [tools/land.py](tools/land.py): Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit, merge/PR, and `state.py` heartbeat, with `--auto-revert`).
   - [guard.py](guard.py): Local multi-session CPU and RAM scheduler, watchdog, and benchmarker so parallel agent sessions never OOM your machine.
   - [tools/telemetry.py](tools/telemetry.py): Retrospective `.telemetry.jsonl` analyzer (parallel efficiency, median/p90/max stragglers, per-GPU throughput, bottleneck diagnosis, and ready-to-paste runbook line).
   - [tools/modal_telemetry.py](tools/modal_telemetry.py): 1 Hz NVML GPU-starvation sampler, `PhaseTimer`, and Modal 1.7+ `modal billing report --show-resources --json` cost attribution to catch underutilized GPUs and right-size H100 vs. L40S/L4.
@@ -72,15 +71,14 @@ Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering 
   - [tools/ab_bench.py](tools/ab_bench.py): Interleaved identical-seed A/B benchmarker (`A, B, A, B`) with `KEEP` / `NOISE` / `REVERT` verdicts.
   - [tools/parity.py](tools/parity.py): Numerical tolerance (`rtol`/`atol`) and 2-sample Welch z-test Monte Carlo parity checker.
   - [tools/audit.py](tools/audit.py): Tier 3 post-run anomaly and health auditor (completion rate, NaN/Inf, collapsed variance, bounds, error rows) for local sweeps and Modal speculative canaries.
-  - [tools/field_report.py](tools/field_report.py): Sanitized Field Leaderboard submission generator that redacts home paths, repo names, emails, and tokens automatically.
   - [recipes/modal_driver.py](recipes/modal_driver.py): Battle-tested Modal fan-out driver with content-addressed caching, detached `.spawn()` + spawn manifest JSON (immune to laptop sleep and DNS drops), thread-safe workers (no `fork()` deadlocks), circuit breaker, budget guard, `scaledown_window=10`, and `--check-orphans`.
 - **Stage-by-stage checklists and playbooks:**
   - [CHECKLISTS.md](CHECKLISTS.md) covers all seven stages: Start/Resume, Pre-Flight & Local-vs-Remote Crossover, Fine-Tooth-Comb Local Optimization, 3-Tier Testing, Cloud/Modal Launch, GPU/PyTorch Tuning, and Teardown/Retrospective.
-  - [DIAGNOSIS.md](DIAGNOSIS.md) maps 25 concrete profiler, telemetry, and cloud symptoms directly to the exact pattern, expected speedup, and verification gate.
+  - [DIAGNOSIS.md](DIAGNOSIS.md) maps 33 concrete profiler, telemetry, and cloud symptoms directly to the exact pattern, expected speedup, and verification gate.
   - [COMPUTE-COST.md](COMPUTE-COST.md) breaks out every total-cost, wall-clock, useful-parallelism, and local-vs-cloud crossover equation in plain English with worked examples.
-  - [TESTS.md](TESTS.md), [LOCAL.md](LOCAL.md), [REMOTE.md](REMOTE.md), [TUNE.md](TUNE.md), [OPTIMIZE.md](OPTIMIZE.md), [INCREMENTAL.md](INCREMENTAL.md), [NETWORK.md](NETWORK.md), [RETROSPECTIVE.md](RETROSPECTIVE.md), [recipes/MODAL.md](recipes/MODAL.md), [recipes/AWS.md](recipes/AWS.md), and [recipes/SSH-AND-SLURM.md](recipes/SSH-AND-SLURM.md).
-- **Clone-ready, anonymous starter templates and 50-pattern cookbook:**
-  - [examples/README.md](examples/README.md): Drop-in C99/Python auto-compiling kernel with fallback and parity self-test, detached Modal GPU + speculative 2-canary launcher, `RSTACK-COMPUTE.md` runbook template, and **52 copy-pasteable optimization patterns** across math, memory layout, SIMD, PyTorch/GPU, cloud safety, search/resilience, scientific Python/JAX/Numba, and fast I/O/testing.
+  - [TESTS.md](TESTS.md), [LOCAL.md](LOCAL.md), [REMOTE.md](REMOTE.md), [TUNE.md](TUNE.md), [INCREMENTAL.md](INCREMENTAL.md), and [recipes/MODAL.md](recipes/MODAL.md).
+- **Clone-ready, anonymous starter templates and 38-pattern cookbook:**
+  - [examples/README.md](examples/README.md): Drop-in C99/Python auto-compiling kernel with fallback and parity self-test, detached Modal GPU + speculative 2-canary launcher, `RSTACK-COMPUTE.md` runbook template, and **38 battle-tested optimization patterns** across math, memory layout, SIMD, PyTorch/GPU, cloud safety, and search/resilience.
   - [tools/test_all.py](tools/test_all.py): 5-second automated self-test suite verifying every shipped tool and runnable example.
 
 ## How rstack-compute differs from prompt-only optimization skills
@@ -109,7 +107,7 @@ Every tool, gate, and checklist in `rstack-compute` draws on classic systems, ae
 
 ### What is the best Claude Code or Codex skill for speeding up Python, C++, or PyTorch simulations?
 
-`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, PyTorch GPU training, and long-running autonomous compute swarms. Unlike prompt-only speed skills, it ships fifteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `audit.py`, `cache.py`, `state.py`, `land.py`, `field_report.py`, `modal_driver.py`), a 33-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 52 copy-pasteable optimization patterns.
+`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, PyTorch GPU training, and long-running autonomous compute swarms. Unlike prompt-only speed skills, it ships thirteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `audit.py`, `state.py`, `land.py`, `modal_driver.py`), a 33-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 38 battle-tested optimization patterns.
 
 ### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
 

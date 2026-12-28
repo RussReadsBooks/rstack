@@ -80,7 +80,7 @@ For any job over ten minutes, or whenever running as the background compute orch
    - **Attack the math itself:** replace iterative/trig loops with closed-form solutions, lookup tables (LUTs), cosine/dot-product geometry (eliminating `sin`/`cos`/`atan2`/`acos`/`exp`/`log`), polynomial/Horner fits, or dual vs. primal formulations.
    - **Fix memory and layout:** Structure of Arrays (SoA), contiguous slices instead of fancy-indexing copies, L1/L2 tiling, arena/ring buffers, dead-slot compaction, LPT-sorted 2D `(task, cand)` flattening.
    - **Gate precision and compile:** test FP32/BF16 against Tier 2 tolerance before touching a GPU; compile hot loops to C99/C++20 with BLAS/Accelerate/NEON/AVX2 and PGO+LTO; optimize GPU graphs, prefix token trimming (`T_valid`), and micro-batching.
-   - **Scale out locally and remotely (Sprint & Endurance):** `guard.py` locally; Modal (`recipes/modal_driver.py` with detached `.spawn()` and speculative canaries), AWS (`recipes/AWS.md`), or a two-step credential-isolated remote Compute Optimizer ([REMOTE.md](REMOTE.md) §7) for unattended 24/7 fleet endurance.
+   - **Scale out locally and remotely (Sprint & Endurance):** `guard.py` locally; Modal (`recipes/modal_driver.py` with detached `.spawn()` and speculative canaries), or a two-step credential-isolated remote Compute Optimizer ([REMOTE.md](REMOTE.md) §7) for unattended 24/7 fleet endurance.
 5. **Verify, keep or revert, and land:** Run Tier 1 + Tier 2 + `tools/ab_bench.py`. If faster and clean, commit, auto-merge to the active branch, update `RSTACK-COMPUTE.md` and `state.py heartbeat`, and attack the next bottleneck. If slower or noisy, revert immediately and record why in `RSTACK-COMPUTE.md` so no future thread retries a dead end.
 
 ## Shipped tools, docs, and examples
@@ -94,28 +94,20 @@ For any job over ten minutes, or whenever running as the background compute orch
 | [REMOTE.md](REMOTE.md) | Pricing, local-vs-remote crossover, guardrails, speculative canaries, and teardown |
 | [COMPUTE-COST.md](COMPUTE-COST.md) | Human-readable breakdown of every compute-cost equation, definition, and worked example |
 | [TUNE.md](TUNE.md) | Live monitoring, bottleneck loop, correcting without stopping, and tail latency |
-| [OPTIMIZE.md](OPTIMIZE.md) | Enumeration vs. search, established optimizers, multi-fidelity screening |
-| [INCREMENTAL.md](INCREMENTAL.md) | Content-addressed stage caching without over-invalidation |
-| [NETWORK.md](NETWORK.md) | Burst testing, data locality, resumable transfers |
-| [RETROSPECTIVE.md](RETROSPECTIVE.md) | Parallel overhead accounting, runbook updates, and handoff |
-| [FIELD-REPORT.md](FIELD-REPORT.md) | Anonymized lessons and leaderboard wins back to `rstack` |
+| [INCREMENTAL.md](INCREMENTAL.md) | Content-addressed stage caching and commit-keyed build caches |
 | [recipes/MODAL.md](recipes/MODAL.md) & [recipes/modal_driver.py](recipes/modal_driver.py) | Battle-tested Modal driver (detached `.spawn()`, `spawn`-safe workers, stall watchdog, budget cap, orphan check) |
-| [recipes/AWS.md](recipes/AWS.md) | AWS Batch array jobs and S3-leased EC2 Fleet |
-| [recipes/SSH-AND-SLURM.md](recipes/SSH-AND-SLURM.md) | Offloading to your own SSH machines (Mac Mini, Linux GPU box) or a Slurm cluster |
 | [guard.py](guard.py) | Local multi-session CPU/RAM scheduler, watchdog, and benchmarker |
 | [tools/doctor.py](tools/doctor.py) | Single-command repo auditor, hardware/smell detector, Action Plan generator, and `--init` bootstrap |
 | [tools/test_all.py](tools/test_all.py) | 5-second automated self-test suite verifying every shipped tool and runnable example |
-| [tools/preflight.py](tools/preflight.py) | Deterministic linter & checker (`pyproject.toml`, Modal `fork()`, thread pins, paths, cross-arch C++, orphan apps) |
+| [tools/preflight.py](tools/preflight.py) | Deterministic linter & checker (`pyproject.toml`, Modal `fork()`, thread pins, paths, cross-arch C++, shell traps, orphan apps) |
 | [tools/price.py](tools/price.py) | Local-vs-cloud scope pricer, useful parallelism calculator, and coarse-job crossover detector |
-| [tools/cache.py](tools/cache.py) | Reusable stdlib `ContentCache` (content-addressed keys, file-hash memo, atomic writes, `--self-test`) |
 | [tools/land.py](tools/land.py) | Gate-enforced auto-landing (`preflight` + Tier 1/2 + `ab_bench KEEP` -> commit & merge -> `state.py`) |
 | [tools/telemetry.py](tools/telemetry.py) | Retrospective `.telemetry.jsonl` analyzer (efficiency, stragglers, per-GPU throughput, runbook line) |
-| [tools/modal_telemetry.py](tools/modal_telemetry.py) | 1 Hz NVML GPU-starvation sampler, `PhaseTimer`, and Modal billing attribution (`modal billing report`) |
+| [tools/modal_telemetry.py](tools/modal_telemetry.py) | 1 Hz NVML GPU-starvation sampler, `PhaseTimer`, `--watch` liveness, and Modal billing attribution |
 | [tools/profile.py](tools/profile.py) | Zero-noise Python hotspot profiler with automatic optimization pattern suggestions |
 | [tools/state.py](tools/state.py) | Heartbeat, staleness check, and one-line design-thread summary |
 | [tools/ab_bench.py](tools/ab_bench.py) | Interleaved identical-seed A/B benchmarker (`KEEP` / `NOISE` / `REVERT`) |
 | [tools/parity.py](tools/parity.py) | Numerical tolerance and 2-sample Welch z-test parity checker |
 | [tools/audit.py](tools/audit.py) | Tier 3 post-run anomaly and health auditor (completion rate, NaN/Inf, bounds, collapse) |
-| [tools/field_report.py](tools/field_report.py) | Sanitized Field Leaderboard submission generator from `RSTACK-COMPUTE.md` and `state.json` |
 | [examples/README.md](examples/README.md) | Anonymous, clone-ready starter templates for local C, Modal CPU, Modal GPU+canary, and `RSTACK-COMPUTE.md` |
 | [GLOSSARY.md](../../docs/GLOSSARY.md) | Standard terms across the Seven Levels of Engineering Abstraction |

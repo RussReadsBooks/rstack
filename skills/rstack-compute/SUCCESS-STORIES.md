@@ -2,9 +2,9 @@
 
 ## Field Leaderboard (user-submitted wins)
 
-Ran `rstack-compute` on your own workload, ported legacy Fortran/Python/MATLAB to a GPU, or uncovered a cloud or compiler trap that belongs in `tools/preflight.py` or the 30-pattern cookbook?
+Ran `rstack-compute` on your own workload, ported legacy Fortran/Python/MATLAB to a GPU, or uncovered a cloud or compiler trap that belongs in `tools/preflight.py` or the pattern cookbook?
 
-**[Submit your sanitized win, runbook, or pattern ->](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)** (or let your agent draft and submit a [field report](FIELD-REPORT.md) after you review it). Verified measured wins get credited here by GitHub handle!
+**[Submit your sanitized win, runbook, or pattern ->](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)**. Verified measured wins get credited here by GitHub handle!
 
 | Contributor | Workload | Before | After | Measured gain & spend | What `rstack-compute` did |
 | --- | --- | --- | --- | --- | --- |

@@ -44,7 +44,7 @@ Before fanning out across every core on a memory-limited laptop (such as an 8 GB
 - **Memory-limited (`cores * peak_rss > 0.8 * total_ram`):** Spawning one Python process per core causes swap thrashing and makes the job *slower*. Instead:
   1. Pass the measured `--task-gb` to `guard.py run` so parallelism caps automatically at available RAM.
   2. Prefer `ThreadPoolExecutor` over GIL-releasing C/NumPy/BLAS kernels (**1x RAM** instead of `N x` process RAM).
-  3. Share read-only lookup tables across processes with `np.load(..., mmap_mode="r")` (Pattern 44), stream row chunks instead of full arrays (Pattern 12), and test `float32`/`int32` via Tier 2 parity (halves RAM immediately).
+  3. Share read-only lookup tables across processes with `np.load(..., mmap_mode="r")`, stream row chunks instead of full arrays (Pattern 12), and test `float32`/`int32` via Tier 2 parity (halves RAM immediately).
 - **Thermal behavior (speculative, never a standalone test):** Never pause the critical path to run a dedicated thermal test; the machine may already be warm when a real job arrives. Start real work speculatively right away, observe throughput drift live through telemetry and heartbeats, and adjust concurrency on the fly if sustained throughput sags. Use interleaved `tools/ab_bench.py` for code A/B comparisons so whatever thermal state the machine is in affects both sides equally.
 - **When local is squeezed dry and still slow (`> 30 min`):** Run `tools/price.py` and show the user the exact time-vs-money trade in one line (e.g., *"1 hour locally at $0, or ~4 minutes in a cloud burst for ~$2. Want to burst?"*).
 

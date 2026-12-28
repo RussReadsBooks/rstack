@@ -1,7 +1,7 @@
 {
 	"name": "rstack",
 	"displayName": "rstack",
-	"version": "0.5.0",
+	"version": "0.6.0",
 	"description": "Agent skills that make your agent write like a person, ask questions you answer in one reply, draw publication-quality Tufte figures (deslop-figures), and run an autonomous local-and-cloud compute orchestrator behind three-tier parity gates (rstack-compute).",
 	"author": {
 		"name": "Russell Newman"
@@ -31,6 +31,13 @@
 		"ashby-diagrams",
 		"trade-space",
 		"charts",
+		"deslop-figures",
+		"slop-figures",
+		"chart-crimes",
+		"chartjunk",
+		"anti-tufte",
+		"darrell-huff",
+		"3d-pie-chart",
 		"figures",
 		"writing",
 		"editing",

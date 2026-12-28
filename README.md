@@ -15,6 +15,7 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 | Skill | Say | What it does |
 | --- | --- | --- |
 | [deslop-figures](skills/deslop-figures/SKILL.md) | (automatic for any figure) | The first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`) for plots, tables, and diagrams a reader understands in one second. [Gallery](gallery/README.md), [Influences](skills/deslop-figures/influences.md) |
+| [slop-figures](skills/slop-figures/SKILL.md) | `/slop-figures` (manual only) | Anti-Tufte and anti-Few chart-crime skill that turns ordinary matplotlib plots, tables, and diagrams into unreadable chartjunk, with a Python module (`slopfig`) that enforces the clutter and an inverted render checker (`sf.check`). [Gallery](skills/slop-figures/examples/README.md), [Influences](skills/slop-figures/influences.md) |
 | [deslop-writing](skills/deslop-writing/SKILL.md) | "deslop this" | Cuts the habits that mark text as AI-written: em dashes, filler, inflated words, and vague claims. |
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
@@ -112,9 +113,11 @@ Install the rstack agent skills from https://github.com/RussReadsBooks/rstack us
 
 </details>
 
-**Requirements:** `deslop-figures` needs Python 3 and matplotlib. `setup-rstack` needs Python 3, or it makes the same edit by hand.
+**Requirements:** `deslop-figures` and `slop-figures` need Python 3 and matplotlib. `setup-rstack` needs Python 3, or it makes the same edit by hand.
 
 ## Gallery
+
+https://github.com/user-attachments/assets/1d670a4d-5224-4b33-8317-5c3547eb2025
 
 More figures as an AI agent first drew them, then redrawn with `deslop-figures` so a reader understands the subject in one second and draws a sound conclusion in the next. Every figure uses the bundled IBM Plex Sans fonts, the drop-in `deslopfig` matplotlib library, and the automated `fs.check` render checker. The rules follow Edward Tufte's data-ink principles, dot plots over bar charts, and direct labeling.
 
@@ -142,6 +145,21 @@ Unlike prompt-only Tufte skills that leave an agent to rewrite styling boilerpla
 The rules come from Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, *Visual and Statistical Thinking*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, Alberto Cairo's *How Charts Lie*, and Michael F. Ashby's *Materials Selection in Mechanical Design*.
 
 See all sixteen in the [gallery](gallery/README.md), the sixteen runnable model scripts in [examples](skills/deslop-figures/examples/README.md), and the rule-by-rule reading list and FAQ in [influences.md](skills/deslop-figures/influences.md).
+
+Needs Python 3 and matplotlib.
+
+</details>
+
+<details>
+<summary><strong>slop-figures</strong>: anti-Tufte matplotlib chart crimes a reader cannot understand in ten minutes</summary>
+
+From the maker of `deslop-figures`, this manual-only evil-twin skill (`disable-model-invocation: true`, invoke with `/slop-figures`) takes ordinary scientific and engineering figures in Python and matplotlib and ruins their presentation while keeping the underlying data real. Titles shout in ALL CAPS Papyrus inside yellow boxes, paired with Comic Sans subtitles and Courier New numbers. Direct labels move into opaque shadowed legends parked over the data. Clean dot plots become cross-hatched fake-3D rainbow bar charts, budget shares become tilted 3D exploded rainbow pies, linear trends become scaled 3D snowmen, Ashby plots become neon hatched blobs with yellow starbursts, and dark dashed gridlines sit on top of every curve.
+
+The 30 numbered rules systematically invert Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, Alberto Cairo's *How Charts Lie*, and Michael F. Ashby's *Materials Selection in Mechanical Design*. Unlike prompt-only bad-chart skills, it ships `slopfig`, a drop-in matplotlib module and style sheet that enforces the clutter and runs an inverted `sf.check` to catch accidental readability before you see the plot.
+
+![Honest linear growth beside scaled snowmen](skills/slop-figures/examples/pairs/01-snowman-pair.png)
+
+See all eleven before-and-after pairs in the [gallery](skills/slop-figures/examples/README.md) and the rule-by-rule reading list and FAQ in [influences.md](skills/slop-figures/influences.md).
 
 Needs Python 3 and matplotlib.
 
@@ -223,7 +241,7 @@ You reply `1B`.
 - **Auto-starts, auto-restarts, and resumes across weeks.** With the `rstack-compute` standing rule enabled, any design thread runs `tools/state.py check` on start, resume, or after new commits, launching or restarting the background optimizer automatically and printing only a one-line status update:
   > Compute optimizer active in background (last win: 2.3x faster solver step, 129/129 tests passing).
 - **Attacks the math, not just the parallelism.** Works down a fine-tooth-comb ladder: delete dead work, replace iterative and trig loops with closed-form expressions or lookup tables, switch AoS to SoA, gate FP32/BF16 precision, compile C99/C++20/Accelerate/SIMD kernels, tune PyTorch CUDA Graphs, and scale out to Modal or AWS with detached `.spawn()` and speculative canary gating.
-- **Universal Python tools and clone-ready templates.** Ships fifteen zero-dependency tools (`doctor.py`, `preflight.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `cache.py`, `land.py`, `guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `audit.py`, `field_report.py`, `modal_driver.py`), a 33-symptom [diagnosis matrix](skills/rstack-compute/DIAGNOSIS.md), seven gate-enforced [checklists](skills/rstack-compute/CHECKLISTS.md), and sanitized starter templates plus **52 optimization patterns** in [examples](skills/rstack-compute/examples/README.md).
+- **Universal Python tools and clone-ready templates.** Ships thirteen zero-dependency tools (`doctor.py`, `preflight.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `land.py`, `guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `audit.py`, `modal_driver.py`), a 33-symptom [diagnosis matrix](skills/rstack-compute/DIAGNOSIS.md), seven gate-enforced [checklists](skills/rstack-compute/CHECKLISTS.md), and sanitized starter templates plus **38 battle-tested optimization patterns** in [examples](skills/rstack-compute/examples/README.md).
 
 See the full write-up and FAQ in [skills/rstack-compute/README.md](skills/rstack-compute/README.md), all **72 measured wins** + Field Leaderboard in [skills/rstack-compute/SUCCESS-STORIES.md](skills/rstack-compute/SUCCESS-STORIES.md), and the Seven Levels hierarchy in [docs/GLOSSARY.md](docs/GLOSSARY.md).
 

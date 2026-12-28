@@ -1,6 +1,6 @@
 # Patterns 31 to 36: Optimization, tail control, and resilience
 
-Generic patterns from [../../OPTIMIZE.md](../../OPTIMIZE.md), [../../TUNE.md](../../TUNE.md), and [../../../../docs/GLOSSARY.md](../../../../docs/GLOSSARY.md) for fast search, spot-safe checkpointing, and tail-latency control.
+Generic patterns from [../../TUNE.md](../../TUNE.md) and [../../../../docs/GLOSSARY.md](../../../../docs/GLOSSARY.md) for fast search, spot-safe checkpointing, and tail-latency control.
 
 ---
 

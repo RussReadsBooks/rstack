@@ -35,18 +35,13 @@ def main():
         *sorted(TOOLS_DIR.glob("*.py")),
     ]
     run([py, "-m", "py_compile", *map(str, py_files)])
-    print(f"PASS [1/9] py_compile ({len(py_files)} scripts)")
+    print(f"PASS [1/8] py_compile ({len(py_files)} scripts)")
 
-    # 2. cache.py self-test
-    run([py, str(TOOLS_DIR / "cache.py")])
-    print("PASS [2/9] cache.py self-test")
-
-    # 3. telemetry.py, modal_telemetry.py, audit.py, & field_report.py self-tests
+    # 2. telemetry.py, modal_telemetry.py, & audit.py self-tests
     run([py, str(TOOLS_DIR / "telemetry.py"), "--self-test"])
     run([py, str(TOOLS_DIR / "modal_telemetry.py"), "--self-test"])
     run([py, str(TOOLS_DIR / "audit.py"), "--self-test"])
-    run([py, str(TOOLS_DIR / "field_report.py"), "--self-test"])
-    print("PASS [3/9] telemetry, modal_telemetry, audit, & field_report self-tests")
+    print("PASS [2/8] telemetry, modal_telemetry, & audit self-tests")
 
     # 4. price.py crossover, cloud win, and local time-is-money burst pitch
     out_local = run([py, str(TOOLS_DIR / "price.py"), "--units", "8", "--unit-s", "60", "--local-cores", "14", "--cloud-workers", "8"])
@@ -55,7 +50,7 @@ def main():
     assert "Recommendation: CLOUD" in out_cloud
     out_pitch = run([py, str(TOOLS_DIR / "price.py"), "--units", "2000", "--unit-s", "25", "--local-cores", "12"])
     assert "TIME-IS-MONEY BURST" in out_pitch
-    print("PASS [4/9] price.py local/cloud crossover & burst pitch")
+    print("PASS [3/8] price.py local/cloud crossover & burst pitch")
 
     # 5. parity.py tolerance & Welch
     with tempfile.TemporaryDirectory() as td:
@@ -64,14 +59,14 @@ def main():
         p2.write_text(json.dumps({"a": 1.0 + 1e-8, "b": [2.0, 3.0 - 1e-8]}))
         run([py, str(TOOLS_DIR / "parity.py"), "tolerance", str(p1), str(p2), "--rtol", "1e-6", "--atol", "1e-9"])
         run([py, str(TOOLS_DIR / "parity.py"), "welch", "--n1", "256", "--mean1", "0.175", "--std1", "0.38", "--n2", "256", "--mean2", "0.180", "--std2", "0.384"])
-    print("PASS [5/9] parity.py tolerance & Welch z-test")
+    print("PASS [4/8] parity.py tolerance & Welch z-test")
 
     # 6. ab_bench.py interleaved timing
     out_ab = run([py, str(TOOLS_DIR / "ab_bench.py"), "--reps", "2", "--warmup", "0", "--min-gain", "5.0",
                   "--a", f"{py} -c 'import time; time.sleep(0.05)'",
                   "--b", f"{py} -c 'import time; time.sleep(0.01)'"])
     assert "KEEP" in out_ab
-    print("PASS [6/9] ab_bench.py interleaved KEEP")
+    print("PASS [5/8] ab_bench.py interleaved KEEP")
 
     # 7. preflight.py clean examples + intentional failure catches + cross-arch C check
     run([py, str(TOOLS_DIR / "preflight.py"), "--root", str(SKILL_DIR / "examples"), "--strict"])
@@ -80,7 +75,7 @@ def main():
         (Path(td) / "bad.py").write_text('import modal, torch\nENV={"TORCHINDUCTOR_CACHE_DIR":"/vol/c"}\nFLAGS="-ffast-math"\n')
         (Path(td) / "pyproject.toml").write_text('dependencies = ["modal>=1.0"]\n')
         run([py, str(TOOLS_DIR / "preflight.py"), "--root", td], expect_rc=1)
-    print("PASS [7/9] preflight.py lint & cross-arch C check")
+    print("PASS [6/8] preflight.py lint & cross-arch C check")
 
     # 8. state.py + doctor.py + profile.py end-to-end in temp git repo
     with tempfile.TemporaryDirectory() as td:
@@ -96,15 +91,15 @@ def main():
         run([py, str(TOOLS_DIR / "state.py"), "--root", td, "check"], expect_rc=0)
         out_prof = run([py, str(TOOLS_DIR / "profile.py"), "--top", "5", "--", str(Path(td) / "sim.py")])
         assert "Pattern 1" in out_prof
-    print("PASS [8/9] doctor.py, state.py, and profile.py end-to-end")
+    print("PASS [7/8] doctor.py, state.py, and profile.py end-to-end")
 
     # 9. Runnable examples (local C99 accel + Modal canary dry-run)
     run([py, str(SKILL_DIR / "examples" / "local-c-accel" / "accel.py")])
     for lib in (SKILL_DIR / "examples" / "local-c-accel").glob("libkernel.*"):
         lib.unlink()
     run([py, str(SKILL_DIR / "examples" / "modal-gpu-canary" / "launch_canary.py"), "--dry-run"])
-    print("PASS [9/9] runnable examples (C99 accel + Modal canary dry-run)")
-    print("ALL 9 RSTACK-COMPUTE SELF-TESTS PASSED.")
+    print("PASS [8/8] runnable examples (C99 accel + Modal canary dry-run)")
+    print("ALL 8 RSTACK-COMPUTE SELF-TESTS PASSED.")
 
 
 if __name__ == "__main__":
