@@ -110,8 +110,17 @@ def main():
         }, indent=2))
         print(f"Spawned detached fleet (manifest: {manifest_path})", flush=True)
 
-        canary_results = [c.get(timeout=TIMEOUT_S) for c in canaries]
-        ok, reason = health_audit(canary_results)
+        try:
+            canary_results = [c.get(timeout=TIMEOUT_S) for c in canaries]
+            ok, reason = health_audit(canary_results)
+        except BaseException:
+            print(f"CANARY COLLECTION FAILED; cancelling {len(mains)} main workers...", flush=True)
+            for h in (*canaries, *mains):
+                try:
+                    h.cancel(terminate_containers=True)
+                except Exception:
+                    pass
+            raise
         if not ok:
             print(f"CANARY GATE FAILED: {reason}. Cancelling {len(mains)} main workers...", flush=True)
             for m in mains:

@@ -46,6 +46,11 @@ def load_rows(path):
         if isinstance(obj, list):
             return [r for r in obj if isinstance(r, dict)]
         if isinstance(obj, dict):
+            if obj and all(isinstance(v, list) for v in obj.values()):
+                lengths = {len(v) for v in obj.values()}
+                if len(lengths) == 1:
+                    n = next(iter(lengths))
+                    return [{k: v[i] for k, v in obj.items()} for i in range(n)]
             return [obj]
         return []
     if suf == ".csv":
@@ -107,7 +112,9 @@ def audit_rows(rows, expected=None, min_rate=0.99, no_nan=True, no_errors=True, 
 
     for col in non_constant:
         vals = [float(r[col]) for r in rows if col in r and isinstance(r[col], (int, float)) and not isinstance(r[col], bool) and math.isfinite(r[col])]
-        if len(vals) < 2:
+        if len(vals) < n:
+            failures.append(f"non-constant check {col!r}: {n - len(vals)}/{n} row(s) missing or non-numeric")
+        elif len(vals) < 2:
             failures.append(f"non-constant check {col!r}: fewer than 2 finite values ({len(vals)})")
         elif statistics.pstdev(vals) == 0.0:
             failures.append(f"collapsed metric {col!r}: all {len(vals)} values equal {vals[0]}")
@@ -118,8 +125,8 @@ def audit_rows(rows, expected=None, min_rate=0.99, no_nan=True, no_errors=True, 
         lo = float(lo_s) if lo_s != "" else -math.inf
         hi = float(hi_s) if hi_s != "" else math.inf
         vals = [float(r[col]) for r in rows if col in r and isinstance(r[col], (int, float)) and not isinstance(r[col], bool)]
-        if not vals:
-            failures.append(f"bounds check {col!r}: column missing or non-numeric")
+        if len(vals) < n:
+            failures.append(f"bounds check {col!r}: {n - len(vals)}/{n} row(s) missing or non-numeric")
             continue
         oob = [v for v in vals if not (lo <= v <= hi)]
         if oob:

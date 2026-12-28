@@ -56,7 +56,7 @@ This orchestrator is designed to run unprompted and survive weeks between sessio
    ```
    - Exit `0`: an orchestrator is already active and fresh, or `HEAD` has no new commits and no queued targets. Print the one-line summary and move on.
    - Exit `10` (`START` or `RESTART`): no orchestrator is running, the heartbeat is stale, `HEAD` moved past `last_audited_commit`, or `next_target` is queued. Launch a fresh Level 4 compute orchestrator in its own git worktree and background agent/thread (such as a subagent in a worktree, `t3_thread_launch` in T3 Code, or, if the host agent does not support spawning subthreads, print a one-line prompt inviting the user to open a dedicated compute thread) pointing at `RSTACK-COMPUTE.md` and this skill.
-2. **While running**, call `state.py start` at launch and `state.py heartbeat --win "..." --tests "..."` after each verified win.
+2. **While running**, call `state.py start` at launch, send periodic `state.py heartbeat` updates during long runs (> 20 min) so the 30-minute staleness check never spawns a duplicate worker, and call `state.py heartbeat --win "..." --tests "..."` after each verified win.
 3. **Before stopping or hitting a context limit**, update `RSTACK-COMPUTE.md` with ranked remaining targets and call:
    ```bash
    python3 <skill>/tools/state.py finish --status idle --commit <sha> --win "..." --tests "..." --next "<next target>"
@@ -87,7 +87,7 @@ For any job over ten minutes, or whenever running as the background compute orch
    - **Fix memory and layout:** Structure of Arrays (SoA), contiguous slices instead of fancy-indexing copies, L1/L2 tiling, arena/ring buffers, dead-slot compaction, LPT-sorted 2D `(task, cand)` flattening.
    - **Escape the language or ML framework when overhead dominates:** Never treat Python or PyTorch as a fixed boundary. When interpreter dispatch, GIL, or PyTorch framework overhead dominates step time, cross-compile or rewrite the hot pipeline stage directly into **C99, C++20, Rust, Triton, or raw CUDA** (with BLAS/Accelerate/NEON/AVX2 and PGO+LTO, or a zero-GIL C++20/NEON forward pass for small neural nets), verified bit-or-tolerance-identical against the original. Gate FP32/BF16 against Tier 2 tolerance before touching a GPU; optimize GPU graphs, prefix token trimming (`T_valid`), and micro-batching.
    - **Scale out locally and remotely (Sprint & Endurance):** `guard.py` locally; Modal (`recipes/modal_driver.py` with detached `.spawn()` and speculative canaries), or a two-step credential-isolated remote Compute Optimizer ([REMOTE.md](REMOTE.md) §7) for unattended 24/7 fleet endurance.
-5. **Verify, keep or revert, and land:** Run Tier 1 + Tier 2 + `tools/ab_bench.py`. If faster and clean, commit, auto-merge to the active branch, update `RSTACK-COMPUTE.md` and `state.py heartbeat`, and attack the next bottleneck. If slower or noisy, revert immediately and record why in `RSTACK-COMPUTE.md` so no future thread retries a dead end.
+5. **Verify, keep or revert, and land:** Run Tier 1 + Tier 2 + Tier 3 (when applicable) + `tools/ab_bench.py` (or `tools/land.py --tier1 ... --tier2 ... --tier3 ... --bench-a ... --bench-b ...`). If faster and clean, commit, auto-merge to the active branch, update `RSTACK-COMPUTE.md` and `state.py heartbeat`, and attack the next bottleneck. If slower or noisy, revert immediately and record why in `RSTACK-COMPUTE.md` so no future thread retries a dead end.
 
 ## Shipped tools, docs, and examples
 

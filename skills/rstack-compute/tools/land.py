@@ -32,8 +32,20 @@ def read_landing_mode():
     rb = Path("RSTACK-COMPUTE.md")
     if not rb.exists():
         return "auto-merge"
-    m = re.search(r"Landing mode\s*:\s*\*{0,2}\s*(auto-merge|branch-only|draft-pr)\b", rb.read_text(encoding="utf-8", errors="ignore"), re.I)
+    m = re.search(r"Landing mode[\s*:]*`?(auto-merge|branch-only|draft-pr)\b", rb.read_text(encoding="utf-8", errors="ignore"), re.I)
     return m.group(1).lower() if m else "auto-merge"
+
+
+def worktree_is_clean(cwd=None):
+    st = subprocess.run(["git", "status", "--porcelain"], cwd=cwd, capture_output=True, text=True)
+    mh = subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=cwd, capture_output=True, text=True)
+    return st.returncode == 0 and not st.stdout.strip() and mh.returncode != 0
+
+
+def abort_if_merging(cwd=None):
+    mh = subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=cwd, capture_output=True, text=True)
+    if mh.returncode == 0:
+        run(["git", *(["-C", cwd] if cwd else []), "merge", "--abort"], check=False)
 
 
 def log_dead_end(msg, reason):
@@ -85,12 +97,17 @@ def main():
     p.add_argument("--tests", default="all gates PASS", help="Short test summary for state.py")
     p.add_argument("--tier1", required=True, help="Tier 1 fast invariant test command")
     p.add_argument("--tier2", default=None, help="Optional Tier 2 parity command")
+    p.add_argument("--tier3", default=None, help="Optional Tier 3 post-run anomaly audit command")
+    p.add_argument("--files", nargs="+", default=None, help="Explicit candidate file paths to stage/commit or revert")
     p.add_argument("--bench-a", default=None, help="Baseline command for interleaved A/B")
     p.add_argument("--bench-b", default=None, help="Candidate command for interleaved A/B")
     p.add_argument("--reps", type=int, default=3)
     p.add_argument("--skip-preflight", action="store_true")
-    p.add_argument("--auto-revert", action="store_true", help="On A/B NOISE/REVERT, restore tracked edits and log under Reverted dead ends")
+    p.add_argument("--auto-revert", action="store_true", help="On A/B NOISE/REVERT, restore candidate edits from HEAD and log under Reverted dead ends")
     a = p.parse_args()
+
+    if bool(a.bench_a) != bool(a.bench_b):
+        sys.exit("ERROR: provide both --bench-a and --bench-b, or omit both.")
 
     if not a.skip_preflight:
         print("=== Gate 0: preflight.py ===", flush=True)
@@ -103,22 +120,34 @@ def main():
         print("=== Gate 2: Tier 2 parity ===", flush=True)
         run(a.tier2, shell=True)
 
+    if a.tier3:
+        print("=== Gate 2b: Tier 3 anomaly audit ===", flush=True)
+        run(a.tier3, shell=True)
+
     if a.bench_a and a.bench_b:
         print("=== Gate 3: Interleaved A/B benchmark (must return KEEP) ===", flush=True)
         rc = run([
             sys.executable, str(TOOLS_DIR / "ab_bench.py"),
             "--reps", str(a.reps), "--a", a.bench_a, "--b", a.bench_b,
         ], check=False)
+        if rc not in (0, 1, 2):
+            sys.exit(f"ABORTED: benchmark command failed with exit {rc} (not a measured NOISE/REVERT; no files reverted).")
         if rc != 0:
             verdict = "NOISE" if rc == 1 else "REVERT"
             if a.auto_revert:
-                run(["git", "checkout", "--", "."], check=False)
+                restore_cmd = ["git", "restore", "--source=HEAD", "--staged", "--worktree", "--", *(a.files if a.files else ["."])]
+                rrc = run(restore_cmd, check=False)
+                if rrc != 0:
+                    sys.exit(f"ERROR ({verdict}): git restore failed (exit {rrc}); refusing to log false revert.")
                 log_dead_end(a.msg, f"ab_bench {verdict}")
-                sys.exit(f"AUTO-REVERTED ({verdict}): restored tracked files and logged in RSTACK-COMPUTE.md.")
+                sys.exit(f"AUTO-REVERTED ({verdict}): restored candidate files from HEAD and logged in RSTACK-COMPUTE.md.")
             sys.exit(f"ABORTED ({verdict}): A/B benchmark did not return KEEP. Revert changes and log under Reverted dead ends.")
 
     print("=== All gates passed: committing ===", flush=True)
-    run(["git", "add", "-A"])
+    if a.files:
+        run(["git", "add", "--", *a.files])
+    else:
+        run(["git", "add", "-u"])
     run(["git", "commit", "-m", a.msg])
     sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
 
@@ -134,29 +163,36 @@ def main():
         prc = run(["git", "push", "-u", "origin", cur], check=False)
         if prc == 0:
             base_args = ["--base", a.target] if a.target else []
-            run(["gh", "pr", "create", "--draft", "--title", a.msg, "--body", f"Verified by rstack-compute (`{a.win}`, {a.tests}).", *base_args], check=False)
-            note = f"pushed {cur} ({sha}) for draft PR"
+            ghrc = run(["gh", "pr", "create", "--draft", "--title", a.msg, "--body", f"Verified by rstack-compute (`{a.win}`, {a.tests}).", *base_args], check=False)
+            note = f"pushed {cur} ({sha}) for draft PR" if ghrc == 0 else f"pushed {cur} ({sha}); gh pr create exited {ghrc}"
         else:
             note = f"committed on {cur} ({sha}); push failed, open draft PR manually"
     elif a.target and cur != a.target:
-        print(f"=== Merging {cur} ({sha}) into {a.target} ===", flush=True)
+        print(f"=== Merging {sha} from {cur} into {a.target} ===", flush=True)
         target_wt = find_worktree_for_branch(a.target)
         if target_wt:
-            # Target branch is already checked out in another worktree; merge there directly
-            mrc = run(["git", "-C", target_wt, "merge", "--no-edit", cur], check=False)
-            if mrc != 0:
-                run(["git", "-C", target_wt, "merge", "--abort"], check=False)
-                note = f"merge conflict into {a.target}; left verified win on {cur} ({sha})"
-                print(f"CONFLICT: {note}", flush=True)
-        else:
-            rc = run(["git", "checkout", a.target], check=False)
-            if rc == 0:
-                mrc = run(["git", "merge", "--no-edit", cur], check=False)
+            if not worktree_is_clean(target_wt):
+                note = f"target worktree {a.target} is dirty or merging; left verified win on {cur} ({sha})"
+                print(f"SKIPPED MERGE: {note}", flush=True)
+            else:
+                mrc = run(["git", "-C", target_wt, "merge", "--no-edit", sha], check=False)
                 if mrc != 0:
-                    run(["git", "merge", "--abort"], check=False)
+                    abort_if_merging(target_wt)
                     note = f"merge conflict into {a.target}; left verified win on {cur} ({sha})"
                     print(f"CONFLICT: {note}", flush=True)
-                run(["git", "checkout", cur], check=False)
+        else:
+            if not worktree_is_clean():
+                note = f"current worktree has uncommitted edits; left verified win on {cur} ({sha})"
+                print(f"SKIPPED MERGE: {note}", flush=True)
+            else:
+                rc = run(["git", "checkout", a.target], check=False)
+                if rc == 0:
+                    mrc = run(["git", "merge", "--no-edit", sha], check=False)
+                    if mrc != 0:
+                        abort_if_merging()
+                        note = f"merge conflict into {a.target}; left verified win on {cur} ({sha})"
+                        print(f"CONFLICT: {note}", flush=True)
+                    run(["git", "checkout", cur], check=False)
 
     hb = [sys.executable, str(TOOLS_DIR / "state.py"), "heartbeat", "--commit", sha, "--win", a.win, "--tests", a.tests]
     if note:

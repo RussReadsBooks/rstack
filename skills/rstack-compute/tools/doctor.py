@@ -115,10 +115,14 @@ def check_accounts():
             aws_info["persistence"] = "persistent"
             aws_info["note"] = "static/profile credentials present"
         if shutil.which("aws"):
-            res = subprocess.run(["aws", "sts", "get-caller-identity"], capture_output=True, text=True, timeout=6)
-            aws_info["live"] = (res.returncode == 0)
-            if not aws_info["live"]:
-                aws_info["note"] = "AWS credentials expired or invalid (refresh or switch to a persistent scoped IAM role / Keychain profile)"
+            try:
+                res = subprocess.run(["aws", "sts", "get-caller-identity"], capture_output=True, text=True, timeout=6)
+                aws_info["live"] = (res.returncode == 0)
+                if not aws_info["live"]:
+                    aws_info["note"] = "AWS credentials expired or invalid (refresh or switch to a persistent scoped IAM role / Keychain profile)"
+            except (OSError, subprocess.SubprocessError):
+                aws_info["live"] = False
+                aws_info["note"] = "AWS identity probe timed out or failed; check credentials when ready"
     out["aws"] = aws_info
 
     # Owned remote machines in ~/.ssh/config
@@ -193,7 +197,7 @@ def main():
     if not (root / "RSTACK-COMPUTE.md").exists():
         plan.append(f"Scaffold runbook: python3 {TOOLS_DIR / 'doctor.py'} --root {root} --init")
     if st_rc == 10:
-        plan.append(f"Start/restart Level 4 orchestrator in isolated worktree: python3 {TOOLS_DIR / 'state.py'} start --branch rstack-compute/opt")
+        plan.append(f"Start/restart Level 4 orchestrator in isolated worktree: python3 {TOOLS_DIR / 'state.py'} --root {root} start --branch rstack-compute/opt")
     if pf_rc != 0:
         plan.append(f"Fix preflight ERRORs first: python3 {TOOLS_DIR / 'preflight.py'} --root {root}")
     if hw["low_ram"]:

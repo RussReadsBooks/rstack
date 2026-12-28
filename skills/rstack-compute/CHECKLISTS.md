@@ -53,7 +53,7 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 - [ ] `[GATE]` Run `python3 <skill>/tools/preflight.py --strict` on the launcher script (catches `fork()`, missing `timeout`/`scaledown_window`, missing thread pins, `.map()` on GPU).
 - [ ] `[GATE]` Record hard budget cap (`MAX_BUDGET_USD`) and cumulative spend ledger in `RSTACK-COMPUTE.md`.
 - [ ] `[GATE]` For runs > 15 minutes, launch **detached** (`app.run(detach=True)` + `.spawn()`) and write a spawn manifest JSON (`app_id`, `call_id`s).
-- [ ] `[GATE]` **60-second liveness check:** within 60 seconds of launching GPU containers, run `python3 <skill>/tools/modal_telemetry.py --watch <manifest.json>` (or check active GPU memory) to confirm containers booted past startup/cache init and are not stuck in 0%-GPU disk sleep.
+- [ ] `[GATE]` **60-second liveness check:** within 60 seconds of launching GPU containers, check container logs / `nvidia-smi` for active GPU memory allocation (plus `python3 <skill>/tools/modal_telemetry.py --watch <manifest.json>` for app liveness and spend) to confirm containers booted past startup/cache init and are not stuck in 0%-GPU disk sleep.
 - [ ] `[GATE]` Keep `TORCHINDUCTOR_CACHE_DIR` and `TRITON_CACHE_DIR` on local NVMe (`/tmp`), never on a network FUSE `modal.Volume` mount (tens of thousands of tiny files over FUSE deadlock GPUs in disk sleep).
 - [ ] `[GATE]` Use content-addressed caching (`modal_driver.py` / [INCREMENTAL.md](INCREMENTAL.md)) and upload shared blobs once via `modal.Volume.batch_upload()`.
 - [ ] `[OPT]` For expensive GPU waves, run speculative 2-canary + N-main workers in one detached app wired to Tier 3 health audit cancellation.
@@ -70,7 +70,7 @@ Every item is tagged **`[GATE]`** (hard stop: must pass with exit code `0` or a 
 ## Stage 6: Teardown, auto-land, and retrospective
 
 - [ ] `[GATE]` Verify zero orphaned cloud resources: `python3 <skill>/tools/preflight.py --check-orphans --prefix <app>` exits `0` (or `aws ec2 describe-instances` shows 0 leftover instances).
-- [ ] `[GATE]` Land verified wins via `python3 <skill>/tools/land.py --target <branch> --auto-revert --msg "..." --win "..." --tier1 "..." --bench-a "..." --bench-b "..."` (enforces `preflight` + Tier 1/2 + `ab_bench KEEP` before committing and merging, and auto-reverts + logs dead ends on `NOISE`/`REVERT`).
+- [ ] `[GATE]` Land verified wins via `python3 <skill>/tools/land.py --target <branch> --auto-revert --msg "..." --win "..." --tier1 "..." --tier2 "..." --bench-a "..." --bench-b "..."` (add `--tier3 "..."` for sweep/training anomaly audits; enforces `preflight` + Tier 1/2/3 + `ab_bench KEEP` before committing and merging, and auto-reverts + logs dead ends on `NOISE`/`REVERT`).
 - [ ] `[GATE]` Record wall time, speedup, spend, remaining budget, and ranked next targets in `RSTACK-COMPUTE.md`, and run `tools/state.py finish`.
 - [ ] `[OPT]` For runs > 1 hour, run `python3 <skill>/tools/telemetry.py cache/.telemetry.jsonl` to account for parallel overhead and stragglers in `RSTACK-COMPUTE.md`, and record provider lessons in `~/.config/rstack/accounts.md`.
 - [ ] `[OPT]` **Field Leaderboard & feedback loop:** If this run achieved a notable measured speedup or uncovered a trap/pattern not yet in `rstack-compute`, ask the user once if they want to submit a sanitized win (zero project names, paths, or credentials) to the [Field Leaderboard](SUCCESS-STORIES.md).

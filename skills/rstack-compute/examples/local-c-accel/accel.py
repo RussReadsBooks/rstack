@@ -56,6 +56,8 @@ def integrate_python(x0, v0, k, c, steps, dt):
 
 
 def integrate(x0, v0, k, c, steps, dt):
+    if not (len(x0) == len(v0) == len(k) == len(c)):
+        raise ValueError(f"Input arrays must have equal length (got {len(x0)}, {len(v0)}, {len(k)}, {len(c)})")
     dll = _load_lib()
     if dll is None:
         return integrate_python(x0, v0, k, c, steps, dt)
@@ -74,7 +76,10 @@ if __name__ == "__main__":
     k = [4.0 + 0.0005 * i for i in range(n)]
     c = [0.2 + 0.0001 * i for i in range(n)]
 
-    _load_lib()  # compile/load once before timing
+    dll = _load_lib()  # compile/load once before timing
+    if dll is None:
+        print("SKIP: native C99 accelerator disabled or compiler unavailable (NO_ACCEL=1); parity check requires native build.")
+        raise SystemExit(0)
 
     t0 = time.perf_counter()
     px, pv = integrate_python(x0, v0, k, c, steps, dt)

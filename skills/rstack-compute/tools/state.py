@@ -15,11 +15,18 @@ Usage:
     python3 state.py finish --status idle|stopped [--commit SHA] [--win TEXT] [--tests TEXT] [--next TEXT]
 """
 import argparse
+import contextlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 
 STATE_REL = Path(".rstack-compute/state.json")
 
@@ -50,6 +57,14 @@ def git(args, cwd):
 
 
 def repo_root(start):
+    """Return the shared project root across all git worktrees via --git-common-dir."""
+    common = git(["rev-parse", "--git-common-dir"], start)
+    if common:
+        p = Path(common)
+        if not p.is_absolute():
+            p = (Path(start).resolve() / p).resolve()
+        if p.name == ".git":
+            return p.parent
     top = git(["rev-parse", "--show-toplevel"], start)
     return Path(top) if top else Path(start).resolve()
 
@@ -74,9 +89,26 @@ def load_state(path):
         return {}
 
 
+@contextlib.contextmanager
+def state_lock(path):
+    """Serialize load-modify-save operations across concurrent worktrees/processes."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = path.with_suffix(".lock")
+    f = lock_path.open("a+", encoding="utf-8")
+    try:
+        if fcntl is not None:
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        yield
+    finally:
+        if fcntl is not None:
+            with contextlib.suppress(OSError):
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+        f.close()
+
+
 def save_state(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     tmp.replace(path)
 
@@ -189,55 +221,56 @@ def main():
         print(evaluate(root, 30.0)["summary"])
         return
 
-    st = load_state(path)
-    now = iso_now()
-    cur = head_sha(root)
+    with state_lock(path):
+        st = load_state(path)
+        now = iso_now()
+        cur = head_sha(root)
 
-    if a.cmd == "start":
-        st.update({
-            "status": "running",
-            "branch": a.branch,
-            "thread": a.thread or st.get("thread"),
-            "started_utc": now,
-            "heartbeat_utc": now,
-            "last_audited_commit": cur or st.get("last_audited_commit"),
-        })
-        if a.note:
-            st["note"] = a.note
-        save_state(path, st)
-        print(f"started: {path}")
-        return
+        if a.cmd == "start":
+            st.update({
+                "status": "running",
+                "branch": a.branch,
+                "thread": a.thread or st.get("thread"),
+                "started_utc": now,
+                "heartbeat_utc": now,
+                "last_audited_commit": cur or st.get("last_audited_commit"),
+            })
+            if a.note:
+                st["note"] = a.note
+            save_state(path, st)
+            print(f"started: {path}")
+            return
 
-    if a.cmd == "heartbeat":
-        st["status"] = "running"
-        st["heartbeat_utc"] = now
-        if a.commit:
-            st["last_audited_commit"] = a.commit
-        if a.win:
-            st["last_win"] = a.win
-        if a.tests:
-            st["last_tests"] = a.tests
-        if a.spend is not None:
-            st["cumulative_spend_usd"] = round(a.spend, 4)
-        if a.note:
-            st["note"] = a.note
-        save_state(path, st)
-        print(evaluate(root, 30.0)["summary"])
-        return
+        if a.cmd == "heartbeat":
+            st["status"] = "running"
+            st["heartbeat_utc"] = now
+            if a.commit:
+                st["last_audited_commit"] = a.commit
+            if a.win:
+                st["last_win"] = a.win
+            if a.tests:
+                st["last_tests"] = a.tests
+            if a.spend is not None:
+                st["cumulative_spend_usd"] = round(a.spend, 4)
+            if a.note:
+                st["note"] = a.note
+            save_state(path, st)
+            print(evaluate(root, 30.0)["summary"])
+            return
 
-    if a.cmd == "finish":
-        st["status"] = a.status
-        st["heartbeat_utc"] = now
-        st["last_audited_commit"] = a.commit or cur or st.get("last_audited_commit")
-        if a.win:
-            st["last_win"] = a.win
-        if a.tests:
-            st["last_tests"] = a.tests
-        if a.spend is not None:
-            st["cumulative_spend_usd"] = round(a.spend, 4)
-        st["next_target"] = a.next_target
-        save_state(path, st)
-        print(evaluate(root, 30.0)["summary"])
+        if a.cmd == "finish":
+            st["status"] = a.status
+            st["heartbeat_utc"] = now
+            st["last_audited_commit"] = a.commit or cur or st.get("last_audited_commit")
+            if a.win:
+                st["last_win"] = a.win
+            if a.tests:
+                st["last_tests"] = a.tests
+            if a.spend is not None:
+                st["cumulative_spend_usd"] = round(a.spend, 4)
+            st["next_target"] = a.next_target
+            save_state(path, st)
+            print(evaluate(root, 30.0)["summary"])
 
 
 if __name__ == "__main__":

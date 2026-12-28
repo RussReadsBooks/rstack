@@ -10,11 +10,15 @@ Usage:
     python3 profile.py --top 15 -- my_sim.py --steps 500
 """
 import argparse
-import cProfile
-import pstats
 import runpy
 import sys
 from pathlib import Path
+
+# Avoid shadowing stdlib `profile` when invoked as `python3 tools/profile.py` (Python 3.9+)
+_THIS_DIR = str(Path(__file__).resolve().parent)
+sys.path = [p for p in sys.path if Path(p or ".").resolve() != Path(_THIS_DIR)]
+import cProfile  # noqa: E402
+import pstats  # noqa: E402
 
 PATTERN_HINTS = [
     (("sin", "cos", "atan2", "acos", "asin", "tan"), "Pattern 1 (01-math-and-algorithms.md): replace trig with dot/cross products or cosine-space checks"),
@@ -42,9 +46,14 @@ def main():
     sys.path.insert(0, str(Path(script).parent))
 
     prof = cProfile.Profile()
+    exit_exc = None
     prof.enable()
     try:
         runpy.run_path(script, run_name="__main__")
+    except SystemExit as exc:
+        exit_exc = exc
+        if exc.code not in (None, 0):
+            raise
     finally:
         prof.disable()
 

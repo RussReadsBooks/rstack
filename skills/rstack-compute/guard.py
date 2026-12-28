@@ -375,7 +375,7 @@ def ahead_of(me, live):
         if o["pid"] == me["pid"]:
             continue
         theirs = past_allocation(o)
-        if theirs > mine or (theirs == mine == 0 and o["started"] > me["started"]):
+        if theirs > mine or (theirs == mine and (o["started"], o["pid"]) > (me["started"], me["pid"])):
             count += 1
     return count
 
@@ -401,7 +401,7 @@ def size(task_gb=None, tasks=None, max_workers=None, workers=None):
     if max_workers:
         limits["--max-workers"] = max_workers
     by = min(limits, key=limits.get)
-    fits = limits.get("memory", 1) >= 1
+    fits = limits.get("memory", 1) >= 1 and (workers is not None or idle >= 1) and budget > 0
     return dict(total=total, free=free, cores=count, how=how, usable=usable, idle=idle, outside=outside,
                 allocated=allocated, others=others, unused=unused, budget=budget,
                 workers=max(1, limits[by]), by=by, fits=fits)
@@ -560,9 +560,14 @@ def _watch(a, watch, got, env, run):
     except OSError as exc:
         sys.exit(f"guard.py: could not start {a.cmd[0]}: {exc}")
     pgid = run["pgid"] = child.pid
-    if got:   # so that the scheduler counts the run's processes as its own, not as use outside it
-        got["pgid"] = pgid
-        write_record("allocations", got)
+    pids = {child.pid}
+    try:
+        if got:   # so that the scheduler counts the run's processes as its own, not as use outside it
+            got["pgid"] = pgid
+            write_record("allocations", got)
+    except BaseException:
+        end_run(pgid, pids)
+        raise
 
     def forward(signum, _frame):
         with contextlib.suppress(ProcessLookupError, PermissionError):

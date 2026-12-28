@@ -70,12 +70,13 @@ def main():
         ramp_half_s = 0.5 * (par / a.launch_rate)
         compute_s = c_work_s / par
         cloud_wall_s = a.staging_s + a.startup_s + ramp_half_s + compute_s + c_unit_s
-        cloud_spend = (c_work_s / 3600.0) * a.cloud_rate_hr
+        cloud_spend = ((c_work_s + par * a.startup_s) / 3600.0) * a.cloud_rate_hr
         cloud_total_usd = (cloud_wall_s / 3600.0) * a.hourly_rate + cloud_spend
 
         # Identify dominant bottleneck
         terms = {
             "staging": a.staging_s,
+            "startup": a.startup_s,
             "launch_rate": ramp_half_s,
             "account_limit" if par == a.cloud_workers else "single_unit_tail": compute_s if par == a.cloud_workers else c_unit_s,
         }

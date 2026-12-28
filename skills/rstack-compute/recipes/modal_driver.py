@@ -252,6 +252,9 @@ def check_orphans():
     """Verify zero lingering apps matching APP are still running on Modal."""
     try:
         out = subprocess.run(["modal", "app", "list"], capture_output=True, text=True, timeout=30)
+        if out.returncode != 0:
+            print(f"ERROR: `modal app list` failed (exit {out.returncode}): {out.stderr.strip()}", flush=True)
+            return False
         hits = [ln for ln in out.stdout.splitlines() if APP in ln and ("ephemeral" in ln or "deployed" in ln)]
         if hits:
             print(f"WARNING: active Modal apps matching {APP!r}:\n" + "\n".join(hits), flush=True)
@@ -340,7 +343,7 @@ def run(detach=False):
             if not done and len(failed) >= 10 and len(kinds) == 1:
                 raise CircuitBreaker(f"the first {len(failed)} units all failed with {kinds.pop()}:\n"
                                      + next(iter(failed.values())))
-            if time.time() - first_dispatch[0] < 60 and seen >= 20 and len(failed) > seen / 5:
+            if first_dispatch[0] is not None and time.time() - first_dispatch[0] < 60 and seen >= 20 and len(failed) > seen / 5:
                 raise CircuitBreaker(f"{len(failed)} of the first {seen} units failed in the first minute:\n"
                                      + next(iter(failed.values())))
 
@@ -385,7 +388,10 @@ def run(detach=False):
         try:
             with app.run(detach=detach):
                 if detach:
-                    # .spawn() survives laptop sleep and DNS drops; persist call IDs for recovery
+                    # .spawn() keeps remote tasks alive across local disconnects; persist call IDs
+                    with lock:
+                        if first_dispatch[0] is None:
+                            first_dispatch[0] = last_result[0] = time.time()
                     calls = [fn.spawn(t) for t in group]
                     manifest = CACHE / f".spawn-{APP}-{k}.json"
                     manifest.write_text(json.dumps({
@@ -393,13 +399,18 @@ def run(detach=False):
                         "app_id": getattr(app, "app_id", None),
                         "call_ids": [c.object_id for c in calls],
                     }, indent=2))
-                    for c in calls:
+                    for idx, c in enumerate(calls):
                         if trip.is_set():
                             c.cancel(terminate_containers=True)
                             continue
                         try:
                             fold(c.get(timeout=TASK_TIMEOUT_S + 60))
-                        except BaseException as e:  # noqa: BLE001
+                        except CircuitBreaker:
+                            for rem in calls[idx + 1:]:
+                                with contextlib.suppress(Exception):
+                                    rem.cancel(terminate_containers=True)
+                            raise
+                        except Exception as e:  # noqa: BLE001
                             print(f"spawned task failed ({e!r:.160}); will retry if needed.", flush=True)
                 else:
                     consume(fn, group)

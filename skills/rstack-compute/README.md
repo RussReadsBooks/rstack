@@ -133,7 +133,7 @@ Every tool, gate, and checklist in `rstack-compute` draws on classic systems, ae
 
 ### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
 
-`rstack-compute` bundles a static linter (`tools/preflight.py`) and a production-tested driver (`recipes/modal_driver.py`) that enforce every Modal safety rule automatically: invoking Modal ephemerally via `uv run --with modal` without polluting `pyproject.toml`, using detached `.spawn()` with a spawn manifest JSON so laptop sleep or DNS drops do not cancel a fleet, banning `fork()` inside containers to prevent 900-second heartbeat deadlocks, keeping Inductor/Triton compile caches on local NVMe (`/tmp`) instead of FUSE volumes, enforcing a hard `MAX_BUDGET_USD` cap and `scaledown_window=10`, gating expensive GPU waves with speculative canaries, and verifying zero active apps with `modal app list` after every run.
+`rstack-compute` bundles a static linter (`tools/preflight.py`) and a production-tested driver (`recipes/modal_driver.py`) that enforce every Modal safety rule automatically: invoking Modal ephemerally via `uv run --with modal` without polluting `pyproject.toml`, using detached `.spawn()` with a spawn manifest JSON so remote tasks survive local disconnects, banning `fork()` inside containers to prevent 900-second heartbeat deadlocks, keeping Inductor/Triton compile caches on local NVMe (`/tmp`) instead of FUSE volumes, supporting an optional pre-launch `MAX_BUDGET_USD` estimate guard and `scaledown_window=10`, gating expensive GPU waves with speculative canaries, and verifying zero active apps with `modal app list` after every run.
 
 ### How do I stop AI agents from breaking numerical accuracy when optimizing scientific code?
 

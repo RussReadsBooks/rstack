@@ -162,6 +162,7 @@ print(f"[gpu-liveness] {mem}", flush=True)
 # PyTorch batch prefix trimming: compute only up to max valid token in batch
 def forward_trimmed(model, tokens, mask):
     # tokens: (B, T_max, D), mask: (B, T_max) bool
-    t_valid = int(mask.any(dim=0).nonzero(as_tuple=False)[-1].item()) + 1
+    idx = mask.any(dim=0).nonzero(as_tuple=False)
+    t_valid = int(idx[-1].item()) + 1 if idx.numel() else 1
     return model(tokens[:, :t_valid], mask[:, :t_valid])
 ```

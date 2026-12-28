@@ -179,6 +179,9 @@ def check_orphans(prefix):
     except (OSError, subprocess.SubprocessError) as e:
         print(f"ERROR: could not run `modal app list`: {e}")
         return False
+    if res.returncode != 0:
+        print(f"ERROR: `modal app list` failed (exit {res.returncode}): {res.stderr.strip()}")
+        return False
     hits = [ln for ln in res.stdout.splitlines() if prefix in ln and ("ephemeral" in ln or "deployed" in ln)]
     if hits:
         print(f"FAIL: active Modal apps matching {prefix!r}:\n" + "\n".join(hits))

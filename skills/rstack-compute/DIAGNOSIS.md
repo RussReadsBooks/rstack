@@ -31,7 +31,7 @@ Start with `python3 <skill>/tools/doctor.py` and `python3 <skill>/tools/profile.
 | Multi-GB CSV/JSON load dominates task time | Text parsing bottleneck | Parquet/`zstd`/`.npz` + `np.memmap` | **20x-50x** load | `parity.py tolerance` |
 | Monte Carlo parity fails on single seed | Chaotic divergence across arch/FMA | Pattern 29 (`parity.py welch` 2-stage `N=64 -> 256`) | Zero false fails | `|z| <= 2.5` |
 | Fleet controller tick doubles; new tasks starved | Retries outrank fresh tasks; no collector backoff | [TUNE.md](TUNE.md) §7 (priority order + exponential backoff) | **2x** faster ticks | Queue position + tick latency log |
-| Worker rollouts hang or fail setup at scale | `flock` inherited FD leak or `ln -s` dir collision | `tools/preflight.py` (`exec 9>&-` / `ln -sfn`) | Zero stuck rollouts | `preflight.py` exit `0` |
+| Worker rollouts hang or fail setup at scale | `flock` inherited FD leak or `ln -s` dir collision | `tools/preflight.py` (`exec 9>&-` / `ln -sfn`) | Zero stuck rollouts | `preflight.py --strict` exit `0` |
 | Verifier builds slow; worker disks hit >75% full | Cold full-tree builds + unpruned `/tmp` & baseline diffs | [INCREMENTAL.md](INCREMENTAL.md) §6 + [REMOTE.md](REMOTE.md) §3 | **5-8x** builds, **-80%** bloat | Clean rebuild every 10th publish |
 | Hand-rolled Python solver/search stalls for minutes | Reinvented wheel instead of compiled library or submodel | [CHECKLISTS.md](CHECKLISTS.md) Stage 1 (`gmpy2`/Rust/SAT/8B submodel) | **100x-600x** | `parity.py tolerance` + `ab_bench.py` |
 | Background rollouts die silently mid-flight | Spawned from `systemd` `Type=oneshot` (`KillMode=control-group`) | [REMOTE.md](REMOTE.md) §7 (persistent daemon or `KillMode=process`) | Zero silent kills | Live status + `.ready` timestamp |

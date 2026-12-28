@@ -25,7 +25,8 @@ def time_cmd(cmd):
         sys.stderr.write(f"Command failed (exit {res.returncode}): {cmd}\n")
         if res.stderr:
             sys.stderr.write(res.stderr[-2000:] + "\n")
-        sys.exit(res.returncode)
+        # Exit 3 distinguishes command execution error from 0=KEEP, 1=NOISE, 2=REVERT
+        sys.exit(3)
     return dt
 
 

@@ -21,17 +21,27 @@ import sys
 from pathlib import Path
 
 
-def flatten(obj, prefix=""):
+def flatten(obj, path=()):
     out = {}
     if isinstance(obj, dict):
         for k, v in obj.items():
-            out.update(flatten(v, f"{prefix}.{k}" if prefix else str(k)))
+            out.update(flatten(v, (*path, ("k", str(k)))))
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
-            out.update(flatten(v, f"{prefix}[{i}]"))
+            out.update(flatten(v, (*path, ("i", i))))
     elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
-        out[prefix or "value"] = float(obj)
+        out[path or (("k", "value"),)] = float(obj)
     return out
+
+
+def fmt_path(path):
+    parts = []
+    for kind, val in path:
+        if kind == "i":
+            parts.append(f"[{val}]")
+        else:
+            parts.append(f".{val!r}" if ("." in val or "[" in val) else (f".{val}" if parts else val))
+    return "".join(parts).lstrip(".")
 
 
 def run_tolerance(args):
@@ -43,9 +53,9 @@ def run_tolerance(args):
     if missing or extra:
         print(f"FAIL: key mismatch (missing={len(missing)}, extra={len(extra)})")
         if missing:
-            print("  missing:", ", ".join(missing[:5]))
+            print("  missing:", ", ".join(fmt_path(k) for k in missing[:5]))
         if extra:
-            print("  extra:", ", ".join(extra[:5]))
+            print("  extra:", ", ".join(fmt_path(k) for k in extra[:5]))
         sys.exit(1)
 
     worst_rel, worst_abs, worst_key = 0.0, 0.0, None
@@ -68,11 +78,11 @@ def run_tolerance(args):
     if failures:
         print(f"FAIL: {len(failures)}/{len(ref)} values exceeded rtol={args.rtol}, atol={args.atol}")
         for k, r, c, ad, rd in failures[:10]:
-            print(f"  {k}: ref={r:.8g} cand={c:.8g} abs={ad:.3e} rel={rd:.3e}")
+            print(f"  {fmt_path(k)}: ref={r:.8g} cand={c:.8g} abs={ad:.3e} rel={rd:.3e}")
         sys.exit(1)
 
     print(f"PASS: {len(ref)} values within rtol={args.rtol}, atol={args.atol} "
-          f"(worst rel={worst_rel:.3e} at {worst_key}, worst abs={worst_abs:.3e})")
+          f"(worst rel={worst_rel:.3e} at {fmt_path(worst_key) if worst_key else 'none'}, worst abs={worst_abs:.3e})")
 
 
 def run_welch(args):
@@ -87,7 +97,7 @@ def run_welch(args):
         n1, m1, s1 = args.n1, args.mean1, args.std1
         n2, m2, s2 = args.n2, args.mean2, args.std2
 
-    se = math.sqrt((s1 * s1) / n1 + (s2 * s2) / n2)
+    se = math.hypot(s1 / math.sqrt(n1), s2 / math.sqrt(n2))
     z = 0.0 if se == 0.0 and m1 == m2 else ((m2 - m1) / se if se > 0 else float("inf"))
     p_two = math.erfc(abs(z) / math.sqrt(2.0))
     ok = abs(z) <= args.z_max
