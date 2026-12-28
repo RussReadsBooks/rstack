@@ -29,6 +29,7 @@ LINE_BLUEPRINTS = {
         ("and it's way too readable.", 1.08, 0, [], 0.0),
     ],
     ("1", 1): [
+        ("From the maker of deslop-figures,", 1.20, 170, [], 0.0),
         ("slop-figures ruins it in one shot.", 1.12, 0, [], 0.0),
     ],
     ("2", 0): [
@@ -74,6 +75,7 @@ PHONEME_FIXES = [
     (r"\bwˈɪlk\b", "wˈɪlkə"),
     (r"mˈætplətlˌɪb", "mˈætplɑːtlˌɪb"),
     (r"dˈɛsləp", "dˌiːslˈɑːp"),
+    (r"dˈɛsləpfˌɪɡ", "dˌiːslˈɑːpfˌɪɡ"),
     (r"ˈɑːɹstˈæk", "ˈɑːɹstˌæk"),
     (r"ˈæksᵻz", "ˈæksiːz"),
     (r"ɡˈɪt hˈʌb", "ɡˈɪthˌʌb"),

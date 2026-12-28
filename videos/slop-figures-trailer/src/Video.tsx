@@ -4,7 +4,7 @@ import { lin } from "./anim";
 import { FontFaceStyles } from "./components/kit";
 import { BOOKS_CONVERGE_FRAME, Books } from "./scenes/Books";
 import { CTA, FINALE_AT, STAR_CLICK_FRAME } from "./scenes/CTA";
-import { FLAW_FRAMES, HeroWipe, PRO_FRAMES } from "./scenes/HeroWipe";
+import { FLAW_FRAMES, HERO_WIPE_START, HeroWipe, PRO_FRAMES } from "./scenes/HeroWipe";
 import { Slideshow, WIPE_AUDIO_FRAMES } from "./scenes/Slideshow";
 import { BG, FONT, MUTED, TEXT } from "./theme";
 import { ORDER, SceneKey, T, TOTAL_FRAMES, sceneStart } from "./timeline";
@@ -71,7 +71,7 @@ const SceneFade: React.FC<{ duration: number; last?: boolean; children: React.Re
 const at = (k: SceneKey, f = 0) => sceneStart[k] + f;
 
 const Soundtrack: React.FC = () => {
-  const wipeStart = T.hero.starts[1] - 2;
+  const wipeStart = HERO_WIPE_START;
   const beatFrom = at("hero", wipeStart);
   const beatLen = TOTAL_FRAMES - beatFrom;
 

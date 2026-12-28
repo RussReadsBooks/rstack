@@ -15,8 +15,11 @@ const FLAWS = [
 
 export const FLAW_FRAMES = FLAWS.map((fl) => fl.at);
 
+/** Beat drop & crimson wipe hit right on "slop-figures ruins it in one shot." */
+export const HERO_WIPE_START = during(T.hero, 1, 0.46);
+
 // Rapid-fire crime achievement badges slamming on as the crimson wipe completes
-const PRO_BASE = T.hero.ends[1] - 12;
+const PRO_BASE = T.hero.ends[1] - 10;
 const CRIMES = [
   {
     at: PRO_BASE,
@@ -164,9 +167,11 @@ export const HeroWipe: React.FC = () => {
   const f = useCurrentFrame();
   const t = T.hero;
 
-  const wipeStart = t.starts[1] - 2;
-  const wipeEnd = during(t, 1, 0.80);
+  const makerCue = t.starts[1] - 2;
+  const wipeStart = HERO_WIPE_START;
+  const wipeEnd = during(t, 1, 0.90);
   const progress = smooth(f, wipeStart, wipeEnd);
+  const inMaker = f >= makerCue;
   const inAfter = f >= wipeStart;
   const cleanFade = 1 - lin(f, wipeStart - 4, wipeStart + 4);
 
@@ -174,17 +179,21 @@ export const HeroWipe: React.FC = () => {
     <AbsoluteFill>
       <Backdrop speed={inAfter ? 0.34 : 0.18} tint={inAfter ? BEFORE_RED : AFTER_GREEN} />
       <SceneHeader
-        kicker={inAfter ? "SLOP-FIGURES · ONE-SHOT SABOTAGE" : "THE PROBLEM"}
+        kicker={inAfter ? "FROM THE MAKER OF DESLOP-FIGURES · SLOP-FIGURES" : inMaker ? "FROM THE MAKER OF DESLOP-FIGURES" : "THE PROBLEM"}
         title={
           inAfter
             ? "Ruined in one shot with slop-figures"
-            : "Ask AI for a clean figure, and it's way too readable"
+            : inMaker
+              ? "From the maker of deslop-figures..."
+              : "Ask AI for a clean figure, and it's way too readable"
         }
-        color={inAfter ? BEFORE_RED : AFTER_GREEN}
+        color={inAfter ? BEFORE_RED : inMaker ? AMBER : AFTER_GREEN}
         subtitle={
           inAfter
             ? "Same Rocket Propellants data · certified chart crime by sf.check()"
-            : "Clean deslop-figures Ashby plot · five readability warnings caught"
+            : inMaker
+              ? "Meet its evil twin: slop-figures"
+              : "Clean deslop-figures Ashby plot · five readability warnings caught"
         }
       />
 

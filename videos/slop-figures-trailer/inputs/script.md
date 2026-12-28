@@ -7,9 +7,9 @@ Target runtime: ~37 to 39 seconds at 1920x1080 and 30 fps.
 ## 1. Hero clean-to-slop leader
 
 > Ask AI for a clean figure, and it's way too readable.
-> slop-figures ruins it in one shot.
+> From the maker of deslop-figures, slop-figures ruins it in one shot.
 
-Visual: opens on the clean `deslop-figures` Rocket Propellants Ashby plot (`15-propellant-trade-space`) while five "accidental readability" warning stamps slam on (`White background`, `Direct labels`, `Only one font`, `Proper math text`, `No starburst`). On Line 1, the stamps clear, the beat drops, and a glowing crimson scanner swipes left to right, turning the clean Ashby plot into `11-propellant-trade-space-slop`. Then, for ~2 seconds with pure music and ascending chimes, six crimson crime badges slam onto the ruined plot and light up the right rail.
+Visual: opens on the clean `deslop-figures` Rocket Propellants Ashby plot (`15-propellant-trade-space`) while five "accidental readability" warning stamps slam on (`White background`, `Direct labels`, `Only one font`, `Proper math text`, `No starburst`). On "From the maker of deslop-figures," the stamps clear and the kicker reveals the tie-in. Right on "slop-figures ruins it in one shot," the beat drops and a glowing crimson scanner swipes left to right, turning the clean Ashby plot into `11-propellant-trade-space-slop`. Then, for ~2 seconds with pure music and ascending chimes, six crimson crime badges slam onto the ruined plot and light up the right rail.
 
 Source: `skills/deslop-figures/examples/15-propellant-trade-space/figure.png`; `skills/slop-figures/examples/11-propellant-trade-space-slop/figure.png`.
 

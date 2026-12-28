@@ -85,7 +85,7 @@ export const CTA: React.FC = () => {
                 slop-<span style={{ color: BEFORE_RED }}>figures</span>
               </div>
               <div style={{ fontFamily: FONT, fontSize: 23, color: MUTED, marginTop: 6 }}>
-                Free, MIT-licensed skill inside the <span style={{ color: TEXT, fontWeight: 700 }}>rstack</span> plugin
+                From the maker of <span style={{ color: AFTER_GREEN, fontWeight: 700 }}>deslop-figures</span> · free, MIT-licensed skill inside <span style={{ color: TEXT, fontWeight: 700 }}>rstack</span>
               </div>
             </div>
           </div>
@@ -247,7 +247,7 @@ export const CTA: React.FC = () => {
                 letterSpacing: -0.2,
               }}
             >
-              featuring <span style={{ color: TEXT, fontWeight: 700 }}>slop-figures</span> · free &amp; open source (MIT)
+              featuring <span style={{ color: TEXT, fontWeight: 700 }}>deslop-figures</span> &amp; <span style={{ color: TEXT, fontWeight: 700 }}>slop-figures</span> · free &amp; open source (MIT)
             </div>
           </div>
 
