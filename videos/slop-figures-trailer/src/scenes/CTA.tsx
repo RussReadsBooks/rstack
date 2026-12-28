@@ -124,7 +124,7 @@ export const CTA: React.FC = () => {
             >
               ✕ slop-figures
             </div>
-            <span style={{ fontFamily: FONT, fontSize: 24, color: MUTED }}>· free &amp; open source (MIT)</span>
+            <span style={{ fontFamily: FONT, fontSize: 24, color: MUTED }}>· free open-source plugin (MIT)</span>
           </div>
         </div>
 

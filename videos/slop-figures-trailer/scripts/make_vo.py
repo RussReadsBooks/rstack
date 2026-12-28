@@ -49,7 +49,7 @@ LINE_BLUEPRINTS = {
         ("while keeping your underlying data real.", 1.16, 0, [], 0.0),
     ],
     ("4", 0): [
-        ("Both slop-figures and deslop-figures are free in Russell Newman's rstack.", 1.18, 0, [(r"ɹˈʌsəl nˈuːmənz", "ɹˌʌsəlnˈuːmənz")], 0.0, 35),
+        ("Both slop-figures and deslop-figures are free inside Russell Newman's rstack plugin.", 1.20, 0, [(r"ɹˈʌsəl nˈuːmənz", "ɹˌʌsəlnˈuːmənz")], 0.0, 35),
     ],
     ("4", 1): [
         ("Grab rstack,", 1.16, 180, [], 0.0),

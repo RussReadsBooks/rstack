@@ -32,9 +32,9 @@ Source: `skills/slop-figures/influences.md`; `skills/slop-figures/SKILL.md`.
 
 ## 4. Call to action
 
-> Both slop-figures and deslop-figures are free in Russell Newman's rstack.
+> Both slop-figures and deslop-figures are free inside Russell Newman's rstack plugin.
 > Grab rstack, and ruin a figure on purpose.
 
-Visual: beat hit straight into the clean `rstack` finale billboard: big `rstack` mark and wordmark, `deslop-figures & slop-figures · free & open source (MIT)`, `github.com/RussReadsBooks/rstack`, the animated GitHub Star click, and `russellnewman.com` underneath.
+Visual: beat hit straight into the clean `rstack` finale billboard: big `rstack` mark and wordmark, `deslop-figures & slop-figures · free open-source plugin (MIT)`, `github.com/RussReadsBooks/rstack`, the animated GitHub Star click, and `russellnewman.com` underneath.
 
 Source: `README.md`, "Install", "Skills", and "License".
