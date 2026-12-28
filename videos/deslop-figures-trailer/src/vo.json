@@ -1,0 +1,45 @@
+{
+ "1": [
+  {
+   "text": "Ask AI for a figure, and you get slop.",
+   "file": "vo/s01-00.wav",
+   "sec": 2.369
+  },
+  {
+   "text": "deslop-figures fixes it in one shot.",
+   "file": "vo/s01-01.wav",
+   "sec": 2.042
+  }
+ ],
+ "2": [
+  {
+   "text": "Over thirty-five matplotlib helpers, twenty graphical linting rules, and bundled fonts that never break across Windows, Mac, or Linux.",
+   "file": "vo/s02-00.wav",
+   "sec": 7.313
+  },
+  {
+   "text": "Zero overlapping labels, zero clipped axes, and zero chartjunk. Every figure comes out ready to survive a tough design review.",
+   "file": "vo/s02-01.wav",
+   "sec": 7.063
+  }
+ ],
+ "3": [
+  {
+   "text": "Forty years of Edward Tufte and classic graphics, plus Russell Newman's fifteen years in aerospace.",
+   "file": "vo/s03-00.wav",
+   "sec": 5.242
+  }
+ ],
+ "4": [
+  {
+   "text": "deslop-figures is a free, MIT-licensed skill inside the rstack plugin, working offline in every major coding agent.",
+   "file": "vo/s04-00.wav",
+   "sec": 6.798
+  },
+  {
+   "text": "Install Russell Newman's rstack, and never fix a figure by hand again.",
+   "file": "vo/s04-01.wav",
+   "sec": 3.677
+  }
+ ]
+}

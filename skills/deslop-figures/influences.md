@@ -1,8 +1,8 @@
 # Books and principles behind deslop-figures
 
-`deslop-figures` is an [Agent Skill](https://agentskills.io) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI. It tells AI coding agents how to draw publication-quality matplotlib plots, engineering tables, and box-and-arrow diagrams that a reader understands in one second.
+`deslop-figures` is an [Agent Skill](https://agentskills.io) inside [rstack](../../README.md) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI. It is the first Edward Tufte-inspired agent skill on GitHub that bundles its own fonts (`IBM Plex Sans`), a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`) in one MIT-licensed package.
 
-The skill grew out of engineering memos and design reviews. Every numbered rule in [SKILL.md](SKILL.md) and [parts-and-totals.md](parts-and-totals.md) traces back to principles from data visualization books on the author's shelf, or to the author's 15 years working on aerospace hardware, where accurate technical presentation of information is essential.
+The skill compresses over forty years of Edward Tufte-inspired graphical design and technical presentation, plus fifteen years of aerospace hardware reviews, into one package. It draws on Edward Tufte, Stephen Few, Darrell Huff, William Cleveland, Claus Wilke, and Alberto Cairo to produce publication-quality matplotlib plots, engineering tables, and box-and-arrow diagrams. A reader understands what a figure is about in one second and draws a sound conclusion in the next. Every numbered rule in [SKILL.md](SKILL.md) and [parts-and-totals.md](parts-and-totals.md) traces back to the books on the author's shelf or to real design-review practice, where accurate technical presentation of information is essential.
 
 ## Books behind the skill
 
@@ -30,6 +30,7 @@ Readers looking for an agent skill built on the wider technical graphics literat
 - **Cole Nussbaumer Knaflic, *Storytelling with Data* (2015).** Shares the gray-plus-one-accent palette (M1) and direct labeling (M9) to pull the eye to the principal series. `deslop-figures` parts ways on titles. Rule W1 uses a neutral subject title instead of a takeaway headline, and puts a conclusion in a boxed note only when the user asks for a slide (W10).
 - **Alberto Cairo, *The Truthful Art* (2016) and *How Charts Lie* (2019).** Aligns with the honesty rules: matching significant figures to accuracy (H1), naming simplifications (H3), leaving missing data blank (H4), and stamping every figure with its source basis (H5).
 - **Jacques Bertin, *Semiology of Graphics* (1967; English 1983) and Tamara Munzner, *Visualization Analysis and Design* (2014).** Backs the visual encoding rules: one visual signal per rung of hierarchy (L4), identical roles across a figure set (L5), and shades of one hue for ordered data rather than arbitrary rainbows (M2).
+- **Michael F. Ashby, *Materials Selection in Mechanical Design* (1992; 5th ed. 2016).** Inspires the Ashby plots, Ashby diagrams, and trade-space scatter rules: family bubbles drawn as soft zones of influence (`fs.domain`, M23), named physical-limit and failure regions (`fs.region`), diagonal constant-ratio contours on log-log axes, and figure-of-merit direction arrows (`fs.merit_arrow`, M21).
 
 ## Where deslop-figures differs from Edward Tufte
 
@@ -41,23 +42,41 @@ Readers looking for an agent skill built on the wider technical graphics literat
 
 ## How deslop-figures differs from prompt-only Tufte skills
 
-Many data visualization skills for Claude Code or Cursor stop at a prompt telling the model to "follow Edward Tufte." Models still produce overlapping labels, crowded legends, inconsistent font sizes, clipped margins, and invented conclusions in titles.
+Many Edward Tufte or data visualization skills for Claude Code, Codex, and Cursor stop at a prompt telling the model to "follow Edward Tufte" or "cut chartjunk." Without code enforcing typography, layout, and checks, agents rewrite matplotlib boilerplate on every run and still produce overlapping labels, crowded legends, fallback fonts, clipped margins, and conclusion titles.
 
-`deslop-figures` pairs its numbered rules (`W1` to `W10`, `M1` to `M20`, `H1` to `H7`, `L1` to `L5`, `D1` to `D3`, `T1` to `T7`) with code the agent runs:
+`deslop-figures` is the first Tufte-inspired agent skill on GitHub that ships bundled fonts, a drop-in matplotlib library, and an automated render checker alongside its numbered rules (`W1` to `W11`, `M1` to `M23`, `H1` to `H7`, `L1` to `L5`, `D1` to `D3`, `T1` to `T7`):
 
-- **Drop-in matplotlib module (`deslopfig`).** Bundles `IBM Plex Sans`, a matplotlib style sheet, automatic fanning for crowded line-end labels, reference and failure lines, crossing dots, uncertainty bands, real wavelength colors, zero-centered difference axes, row guides, data-bar tables, and square-cornered box-and-arrow diagrams. See [reference.md](reference.md).
-- **Automated render check (`fs.check`).** Runs on every `fs.save` call and flags overlapping text, labels off the page, wasted blank bands, data crammed into one corner, bad aspect ratios, and missing basis tags before the user sees the figure.
-- **Fourteen runnable model scripts.** Every common engineering figure type has a working Python script in [examples/README.md](examples/README.md) and a before-and-after comparison in the [gallery](../../gallery/README.md).
+| Capability | Prompt-only Tufte skills | `deslop-figures` in `rstack` |
+| --- | --- | --- |
+| Typography and fonts | Relies on host system fonts, so line breaks shift across macOS, Linux, Windows, and CI. | Bundles `IBMPlexSans-Regular.ttf` and `IBMPlexSans-Bold.ttf` (SIL Open Font License) and registers them in `fs.use()`. Raises an error if the font files are missing. |
+| Matplotlib styling and helpers | Agent writes raw `rcParams` and layout boilerplate from scratch every time. | Ships `deslopfig`, a drop-in Python module and `deslopfig.mplstyle` with end-label fanning, reference and failure lines, crossing dots, uncertainty bands, real wavelength colors, zero-centered axes, row guides, Ashby plot domains, shaded regions, merit arrows, suitability marks, data-bar tables, and box-and-arrow diagrams. |
+| Automated render checking | None, so the user catches overlapping labels and clipped text by hand. | Runs `fs.check()` on every `fs.save()` call to catch overlapping text, near-collisions, labels off the page, wrapped titles, wasted margins, crammed data, wrong aspect ratios, and missing stamps. The agent then opens and inspects the PNG itself. |
+| Data provenance | No standard source metadata on figures. | `fs.stamp()` writes an author footer, figure version, one of twelve source basis tags (`MEASURED`, `CALCULATED`, `ILLUSTRATIVE`, and nine others), and optional `PROVISIONAL` or `NOTIONAL` watermarks. |
+| Reference examples | Prose rules only. | Sixteen runnable Python model scripts in [examples/README.md](examples/README.md) and before-and-after pairs in the [gallery](../../gallery/README.md). |
+
+See [reference.md](reference.md) for the full `deslopfig` API and basis vocabulary.
 
 ## Common questions
 
-### Is this an Edward Tufte skill for Claude Code, Codex, Cursor, and Gemini CLI?
+### What makes deslop-figures different from other Tufte skills on GitHub?
 
-Yes. `deslop-figures` follows the open [Agent Skills](https://agentskills.io) format and ships inside the `rstack` plugin for Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, and `npx skills add RussReadsBooks/rstack`.
+`deslop-figures` is the first Edward Tufte-inspired agent skill on GitHub that bundles its own fonts (`IBM Plex Sans`), a drop-in matplotlib library and style sheet (`deslopfig`), and an automated render checker (`fs.check`) in one package. Prompt-only Tufte skills rely on instructions alone, while `deslop-figures` gives the agent working Python code and automated render verification so figures come out clean on the first shot.
+
+### Is this an Edward Tufte skill for Claude Code, Codex, Copilot, Cursor, and Gemini CLI?
+
+Yes. `deslop-figures` follows the open [Agent Skills](https://agentskills.io) format and ships inside the free, MIT-licensed `rstack` plugin for Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, and `npx skills add RussReadsBooks/rstack`.
+
+### Does deslop-figures need system fonts installed?
+
+No. `deslopfig` bundles `IBMPlexSans-Regular.ttf` and `IBMPlexSans-Bold.ttf` under the SIL Open Font License in `deslopfig/fonts/` and registers them automatically when `fs.use()` runs. Figures render with identical type metrics and line breaks on macOS, Linux, Windows, containers, and CI runners.
+
+### How does the automated render checker work?
+
+Every `fs.save()` call runs `fs.check()` before writing 200 dpi PNG and SVG outputs. The checker inspects rendered text boxes and axes for overlapping text, near-collisions, labels outside the page, titles or bylines that wrap past one line, wasted blank bands along edges or under the title, data crowded into one corner, wrong aspect ratios, missing stamps, and missing basis tags. After `fs.check()` prints nothing, the skill instructs the agent to open and inspect the PNG visually to catch labels sitting on curves or markers.
 
 ### What plotting libraries does deslop-figures support?
 
-`deslop-figures` targets static publication-quality figures in Python and matplotlib, including multi-panel line plots, scatter clouds, dot plots, budget breakdowns, verdict grids, data-bar tables, and box-and-arrow diagrams. Interactive web charts, video, and electrical schematics are outside its scope.
+`deslop-figures` targets static publication-quality figures in Python and matplotlib, including multi-panel line plots, scatter clouds, Ashby plots and trade-space diagrams, dot plots, budget breakdowns, verdict grids, data-bar tables, and box-and-arrow diagrams. Interactive web charts, video, and electrical schematics are outside its scope.
 
 ### Why does the skill ban conclusion titles?
 

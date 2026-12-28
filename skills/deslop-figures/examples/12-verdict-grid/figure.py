@@ -47,7 +47,8 @@ def goal_text(p):
     s = PRODUCTS[p]
     if s.get("goal_response") is not None:
         return f"≥ {number(s['goal_response'])}"
-    return f"±{number(s['goal'])} {UNITS[s['unit']]}"
+    unit = UNITS[s["unit"]].replace("²", r"$^2$")
+    return f"±{number(s['goal'])} {unit}"
 
 
 def cell_value(r):

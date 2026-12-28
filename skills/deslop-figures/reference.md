@@ -1,6 +1,6 @@
 # deslopfig reference
 
-The mechanics for [SKILL.md](SKILL.md). [examples/README.md](examples/README.md) lists fourteen model figures, each with the script that draws it. A model's script is the fastest way to see a call in use.
+The mechanics for [SKILL.md](SKILL.md). [examples/README.md](examples/README.md) lists sixteen model figures, each with the script that draws it. A model's script is the fastest way to see a call in use.
 
 ## A whole figure
 
@@ -54,7 +54,7 @@ basis  = "MEASURED, FITTED, FORECAST"  # this project's own basis tags, or "off"
 | `fs.stack(heights=(1.5, 1.5), sharex=False)`                | Plots stacked on one page, top first, with heights in inches. Keep each as short as its data allows.                                                                                                                                                                                                |
 | `fs.add_axes(fig, left, bottom, width, height)`             | One styled plot at a place given in inches, for stacked plots of different heights and other layouts the two calls above do not cover.                                                                                                                                                              |
 | `fs.canvas(height=4.5)`                                     | A blank page in inches for diagrams and tables.                                                                                                                                                                                                                                                     |
-| `fs.log_axes(ax, x=True, y=True, dense=False, powers=True)` | Log scales labeled in powers of ten: 10⁻², 10⁻¹, 10⁰. `powers=False` writes 0.01, 0.1, 1. `dense=True` labels 1, 2 and 5 in each decade as plain numbers, for an axis under two decades.                                                                                                            |
+| `fs.log_axes(ax, x=True, y=True, dense=False, powers=True, half_decades=False)` | Log scales labeled in powers of ten: 10⁻², 10⁻¹, 10⁰. `powers=False` writes 0.01, 0.1, 1. `dense=True` labels 1, 2 and 5 in each decade as plain numbers, for an axis under two decades. `half_decades=True` (or `"x"`/`"y"`) puts major grid lines and plain tick labels at 1 and 5 in each decade (`5`, `10`, `50`, `100`, `500`), with faint minor grid lines at 2, 3, 4, 6, 7, 8, 9. |
 | `fs.count_axis(ax, "x")`                                    | Whole-number ticks and no minor grid, for counts of things.                                                                                                                                                                                                                                         |
 | `fs.zero_axis(ax)`                                          | For a plot of differences. The dark axis line and its ticks go to zero, and the line at the bottom of the plot goes away. Tick labels stay at the bottom. Set the limits first.                                                                                                                     |
 | `fs.row_axis(ax, labels, bold=())`                          | A y-axis of named rows, top row first, with row i at y = i. No tick marks and no horizontal grid. `bold` lists the rows whose labels are bold, such as a total. Call it after `fs.log_axes`. Returns the row positions.                                                                             |
@@ -88,7 +88,7 @@ The title sits 0.36 in below the top of the page and the byline 0.67 in. On a ca
 | `fs.VERDICTS` | (fill, edge, text color, border) for the four cells of a verdict grid: good, undecided, miss, no measurement. |
 | `fs.BEFORE`, `fs.AFTER` | Red and green, for the labels over a before and an after of the same thing. |
 | `fs.PRINCIPAL_INK` | The principal line in dark ink and thinner, for a jagged curve or a figure whose colors mean real things. |
-| `fs.GROUPS["blue"]` | (edge, fill) pairs for peers: blue, green, orange, violet, teal, gold. |
+| `fs.GROUPS["blue"]` | (edge, fill) pairs for peers: blue, green, orange, violet, teal, gold, brown. |
 | `fs.SHADES` | Six shades of one hue, dark to light, for an ordered variable. |
 | `fs.label_ends(ax, items, shift=0)` | Names lines at their right ends. Fans them out on leaders when they crowd. Labels from earlier `reference_line` calls join the fan, so call `reference_line` first. |
 | `fs.wavelength_color(nm)` | The real color of light at a wavelength, muted. Brown past about 760 nm. |
@@ -96,6 +96,10 @@ The title sits 0.36 in below the top of the page and the byline 0.67 in. On a ca
 | `fs.crossing(ax, x, y, text, side)` | Dot plus number. `side="right"` puts the number up and right of the dot, `"left"` down and left. Pick the free side. |
 | `fs.band(ax, t, lo, hi, along="x")` | Uncertainty band. `along="y"` for profiles against altitude. |
 | `fs.note(ax, text, xy, xytext)` | The boxed conclusion note, for when the user asks for the conclusion spelled out. |
+| `fs.merit_arrow(ax, tail, tip, text="Figure of Merit", coords="axes")` | Wide translucent green block arrow for a two-metric plot (such as an Ashby plot, Ashby diagram, or trade-space scatter), sized from `fs.measure(text)` so the white text never crowds the shaft. Pass `coords="data"` to align directly to a data contour. |
+| `fs.trade_marks(ax, items, merit=(1, 1), size=5.8)` | Suitability-encoded scatter marks for an Ashby plot: `(x, y, color, kind)` with `kind` in `"peer"` (solid dot), `"caveat"` (pale dotted ring), or `"ruled_out"` (cross). Adds thin white halos and sorts along `merit` so higher-merit points draw on top. Set axis limits first. |
+| `fs.domain(ax, xs, ys, color, pad=0.21, stiffness=0.004, alpha=0.16)` | Ashby plot family domain around a cluster of points: a Fourier-smoothed support envelope in physical inches with no edge stroke. Set axis limits first. `color` takes a `GROUPS` key or any color string. |
+| `fs.region(ax, x, y1, y2, text="", xy=None, color=GRAY, alpha=0.09)` | Named shaded zone on an Ashby plot or trade-space figure. Use the default `GRAY` for a physically impossible zone no design can enter, and `color=fs.RED` for a reachable failure or hazard zone. |
 
 Unpainted lines come out gray. Color is a decision you make per line.
 
@@ -113,7 +117,7 @@ Unpainted lines come out gray. Color is a decision you make per line.
 | Call | Does |
 |---|---|
 | `fs.stamp(fig, version, basis=None, watermark=None)` | The footer: the project's corner, the basis tag and "Figure V1.0". `basis` takes one value from the list below, or `False` for a diagram or a project that uses no tags. `watermark=` takes PROVISIONAL or NOTIONAL, from the list below, for a figure that is not the plan. |
-| `fs.check(fig)` | Returns a list: text off the page, text on text, text that nearly touches, a title or byline that does not fit one line, a blank band at a page edge or under the title, limits that leave the data and its labels in a corner, a page taller than it is wide, a missing stamp, a missing basis tag. |
+| `fs.check(fig)` | Returns a list: text off the page, text on text, text that nearly touches, a title or byline that does not fit one line, flat-text units or formulas, Unicode superscripts or subscripts, missing font glyphs, a blank band at a page edge or under the title, limits that leave the data and its labels in a corner, a page taller than it is wide, a missing stamp, a missing basis tag. |
 | `fs.save(fig, path, tall=False)` | Runs `check`, writes PNG at 200 dpi and SVG. Refuses a figure with no stamp. |
 
 ## Basis
@@ -151,7 +155,7 @@ A watermark is the large word across a figure. It says the figure is not the pla
 - `fs.use()` raises if the font files are missing. Copy the whole `deslopfig/` folder, `fonts/` included. A silent fallback font changes every line break.
 - `plt.style.use(...)` and `sns.set_theme()` wipe the house style. Call `fs.use()` after them, or leave them out.
 - `bbox_inches="tight"` changes the page size. `fs.save` keeps the design width.
-- IBM Plex Sans has no superscript minus. Write powers with math text: `r"$10^{-15}$"`.
+- Write every superscript and subscript with matplotlib math text (`r"in$^3$"`, `r"m$^{-2}$"`, `r"CO$_2$"`, `r"I$_{sp}$"`, `r"$10^{-15}$"`). `deslopfig` renders math text in IBM Plex Sans, so every script matches the house font and avoids missing Unicode glyphs such as superscript minus.
 - `fs.check` measures text boxes only. A label can pass and still lie across a curve or a marker. Open the PNG.
 - Grids of cells and swatch keys have no helper. Draw them on `fs.canvas` with `matplotlib.patches.Rectangle` and `ax.text`.
 

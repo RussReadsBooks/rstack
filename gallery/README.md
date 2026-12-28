@@ -1,6 +1,8 @@
 # Before and after
 
-A reader should know what a figure is about in one second, and draw a sound conclusion a few seconds later. The [deslop-figures](../skills/deslop-figures/SKILL.md) skill redraws matplotlib plots, tables, and diagrams to pass that test with Edward Tufte's data-ink principles, Stephen Few's dot plots and tables, and chart-honesty rules from Darrell Huff and Gerald Everett Jones. Each pair shows a figure as an AI agent first drew it, and the same data redrawn by the skill. See [influences.md](../skills/deslop-figures/influences.md) for the full reading list.
+A reader should know what a figure is about in one second, and draw a sound conclusion in the next. The [deslop-figures](../skills/deslop-figures/SKILL.md) skill is the first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`). It redraws matplotlib plots, data-bar tables, and box-and-arrow diagrams using Edward Tufte's data-ink principles, dot plots over bar charts, direct labeling, and chart-honesty rules. Each pair shows a figure as an AI agent first drew it, and the same data redrawn by the skill. See [influences.md](../skills/deslop-figures/influences.md) for the full reading list.
+
+https://github.com/user-attachments/assets/1d670a4d-5224-4b33-8317-5c3547eb2025
 
 ## 1. Sky spectrum and channels
 
@@ -85,3 +87,15 @@ A table with data bars. Every row is the same kind of thing, so each column read
 A box-and-arrow diagram, with a noun on each arrow for what is handed over.
 
 ![After](../skills/deslop-figures/examples/14-data-product-diagram/figure.png)
+
+## 15. Rocket propellants Ashby plot
+
+Soft family domains replace the legend, ruled-out hypergolics become crosses, and a figure-of-merit arrow points along the diagonal.
+
+![Before in red, after in green](pairs/15-propellant-trade-space.png)
+
+## 16. Battery trade space Ashby plot
+
+A dense log-log Ashby plot with soft family domains, a named physical-limit pulse regime, half-decade log ticks, dotted rings for caveat ratings, and a contour-aligned figure-of-merit arrow.
+
+![Before in red, after in green](pairs/16-battery-trade-space.png)
