@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -12,3 +16,57 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/check.py
+      - run: python3 -m compileall -q assets scripts skills videos
+      - run: python3 skills/setup-rstack/install.py --rules tk,questions --show > /dev/null
+
+  figures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib numpy pillow
+      - name: Import plotting libraries
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "skills/deslop-figures")
+          sys.path.insert(0, "skills/slop-figures")
+          import deslopfig
+          import slopfig
+          print("deslopfig", deslopfig.__version__)
+          print("slopfig imported")
+          PY
+      - name: Rebuild deslop-figures examples
+        run: |
+          python3 skills/deslop-figures/examples/run.py | tee /tmp/deslop-figures.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          lines = [ln for ln in Path("/tmp/deslop-figures.txt").read_text().splitlines() if ln.strip()]
+          expected = len(list(Path("skills/deslop-figures/examples").glob("*/figure.py")))
+          bad = [ln for ln in lines if not ln.endswith(" clean")]
+          if bad or len(lines) != expected:
+              raise SystemExit("deslop-figures examples failed:\n" + "\n".join(bad or lines))
+          PY
+      - name: Rebuild slop-figures examples
+        run: python3 skills/slop-figures/examples/run.py
+
+  trailers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [deslop-figures-trailer, slop-figures-trailer]
+    defaults:
+      run:
+        working-directory: videos/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: videos/${{ matrix.project }}/package-lock.json
+      - run: npm ci
+      - run: npm run lint

@@ -1,0 +1,41 @@
+{
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax"],
+  "autoReview": ["open", "push"],
+  "triggerOnDrafts": false,
+  "ignorePatterns": "**/package-lock.json\n**/node_modules/**\n**/output/**\n**/__pycache__/**\n**/*.pyc\n**/*.png\n**/*.jpg\n**/*.jpeg\n**/*.gif\n**/*.webp\n**/*.svg\n**/*.ttf\n**/*.npz\n**/*.mp4\ndrafts/**\nscratch/**\nvideos/**/public/vo/**\nvideos/**/public/music/**\nvideos/**/public/figures/**\nvideos/**/public/fonts/**\nvideos/**/public/brand/**",
+  "instructions": "Review for real bugs, regressions, edge cases, and security. Skip style and prose nits. This is a solo agent-skills repo. Flag a SKILL.md whose frontmatter name differs from its folder, a skill missing from the README, plugin manifests whose versions disagree, a CHANGELOG.md with no heading for that version, and a broken relative Markdown link. Do not rewrite the standing-rules block in AGENTS.md. For deslopfig and slopfig, flag public API breaks, missing bundled fonts, and checker regressions. Keep slop-figures manual-only. setup-rstack install.py must leave text outside the marker lines unchanged. For videos/, review Remotion source and manifests, not generated audio, synced public copies, or render output.",
+  "customContext": {
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "description": "Repo layout, skill-change checklist, writing rules, and standing-rules ownership."
+      },
+      {
+        "path": "skills/deslop-figures/SKILL.md",
+        "description": "deslop-figures contract and figure rules.",
+        "scope": ["skills/deslop-figures/**"]
+      },
+      {
+        "path": "skills/slop-figures/SKILL.md",
+        "description": "slop-figures contract. Manual-only parody skill.",
+        "scope": ["skills/slop-figures/**"]
+      },
+      {
+        "path": "skills/setup-rstack/SKILL.md",
+        "description": "How setup-rstack writes and updates standing rules.",
+        "scope": ["skills/setup-rstack/**", "AGENTS.md"]
+      }
+    ],
+    "rules": [
+      {
+        "rule": "A committed skill folder must contain SKILL.md whose frontmatter name matches the folder, and README.md must link that SKILL.md.",
+        "scope": ["skills/**", "README.md"]
+      },
+      {
+        "rule": "The version field in .claude-plugin/plugin.json, .cursor-plugin/plugin.json, and gemini-extension.json must match, and CHANGELOG.md must have a heading for that version.",
+        "scope": [".claude-plugin/**", ".cursor-plugin/**", "gemini-extension.json", "CHANGELOG.md"]
+      }
+    ]
+  }
+}
