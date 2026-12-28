@@ -2,6 +2,8 @@
 
 A reader should know what a figure is about in one second, and draw a sound conclusion in the next. The [deslop-figures](../skills/deslop-figures/SKILL.md) skill is the first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`). It redraws matplotlib plots, data-bar tables, and box-and-arrow diagrams using Edward Tufte's data-ink principles, dot plots over bar charts, direct labeling, and chart-honesty rules. Each pair shows a figure as an AI agent first drew it, and the same data redrawn by the skill. See [influences.md](../skills/deslop-figures/influences.md) for the full reading list.
 
+https://github.com/user-attachments/assets/1d670a4d-5224-4b33-8317-5c3547eb2025
+
 ## 1. Sky spectrum and channels
 
 The legend is gone. Each channel is a bar in the color of the light it passes, and each absorber is named on the curve.

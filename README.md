@@ -115,6 +115,8 @@ Install the rstack agent skills from https://github.com/RussReadsBooks/rstack us
 
 ## Gallery
 
+https://github.com/user-attachments/assets/1d670a4d-5224-4b33-8317-5c3547eb2025
+
 More figures as an AI agent first drew them, then redrawn with `deslop-figures` so a reader understands the subject in one second and draws a sound conclusion in the next. Every figure uses the bundled IBM Plex Sans fonts, the drop-in `deslopfig` matplotlib library, and the automated `fs.check` render checker. The rules follow Edward Tufte's data-ink principles, dot plots over bar charts, and direct labeling.
 
 ![Twilight sky spectrum, before and after](gallery/pairs/01-sky-spectrum.png)
