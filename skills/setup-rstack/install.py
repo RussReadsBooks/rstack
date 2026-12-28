@@ -87,7 +87,7 @@ def main():
     p.add_argument("--remove", action="store_true", help="take the rstack block out of the file")
     a = p.parse_args()
 
-    if a.show:
+    if a.show and not a.file:
         names = [] if a.remove or a.rules is None else parse_rules(a.rules)
         print(build(names) if names else "(no rules chosen)")
         return
@@ -128,6 +128,9 @@ def main():
             return
         names = [n for n in ORDER if n in had]
     else:
+        if a.show:
+            print(build(had) if had else "(no rules chosen)")
+            return
         if found:
             print(f"{path} holds these rstack rules: {', '.join(found[2]) or 'none named'}")
             missing = [n for n in ORDER if n not in found[2] and not (
@@ -140,6 +143,10 @@ def main():
         else:
             print(f"{path} does not exist yet.")
         print(f"The rules are: {', '.join(ORDER)}")
+        return
+
+    if a.show:
+        print(build(names) if names else "(no rules chosen)")
         return
 
     block = build(names) if names else ""

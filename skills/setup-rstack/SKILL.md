@@ -103,9 +103,9 @@ The answers map to rule names: 1A is `deslop-writing`, 2A is `questions`, 3A is 
 ## 4. Write
 
 - On a first run, or when the user changed existing rules, run `install.py FILE --rules NAMES` with the full chosen list separated by commas.
-- On a repeat run where the user is only adding newly available rules, run `install.py FILE --add NAMES` (which keeps and refreshes all existing rules automatically).
+- On a repeat run where the user is only adding newly available rules, run `install.py FILE --add NAMES` (which keeps and refreshes all existing rules automatically). If the user declines every newly offered rule (e.g., answers `6B` in a missing-rules-only prompt), keep their existing rules untouched (or run `install.py FILE --refresh`); never run `--remove`.
 - When the user chose "refresh", run `install.py FILE --refresh`.
-- When the user chose no rules, run `install.py FILE --remove`.
+- When the user explicitly asks to remove all rules (or chose none on a full review), run `install.py FILE --remove`.
 
 Follow what the script prints. It may name a section of the user's own that covers the same subject as a new rule, or marker lines it could not pair up, and it says what to do about each.
 
