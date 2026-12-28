@@ -170,10 +170,10 @@ def init_workspace(root):
     (root / ".rstack-compute").mkdir(exist_ok=True)
     gi = root / ".gitignore"
     gi_text = gi.read_text(encoding="utf-8") if gi.exists() else ""
-    additions = [line for line in (".rstack-compute/", ".cache/") if line not in gi_text]
+    additions = [line for line in (".rstack-compute/", ".cache/", "cache/") if line not in gi_text]
     if additions:
         gi.write_text((gi_text.rstrip("\n") + "\n" if gi_text.strip() else "") + "\n".join(additions) + "\n", encoding="utf-8")
-        created.append(".gitignore (added .rstack-compute/ and .cache/)")
+        created.append(".gitignore (added .rstack-compute/, .cache/, and cache/)")
     return created
 
 

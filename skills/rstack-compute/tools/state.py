@@ -188,6 +188,7 @@ def main():
     c_st.add_argument("--branch", required=True)
     c_st.add_argument("--thread", default=None)
     c_st.add_argument("--note", default=None)
+    c_st.add_argument("--stale-min", type=float, default=30.0, help="Staleness threshold in minutes (matches check --stale-min)")
     c_st.add_argument("--force", action="store_true", help="Take ownership even if a fresh running owner exists")
 
     c_hb = sub.add_parser("heartbeat", help="Update heartbeat and latest win")
@@ -230,7 +231,7 @@ def main():
         if a.cmd == "start":
             hb = parse_iso(st.get("heartbeat_utc"))
             age_min = (utc_now() - hb).total_seconds() / 60.0 if hb else None
-            if not a.force and st.get("status") == "running" and age_min is not None and age_min <= 30.0:
+            if not a.force and st.get("status") == "running" and age_min is not None and age_min <= a.stale_min:
                 print(f"ALREADY_RUNNING: owner on branch {st.get('branch')!r} (heartbeat {age_min:.1f}m ago); pass --force to override.")
                 sys.exit(2)
             st.update({
