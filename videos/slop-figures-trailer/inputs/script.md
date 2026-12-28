@@ -1,8 +1,8 @@
 # slop-figures: launch trailer (v1.0)
 
-An evil-twin ~40-second launch trailer for `slop-figures` inside `rstack`, mirroring `videos/deslop-figures-trailer/` scene for scene. Deadpan delivery sells pure anti-Tufte chart crimes while keeping every underlying number real and reassuring viewers that `disable-model-invocation: true` keeps the skill away from their real work.
+An evil-twin ~38-second launch trailer for `slop-figures` inside `rstack`, mirroring `videos/deslop-figures-trailer/` scene for scene. Deadpan delivery sells pure anti-Tufte chart crimes while keeping every underlying number real.
 
-Target runtime: ~39 to 41 seconds at 1920x1080 and 30 fps.
+Target runtime: ~37 to 39 seconds at 1920x1080 and 30 fps.
 
 ## 1. Hero clean-to-slop leader
 
@@ -26,15 +26,15 @@ Source: `skills/slop-figures/examples/*`; `skills/slop-figures/SKILL.md` (30 num
 
 > Forty years of Edward Tufte and classic graphics, systematically inverted, while keeping your underlying data real.
 
-Visual: the same six classic book covers fan across the shelf (Darrell Huff 1954, Edward Tufte 1983, Michael Ashby 1992, Stephen Few 2004, Claus Wilke 2019, Alberto Cairo 2019). Red `INVERTED` stamps slam onto Tufte, Ashby, Few, Wilke, and Cairo while a gold `10% BORROWED` stamp lands on Darrell Huff. `REAL DATA UNDERNEATH · ZERO STATISTICAL FRAUD` snaps on above the converging streams into the `slop-figures` (`MANUAL ONLY · /SLOP-FIGURES`) skill card.
+Visual: the same six classic book covers fan across the shelf (Darrell Huff 1954, Edward Tufte 1983, Michael Ashby 1992, Stephen Few 2004, Claus Wilke 2019, Alberto Cairo 2019). Red `INVERTED` stamps slam onto Tufte, Ashby, Few, Wilke, and Cairo while a gold `10% BORROWED` stamp lands on Darrell Huff. `REAL DATA UNDERNEATH · ZERO STATISTICAL FRAUD` snaps on above the converging streams into the `slop-figures` (`CERTIFIED CRIME`) skill card.
 
 Source: `skills/slop-figures/influences.md`; `skills/slop-figures/SKILL.md`.
 
 ## 4. Call to action
 
-> slop-figures is manual-only inside the free, MIT-licensed rstack plugin, so it never touches your real work unless you invoke slash slop-figures.
+> slop-figures is a free, MIT-licensed skill inside the rstack plugin, working offline in every major coding agent.
 > Install Russell Newman's rstack, and ruin a figure on purpose.
 
-Visual: beat hit. `rstack` mark + `slop-figures` header above the one-row platform strip (`Claude Code`, `Codex`, `GitHub Copilot`, `Gemini CLI`, `Cursor`, `skills.sh`, `MANUAL ONLY`), glowing install terminal typing the install command and explicit `/slop-figures` invocation, confirming `disable-model-invocation: true` and `sf.check() -> certified chart crime`. Then Phase 2 transitions into the clean big `rstack` finale billboard with `github.com/RussReadsBooks/rstack`, the animated GitHub Star click, and `russellnewman.com`.
+Visual: beat hit. `rstack` mark + `slop-figures` header above the one-row platform strip (`Claude Code`, `Codex`, `GitHub Copilot`, `Gemini CLI`, `Cursor`, `skills.sh`, `FREE · MIT`), glowing install terminal typing the Claude Code and `npx skills add` commands and confirming `slopfig check: certified chart crime`. Then Phase 2 transitions into the clean big `rstack` finale billboard with `github.com/RussReadsBooks/rstack`, the animated GitHub Star click, and `russellnewman.com`.
 
 Source: `README.md`, "Install", "Skills", and "License".

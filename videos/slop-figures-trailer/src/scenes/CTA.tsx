@@ -53,7 +53,7 @@ export const CTA: React.FC = () => {
     <AbsoluteFill>
       <Backdrop speed={inFinale ? 0.25 : 0.42} tint={inFinale ? RSTACK_BLUE : BEFORE_RED} />
 
-      {/* PHASE 1: Install commands + manual-only safety guarantee */}
+      {/* PHASE 1: Install commands & supported agents */}
       {phase1Fade > 0.01 && (
         <AbsoluteFill style={{ opacity: phase1Fade, transform: `scale(${1 - (1 - phase1Fade) * 0.04})` }}>
           {/* Compact top header */}
@@ -85,12 +85,12 @@ export const CTA: React.FC = () => {
                 slop-<span style={{ color: BEFORE_RED }}>figures</span>
               </div>
               <div style={{ fontFamily: FONT, fontSize: 23, color: MUTED, marginTop: 6 }}>
-                Manual-only joke skill inside the free, MIT-licensed <span style={{ color: TEXT, fontWeight: 700 }}>rstack</span> plugin
+                Free, MIT-licensed skill inside the <span style={{ color: TEXT, fontWeight: 700 }}>rstack</span> plugin
               </div>
             </div>
           </div>
 
-          {/* Supported agents + MANUAL ONLY strip */}
+          {/* Supported agents + FREE · MIT strip */}
           <div
             style={{
               position: "absolute",
@@ -131,47 +131,47 @@ export const CTA: React.FC = () => {
               style={{
                 padding: "9px 19px",
                 borderRadius: 999,
-                background: `${AMBER}22`,
-                border: `2px solid ${AMBER}`,
+                background: `${AFTER_GREEN}22`,
+                border: `2px solid ${AFTER_GREEN}`,
                 fontFamily: MONO,
                 fontSize: 16,
                 fontWeight: 700,
-                color: AMBER,
+                color: AFTER_GREEN,
                 letterSpacing: 1,
                 opacity: lin(f, 12, 22),
                 transform: `scale(${0.92 + 0.08 * pop(f, 12, 12)})`,
               }}
             >
-              MANUAL ONLY · MIT
+              FREE · MIT
             </div>
           </div>
 
-          {/* Install + explicit invocation terminal */}
+          {/* Install terminal paced steadily across Phase 1 */}
           <Terminal
             x={210}
             y={296}
             w={1500}
             h={410}
-            title="install rstack · slop-figures never triggers on real work"
+            title="install rstack · works offline in every major coding agent"
             size={27}
             glow={f >= confirmAt ? BEFORE_RED : AMBER}
             lines={[
-              { text: "# Install rstack (includes deslop-figures + slop-figures)", at: 10, color: MUTED, cps: 95 },
+              { text: "# Claude Code", at: 10, color: MUTED, cps: 90 },
               {
                 text: "/plugin install rstack --marketplace RussReadsBooks/rstack",
                 at: 20,
                 color: AFTER_GREEN,
                 bold: true,
-                cps: 78,
+                cps: 72,
               },
               { text: "", at: 66, cps: 90 },
-              { text: "# Invoke explicitly when you want a chart crime", at: 92, color: MUTED, cps: 88 },
-              { text: "/slop-figures", at: 122, color: AMBER, bold: true, cps: 36 },
+              { text: "# Any agent (Codex, Cursor, Copilot, Gemini CLI)", at: 72, color: MUTED, cps: 92 },
+              { text: "npx skills add RussReadsBooks/rstack", at: 96, color: TEAL, bold: true, cps: 68 },
               { text: "", at: confirmAt - 4, cps: 90 },
               {
-                text: "✓ disable-model-invocation: true (real work stays clean)",
+                text: "✓ Installed rstack (30 anti-Tufte rules · Papyrus + Comic Sans)",
                 at: confirmAt,
-                color: TEAL,
+                color: AMBER,
                 bold: true,
                 cps: 100,
               },
@@ -247,7 +247,7 @@ export const CTA: React.FC = () => {
                 letterSpacing: -0.2,
               }}
             >
-              featuring <span style={{ color: TEXT, fontWeight: 700 }}>slop-figures</span> · manual-only joke skill (MIT)
+              featuring <span style={{ color: TEXT, fontWeight: 700 }}>slop-figures</span> · free &amp; open source (MIT)
             </div>
           </div>
 

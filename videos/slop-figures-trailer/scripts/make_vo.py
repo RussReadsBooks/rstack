@@ -48,8 +48,8 @@ LINE_BLUEPRINTS = {
         ("while keeping your underlying data real.", 1.16, 0, [], 0.0),
     ],
     ("4", 0): [
-        ("slop-figures is manual-only inside the free, MIT-licensed rstack plugin,", 1.24, 210, [], 0.0),
-        ("so it never touches your real work unless you invoke slash slop-figures.", 1.24, 0, [], 0.0),
+        ("slop-figures is a free, MIT-licensed skill inside the rstack plugin,", 1.24, 220, [], 0.0),
+        ("working offline in every major coding agent.", 1.28, 0, [], 0.0),
     ],
     ("4", 1): [
         ("Install Russell Newman's rstack,", 1.14, 220, [(r"ɹˈʌsəl nˈuːmənz", "ɹˌʌsəlnˈuːmənz")], 0.0, 35),
@@ -63,7 +63,6 @@ SAY = [
     (r"\bslop-figures\b", "slop figures"),
     (r"\bdeslop-figures\b", "deslop figures"),
     (r"\banti-Tufte\b", "anti Tufte"),
-    (r"\bmanual-only\b", "manual only"),
     (r"\bMIT-licensed\b", "MIT licensed"),
     (r"\b3D\b", "three D"),
 ]

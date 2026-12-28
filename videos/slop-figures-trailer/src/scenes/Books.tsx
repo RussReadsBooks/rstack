@@ -240,13 +240,13 @@ export const Books: React.FC = () => {
           <BrandMark size={104} glow={RSTACK_BLUE} />
           <div>
             <div style={{ fontFamily: MONO, fontSize: 15, fontWeight: 700, color: BEFORE_RED, letterSpacing: 1.4 }}>
-              PACKAGED INTO ONE MANUAL-ONLY SKILL
+              PACKAGED INTO ONE SKILL
             </div>
             <div style={{ marginTop: 4, fontFamily: FONT, fontSize: 46, fontWeight: 700, color: TEXT, lineHeight: 1.05 }}>
               slop-<span style={{ color: ACCENT }}>figures</span>
             </div>
             <div style={{ marginTop: 8, fontFamily: FONT, fontSize: 22, color: MUTED, whiteSpace: "nowrap" }}>
-              Certified chart crimes on demand · disable-model-invocation: true
+              One-shot chart crimes · real data underneath
             </div>
           </div>
         </div>
@@ -254,18 +254,18 @@ export const Books: React.FC = () => {
           style={{
             padding: "12px 22px",
             borderRadius: 12,
-            background: readyLit ? `${AMBER}34` : `${AMBER}18`,
-            border: `2px solid ${AMBER}`,
-            boxShadow: readyLit ? `0 0 28px ${AMBER}66` : "none",
+            background: readyLit ? `${BEFORE_RED}34` : `${BEFORE_RED}18`,
+            border: `2px solid ${BEFORE_RED}`,
+            boxShadow: readyLit ? `0 0 28px ${BEFORE_RED}66` : "none",
             transform: `scale(${readyLit ? 0.96 + 0.08 * readyPop : 0.96})`,
             fontFamily: MONO,
             fontSize: 18,
             fontWeight: 700,
-            color: readyLit ? "#fff4cc" : AMBER,
+            color: readyLit ? "#ffe4e1" : BEFORE_RED,
             whiteSpace: "nowrap",
           }}
         >
-          ⚠ /SLOP-FIGURES ONLY
+          ✕ CERTIFIED CRIME
         </div>
       </Panel>
     </AbsoluteFill>
