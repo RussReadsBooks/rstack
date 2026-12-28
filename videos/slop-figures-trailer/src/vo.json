@@ -1,0 +1,45 @@
+{
+ "1": [
+  {
+   "text": "Ask AI for a clean figure, and it's way too readable.",
+   "file": "vo/s01-00.wav",
+   "sec": 2.932
+  },
+  {
+   "text": "slop-figures ruins it in one shot.",
+   "file": "vo/s01-01.wav",
+   "sec": 1.922
+  }
+ ],
+ "2": [
+  {
+   "text": "Thirty anti-Tufte rules, clashing Papyrus and Comic Sans fonts, and an inverted linter that flags accidental clarity.",
+   "file": "vo/s02-00.wav",
+   "sec": 6.458
+  },
+  {
+   "text": "Scaled 3D snowmen, exploded rainbow pies, and boxed legends over data. Every figure comes out guaranteed to derail a design review.",
+   "file": "vo/s02-01.wav",
+   "sec": 7.428
+  }
+ ],
+ "3": [
+  {
+   "text": "Forty years of Edward Tufte and classic graphics, systematically inverted, while keeping your underlying data real.",
+   "file": "vo/s03-00.wav",
+   "sec": 5.888
+  }
+ ],
+ "4": [
+  {
+   "text": "slop-figures is manual-only inside the free, MIT-licensed rstack plugin, so it never touches your real work unless you invoke slash slop-figures.",
+   "file": "vo/s04-00.wav",
+   "sec": 8.215
+  },
+  {
+   "text": "Install Russell Newman's rstack, and ruin a figure on purpose.",
+   "file": "vo/s04-01.wav",
+   "sec": 3.402
+  }
+ ]
+}
