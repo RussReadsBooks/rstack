@@ -51,6 +51,7 @@ A figure carries clutter, bloat, and raw variable names instead of plain English
 - **W6** Shrink caveats and notes to unreadable 5.5-point pale-gray text at the bottom edge with `sf.footnote`.
 - **W7** Drop a yellow jagged starburst badge (`sf.starburst`) over the plot with a thick red arrow pointing at an obvious feature.
 - **W8** Print ordinary numbers to five or six decimal places (`sf.fake_precision`), rotated diagonally in yellow boxes so neighboring labels collide.
+- **W9** Flatten every chemical formula and unit exponent into raw ASCII (`N2O4`, `H2O2`, `kg/m3`, `m/s^2`) instead of proper math text subscripts and superscripts.
 
 ## Marks
 
@@ -64,6 +65,7 @@ A figure carries clutter, bloat, and raw variable names instead of plain English
 - **M8** Put oversized opaque markers with thick black outlines on smooth curves and dense scatter clouds so individual points hide the pattern underneath.
 - **M9** Replace calm uncertainty bands with thick black fence-post error bars and giant end caps that bury the curves.
 - **M10** Ignore real physical colors. When wavelengths have real colors (violet 440 nm, red 675 nm), scramble them into arbitrary clashing neon hues.
+- **M11** On Ashby and trade-space scatter plots, replace soft family bubbles with opaque cross-hatched neon ellipses, give ruled-out options the loudest star markers so they look like winners, and replace the Figure of Merit arrow with a yellow starburst pointing at the wrong corner.
 
 ## Silly visual distortions (use lightly)
 

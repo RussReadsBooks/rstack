@@ -6,7 +6,7 @@ The version here matches `version` in every plugin manifest. `scripts/check.py` 
 
 - New manual-only skill (`disable-model-invocation: true`): `slop-figures` 1.0, an anti-Tufte and anti-Few parody of `deslop-figures` that takes ordinary, respectable figures and ruins their presentation while keeping the underlying data real.
 - Ships the `slopfig` matplotlib module and `slopfig.mplstyle` style sheet (Papyrus/Comic Sans/Courier font salad, rainbow palettes, moire cross-hatching, fake-3D bars, tilted 3D exploded pies, scaled 3D snowmen, boxed legends over data, and an inverted `sf.check` render checker that flags accidental readability).
-- Added eleven before-and-after pairs in `skills/slop-figures/examples/` (nine built from real `deslop-figures` examples including the Rocket Propellants Ashby plot, plus linear-to-snowman and budget-to-3D-pie pairs), `skills/slop-figures/influences.md`, and the matching Remotion launch trailer under `videos/slop-figures-trailer/`.
+- Added eleven before-and-after pairs in `skills/slop-figures/examples/` (nine built from real `deslop-figures` examples including the Rocket Propellants Ashby plot, plus linear-to-snowman and budget-to-3D-pie pairs) and `skills/slop-figures/influences.md`, mirroring `deslop-figures/influences.md` book by book.
 
 ## 0.4.4 (2026-12-08)
 

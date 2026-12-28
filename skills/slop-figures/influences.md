@@ -25,6 +25,7 @@ These ten books sit on the author's shelf, and `slop-figures` systematically vio
 
 Readers familiar with the wider data visualization literature will recognize every standard rule `slop-figures` breaks on purpose:
 
+- **Michael F. Ashby, *Materials Selection in Mechanical Design* (1992; 5th ed. 2016).** Turns soft translucent family bubbles, ruled-out crosses, and calm Figure of Merit arrows into opaque cross-hatched neon ellipses, star markers for ruled-out hypergolics, flat-text `N2O4` and `kg/m3` labels, and a yellow starburst pointing at the wrong propellant (W9, M11).
 - **William S. Cleveland, *The Elements of Graphing Data* (1985).** Turns Cleveland dot plots back into fake-3D cross-hatched rainbow bar charts (M4) and tilted 3D exploded pie charts (M1), where area, angle, and foreshortening replace position along a common scale.
 - **Claus O. Wilke, *Fundamentals of Data Visualization* (2019).** Reverses the scientific figure defaults: thick fence-post error bars instead of translucent bands (M9), linear scales that squash multi-decade curves flat (S3), and oversized boxed legends instead of direct labels (M7).
 - **Cole Nussbaumer Knaflic, *Storytelling with Data* (2015).** Replaces gray-plus-one-accent restraint with full saturated rainbow palettes (M2), clashing red-green pairs, and yellow starburst callouts shouting at obvious features (W7).
@@ -43,11 +44,11 @@ Readers familiar with the wider data visualization literature will recognize eve
 
 Prompt-only joke instructions telling a model to "make an ugly chart" usually produce a mildly dated default matplotlib figure with a bright line or two.
 
-`slop-figures` pairs its numbered anti-rules (`W1` to `W8`, `M1` to `M10`, `S1` to `S4`, `L1` to `L4`, `D1` to `D2`) with code the agent runs:
+`slop-figures` pairs its numbered anti-rules (`W1` to `W9`, `M1` to `M11`, `S1` to `S4`, `L1` to `L4`, `D1` to `D2`) with code the agent runs:
 
 - **Drop-in matplotlib module (`slopfig`).** Loads clashing system font stacks (`Papyrus`, `Comic Sans MS`, `Courier New`, with `DejaVu` fallbacks), a cream-and-gradient style sheet with gridlines on top of the data, fake-3D cross-hatched bars, tilted 3D exploded rainbow pies, scaled 3D-shaded snowmen, yellow starburst badges, opaque shadowed legends, and intrusive watermarks. See [reference.md](reference.md).
 - **Inverted automated render check (`sf.check`).** Runs on every `sf.save` call and flags accidental readability before the user sees the figure, printing `slopfig check: certified chart crime` only when every decency check fails.
-- **Ten runnable before-and-after pairs.** Eight pairs take real figures straight from `deslop-figures` and ruin them alongside two classic linear-to-snowman and budget-to-3D-pie pairs in [examples/README.md](examples/README.md).
+- **Eleven runnable before-and-after pairs.** Nine pairs take real figures straight from `deslop-figures` (including the Rocket Propellants Ashby plot) and ruin them alongside two classic linear-to-snowman and budget-to-3D-pie pairs in [examples/README.md](examples/README.md).
 
 ## Common questions
 

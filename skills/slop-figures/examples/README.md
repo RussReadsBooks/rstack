@@ -1,6 +1,6 @@
-# Before and after: ten chart crimes
+# Before and after: eleven chart crimes
 
-Ten ordinary, respectable matplotlib figures drawn with [deslop-figures](../../deslop-figures/SKILL.md) on the left, and the exact same real data sloppified with [slop-figures](../SKILL.md) on the right by systematically inverting Edward Tufte's data-ink principles, Stephen Few's dot plots and tables, and direct labeling. Each folder holds `figure.png` and the script that draws it, `figure.py`. See [influences.md](../influences.md) for the full reading list of books inverted by the skill.
+Eleven ordinary, respectable matplotlib figures drawn with [deslop-figures](../../deslop-figures/SKILL.md) on the left, and the exact same real data sloppified with [slop-figures](../SKILL.md) on the right by systematically inverting Edward Tufte's data-ink principles, Michael Ashby's trade-space plots, Stephen Few's dot plots and tables, and direct labeling. Each folder holds `figure.png` and the script that draws it, `figure.py`. See [influences.md](../influences.md) for the full reading list of books inverted by the skill.
 
 ## 1. Linear sales growth to scaled 3D snowmen
 
@@ -62,6 +62,12 @@ Three calm boxes and two straight arrows on the left, versus a neon lime oval, h
 
 ![Clean three-stage diagram beside clipart flowchart](pairs/10-data-diagram-pair.png)
 
+## 11. Rocket propellants: specific impulse and bulk density
+
+Soft Ashby family domains, ruled-out crosses for hypergolics, proper math text, and a calm Figure of Merit arrow on the left, versus opaque cross-hatched neon ellipses, star markers for ruled-out hypergolics, flat-text `N2O4` and `kg/m3` labels in colliding yellow boxes, a giant boxed legend, and a yellow starburst pointing at a hypergolic on the right.
+
+![Clean Rocket Propellants Ashby plot beside sloppified propellant trade space](pairs/11-propellant-trade-space-pair.png)
+
 ## Scripts
 
 | Pair | Source data | Slop script |
@@ -76,8 +82,9 @@ Three calm boxes and two straight arrows on the left, versus a neon lime oval, h
 | 08 | `deslop-figures` example 10 (noise sources) | [08-noise-budget-bars-slop/figure.py](08-noise-budget-bars-slop/figure.py) |
 | 09 | `deslop-figures` example 12 (verdict grid) | [09-verdict-grid-slop/figure.py](09-verdict-grid-slop/figure.py) |
 | 10 | `deslop-figures` example 14 (data product diagram) | [10-data-diagram-slop/figure.py](10-data-diagram-slop/figure.py) |
+| 11 | `deslop-figures` example 15 (rocket propellants) | [11-propellant-trade-space-slop/figure.py](11-propellant-trade-space-slop/figure.py) |
 
-Rebuild every crime and all ten pairs:
+Rebuild every crime and all eleven pairs:
 
 ```bash
 uv run --with matplotlib --with pillow python skills/slop-figures/examples/run.py

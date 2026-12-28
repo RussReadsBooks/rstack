@@ -1,6 +1,6 @@
 # slopfig reference
 
-The mechanics for [SKILL.md](SKILL.md). [examples/README.md](examples/README.md) lists ten before-and-after pairs, each taking an ordinary respectable plot and sloppifying it with `slopfig`. Start from the script nearest the figure you want to ruin.
+The mechanics for [SKILL.md](SKILL.md). [examples/README.md](examples/README.md) lists eleven before-and-after pairs, each taking an ordinary respectable plot and sloppifying it with `slopfig`. Start from the script nearest the figure you want to ruin.
 
 ## A whole chart crime
 

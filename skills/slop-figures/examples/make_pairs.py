@@ -1,4 +1,4 @@
-"""Build all ten clean-to-slop comparison pairs: ordinary respectable deslop-figures on the left,
+"""Build all eleven clean-to-slop comparison pairs: ordinary respectable deslop-figures on the left,
 sloppified anti-Tufte chaos on the right.
 
     uv run --with matplotlib --with pillow python skills/slop-figures/examples/make_pairs.py
@@ -151,17 +151,16 @@ def make_pair(left_img, right_img, out_path, left_label="Before, with deslop-fig
 
 
 if __name__ == "__main__":
-    # Pairs 01 and 02 generate their honest left panel with deslopfig on the fly
+    # Pairs 01 and 02 generate their honest left panel with deslopfig and keep before.png for trailers
     for filename, fn, slop_dir in (
         ("01-snowman-pair.png", _honest_01_snowman, "01-snowman-growth"),
         ("02-budget-3d-pie-pair.png", _honest_02_budget, "02-budget-3d-pie"),
     ):
-        tmp = PAIRS / f"_tmp_{filename}"
-        fn(tmp)
-        make_pair(mpimg.imread(tmp), mpimg.imread(HERE / slop_dir / "figure.png"), PAIRS / filename)
-        tmp.unlink()
+        before_path = HERE / slop_dir / "before.png"
+        fn(before_path)
+        make_pair(mpimg.imread(before_path), mpimg.imread(HERE / slop_dir / "figure.png"), PAIRS / filename)
 
-    # Pairs 03 through 10 pair existing real deslop-figures examples with their sloppified versions
+    # Pairs 03 through 11 pair existing real deslop-figures examples with their sloppified versions
     real_pairs = [
         ("03-sky-spectrum-pair.png", "01-sky-spectrum", "03-sky-spectrum-slop"),
         ("04-absorbers-by-gas-pair.png", "03-absorbers-by-gas", "04-absorbers-by-gas-slop"),
@@ -171,6 +170,7 @@ if __name__ == "__main__":
         ("08-noise-budget-bars-pair.png", "10-noise-sources", "08-noise-budget-bars-slop"),
         ("09-verdict-grid-pair.png", "12-verdict-grid", "09-verdict-grid-slop"),
         ("10-data-diagram-pair.png", "14-data-product-diagram", "10-data-diagram-slop"),
+        ("11-propellant-trade-space-pair.png", "15-propellant-trade-space", "11-propellant-trade-space-slop"),
     ]
     for filename, clean_dir, slop_dir in real_pairs:
         make_pair(

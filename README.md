@@ -154,11 +154,11 @@ Needs Python 3 and matplotlib.
 
 This manual-only skill (`disable-model-invocation: true`, invoke with `/slop-figures`) takes ordinary scientific and engineering figures in Python and matplotlib and ruins their presentation while keeping the underlying data real. Titles shout in ALL CAPS Papyrus inside yellow boxes. Direct labels move into opaque shadowed legends parked over the data. Clean dot plots become cross-hatched fake-3D rainbow bar charts, budget shares become tilted 3D exploded rainbow pies, linear trends become scaled 3D snowmen, and dark dashed gridlines sit on top of every curve.
 
-The rules systematically invert Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, and Alberto Cairo's *How Charts Lie*. Unlike prompt-only bad-chart skills, it ships `slopfig`, a drop-in matplotlib module and style sheet that enforces the clutter and runs an inverted `sf.check` to catch accidental readability before you see the plot.
+The rules systematically invert Edward Tufte's *The Visual Display of Quantitative Information*, *Envisioning Information*, *Visual Explanations*, *Beautiful Evidence*, *Seeing with Fresh Eyes*, and *The Cognitive Style of PowerPoint*, alongside Stephen Few's *Show Me the Numbers*, Darrell Huff's *How to Lie with Statistics*, Gerald Everett Jones's *How to Lie with Charts*, William S. Cleveland's *The Elements of Graphing Data*, Claus O. Wilke's *Fundamentals of Data Visualization*, Cole Nussbaumer Knaflic's *Storytelling with Data*, Alberto Cairo's *How Charts Lie*, and Michael F. Ashby's *Materials Selection in Mechanical Design*. Unlike prompt-only bad-chart skills, it ships `slopfig`, a drop-in matplotlib module and style sheet that enforces the clutter and runs an inverted `sf.check` to catch accidental readability before you see the plot.
 
 ![Honest linear growth beside scaled snowmen](skills/slop-figures/examples/pairs/01-snowman-pair.png)
 
-See all ten before-and-after pairs in the [gallery](skills/slop-figures/examples/README.md) and the rule-by-rule reading list in [influences.md](skills/slop-figures/influences.md).
+See all eleven before-and-after pairs in the [gallery](skills/slop-figures/examples/README.md) and the rule-by-rule reading list in [influences.md](skills/slop-figures/influences.md).
 
 Needs Python 3 and matplotlib.
 
