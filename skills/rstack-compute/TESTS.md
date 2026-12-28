@@ -12,7 +12,7 @@ Fast (`< 15 s`), deterministic physics, math, and contract tests that run on eve
 
 ## Tier 2: Regression, cross-arch, and statistical parity
 
-Proves an optimization, precision change, or port computes the same answer.
+Proves an optimization, precision change, or port computes the same answer at the user's current fidelity ratchet.
 
 1. **Single-seed tolerance check (`tools/parity.py tolerance`):**
    Compare candidate outputs against reference results within a relative and absolute tolerance, never bit-for-bit across architectures:
@@ -20,8 +20,8 @@ Proves an optimization, precision change, or port computes the same answer.
    python3 <skill>/tools/parity.py tolerance ref.json cand.json --rtol 1e-6 --atol 1e-9
    ```
    Choose the tolerance larger than cross-machine rounding spread (`~1e-13` direct FP64, `~1e-6` iterative solvers, wider for FP32) and much smaller than any difference that changes an engineering conclusion.
-2. **Monte Carlo statistical parity (`tools/parity.py welch`):**
-   For stochastic simulations, run a 2-stage Welch z-test (for example `N=64`, escalating to `N=256` on borderline cells) across representative scenarios and require `|z| <= 2.5`:
+2. **Monte Carlo mean parity (`tools/parity.py welch`):**
+   For stochastic simulations, run a 2-stage Welch z-test on sample means (for example `N=64`, escalating to `N=256` on borderline cells) across representative scenarios and require `|z| <= 2.5` (pair with variance or tail-quantile checks when distribution spread matters, not just the mean):
    ```bash
    python3 <skill>/tools/parity.py welch --a ref_samples.json --b cand_samples.json --z-max 2.5
    ```

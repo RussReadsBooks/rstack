@@ -6,7 +6,7 @@ Unlike prompt-only optimization skills that tell an agent to "make the code fast
 
 ## What it actually did (headline wins)
 
-Every rule, checklist, and script in `rstack-compute` was distilled from real engineering runs across both **Sprint Mode** (finite jobs: physics simulations, parameter sweeps, ML/RL training) and **Endurance / Swarm Mode** (multi-day autonomous agent fleets and verification pipelines). Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **72 Success Stories** and the **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
+Every rule, checklist, and script in `rstack-compute` was distilled from real engineering runs across both **Sprint Mode** (finite jobs: physics simulations, parameter sweeps, ML/RL training) and **Endurance / Swarm Mode** (multi-day autonomous agent fleets and verification pipelines). Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **72 Success Stories** (ordered by impressiveness) and **[FIELD-LEADERBOARD.md](FIELD-LEADERBOARD.md)** for the community **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
 
 | Workload (anonymized) | Before | After | Speedup & cost | What `rstack-compute` did |
 | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ When you install the `rstack` plugin and run `"set up rstack"`, `setup-rstack` w
 `rstack-compute` separates engineering work into the **Seven Levels of Engineering Abstraction** (see [docs/GLOSSARY.md](../../docs/GLOSSARY.md)):
 
 ```
-Level 1  Human Engineer        Goals, requirements, one-way doors, budgets
+Level 1  User (Human Engineer) Goals, requirements, fidelity ratchet, one-way doors, budgets
   |
 Level 2  Design Orchestrator   Design loop, scope, trade studies, 1-line compute status
   |        \

@@ -7,13 +7,13 @@ The diagram below shows how the Seven Levels of Engineering Abstraction fit toge
 ## The two loops
 
 ```
-Level 1  Human Engineer        Goals, requirements, one-way doors, budgets
+Level 1  User (Human Engineer) Goals, requirements, fidelity ratchet, one-way doors, budgets
   |
 Level 2  Design Orchestrator   Design loop, scope, trade studies, 1-line compute status
   |        \
   |         -> Level 3  Domain Subagents (physics, CAD, optics, reports)
   |
-  |  <-- contract: scope in, verified results + speedups back -->
+  |  <-- contract: scope + fidelity ratchet in, verified results + speedups back -->
   |
 Level 4  Compute Orchestrator  Compute loop in isolated worktree/thread, auto-lands wins
   |        \
@@ -24,13 +24,17 @@ Level 6  Compute Infrastructure  guard.py, modal_driver.py, state.py, ab_bench.p
 Level 7  Hardware              Local CPU/GPU (Apple Silicon, CUDA) and cloud (Modal, AWS)
 ```
 
+**User (Human engineer)**:
+Level 1 in the Seven Levels of Engineering Abstraction: the human decision-maker who owns the mission. The user sets goals, true requirements, the current **fidelity ratchet**, budgets, and final sign-off on one-way doors. Both the design loop (Level 2) and the compute loop (Level 4) exist to amplify the user's judgment and protect their time.
+_Also called_: Level 1, human engineer, principal engineer.
+
 **Design orchestrator**:
 The Level 2 agent that runs the design loop with the user. It turns product goals into candidate concepts, domain models, hardware specs, and trade studies, dispatches Level 3 domain subagents, and hands heavy computing questions across the boundary to the compute orchestrator.
 _Also called_: design agent, Level 2 orchestrator.
 _Avoid_: Compute orchestrator, which owns Levels 4 to 7
 
 **Compute orchestrator**:
-The Level 4 agent that answers computing questions in the least wall-clock time, and makes the next answer faster whenever no question is waiting. It may change anything about how results are computed. It may not change what was asked, lower fidelity to save time, or choose among designs.
+The Level 4 agent that answers computing questions in the least wall-clock time, and makes the next answer faster whenever no question is waiting. It may change anything about how results are computed. It may not change what was asked, silently drop below the user's current fidelity ratchet, or choose among designs.
 _Also called_: compute agent, Level 4 orchestrator.
 _Avoid_: Worker, which is one process
 
@@ -38,9 +42,9 @@ _Avoid_: Worker, which is one process
 The user, or a design orchestrator working with them, reading results and deciding what to ask next. It owns the scope, and it runs the algorithm on the design.
 _Also called_: the outer loop.
 
-**Fidelity**:
-How closely a model represents the real system: its physics, its inputs, its geometry and its resolution. Higher fidelity means fewer simplifications and results closer to what the real system would do. The compute orchestrator may raise fidelity when the regression test shows the results moved closer to the truth, and may not lower it to save time.
-_Also called_: model fidelity.
+**Fidelity (and the fidelity ratchet)**:
+How closely a model represents the real system: its physics, its inputs, its geometry, and its resolution. **Fidelity is a ratchet set by the user to match the project's current maturity.** In early conceptual design, a fast minimum-viable model (such as a linear center-of-pressure equation) is the right fidelity; as the program matures, the user ratchets fidelity upward (such as a full CFD sweep over angles of attack). The compute orchestrator must match the user's current ratchet: never silently drop below it during an optimization, never refuse to run a fast conceptual model just because higher-fidelity physics exists, and offer to let the user ratchet fidelity upward for free when speedups create compute headroom.
+_Also called_: model fidelity, fidelity ratchet.
 
 **The algorithm**:
 Five steps for improving a design or a process, done in this order: make the requirements less dumb, delete the part or the step, simplify and optimize, accelerate, and automate. The order matters, because optimizing a step that should not exist is the commonest mistake.
