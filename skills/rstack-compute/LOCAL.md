@@ -4,24 +4,25 @@ Read this for every job that runs on this machine, and always before renting clo
 
 ## 1. The fine-tooth-comb ladder (largest speedup first)
 
-Profile one representative run first. Attack the dominant hotspot from top to bottom, proving every step with [TESTS.md](TESTS.md) and `tools/ab_bench.py`:
+Profile one representative run first. Attack the dominant hotspot from top to bottom, proving every step with [TESTS.md](TESTS.md) and `tools/ab_bench.py`. **Think outside the file in front of you:** never polish slow Python or PyTorch glue when replacing it with a dedicated package or a raw C/C++/Rust/CUDA kernel wins by 10x to 300x.
 
-1. **Delete work:** Skip dead or out-of-range entities, compact dead slots in place, add lazy dirty flags for invariant geometry/transforms, and elide unused output heads or discarded Jacobian blocks.
-2. **Attack the math itself:**
+1. **Replace Python wholesale with a dedicated library first:** Before tuning any hand-written Python solver, search loop, graph traversal, or math routine, check whether a compiled Rust/C++/Fortran package (`gmpy2`, `python-flint`, `PARI/GP`, `scipy.sparse`, `ortools`, `z3-solver`, `rustworkx`, `polars`, `duckdb`, BLAS/LAPACK) already solves it 50 to 600x faster. Delete the custom Python loop and call the library.
+2. **Delete work:** Skip dead or out-of-range entities, compact dead slots in place, add lazy dirty flags for invariant geometry/transforms, strip pure-observation/UI work inside rollout clones, and elide unused output heads or discarded Jacobian blocks.
+3. **Attack the math itself:**
    - Replace iterative solvers or multi-step interpolations with closed-form analytical solutions when valid.
    - Eliminate hot `sin`, `cos`, `atan2`, `acos`, `exp`, and `log` calls using vector dot/cross products, cosine-space geometry, Horner/Taylor polynomials, or precomputed lookup tables (LUTs).
    - Reformulate linear algebra into the smaller space (for example, Rodgers dual/data-space Cholesky when observations are smaller than state, or backward suffix accumulation to avoid catastrophic cancellation).
-3. **Fix memory layout and copies:**
+4. **Fix memory layout and copies:**
    - Convert hot loops from Array of Structures (AoS) to Structure of Arrays (SoA).
    - Replace NumPy fancy-indexing copies with zero-copy contiguous slices.
    - Tile inner loops to fit L1/L2 cache and reuse pre-allocated arena/ring buffers.
-4. **Use an established package or compiled kernel:**
-   - Never keep hand-written numerical loops in Python or JS when BLAS/LAPACK, SciPy, or a compiled C99/C++20 kernel (`-O3 -march=native -flto -fno-math-errno -fno-trapping-math`, FMA on, NaN-safe, optional 2-pass PGO) gives 10 to 300x speedup. Never use blanket `-ffast-math` (breaks `isnan`/`isinf` checks).
-   - Keep a pure-Python fallback toggle (e.g., `NO_ACCEL=1`) so parity tests can always compare C against Python.
+5. **Escape the language or ML framework (C99 / C++20 / Rust / Triton / raw CUDA):**
+   - Never treat Python or PyTorch as a fixed boundary. When interpreter dispatch, GIL, or PyTorch framework overhead dominates (for example, small-batch rollouts or `< 1M`-param leaf networks), rewrite or cross-compile that hot stage directly into **C99, C++20, Rust, Triton, or raw CUDA** (`-O3 -march=native -flto -fno-math-errno -fno-trapping-math`, FMA on, NaN-safe, optional 2-pass PGO; never blanket `-ffast-math`).
+   - Keep a pure-Python fallback toggle (e.g., `NO_ACCEL=1`) so Tier 2 parity tests can always compare the compiled kernel against the original.
    - When upstream source files cannot be edited (to preserve code fingerprints), apply runtime acceleration via a reversible `install()` / `uninstall()` wrapper.
-5. **Gate precision before touching the local GPU:**
+6. **Gate precision before touching the local GPU:**
    - Apple Silicon GPUs have no FP64. Always test FP32 on Tier 2 regression units before porting to MPS/MLX. If FP32 fails tolerance, stay in FP64 on all CPU cores with Accelerate/OpenBLAS.
-6. **Fan out across every core with `guard.py`:**
+7. **Fan out across every core with `guard.py`:**
    - Use `guard.py run` so sibling agent sessions share cores and RAM safely without OOM crashes.
 
 Stop going down the ladder only when the next item would cost more engineering time than it will save across expected runs.
