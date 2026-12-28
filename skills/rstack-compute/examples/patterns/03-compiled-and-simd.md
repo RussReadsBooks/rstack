@@ -69,7 +69,7 @@ inline float dot_f32(const float* a, const float* b, int n) {
     float32x4_t acc = vdupq_n_f32(0.0f);
     for (; i + 4 <= n; i += 4) acc = vfmaq_f32(acc, vld1q_f32(a + i), vld1q_f32(b + i));
     sum = vaddvq_f32(acc);
-#elif defined(__AVX2__)
+#elif defined(__AVX2__) && defined(__FMA__)
     __m256 acc = _mm256_setzero_ps();
     for (; i + 8 <= n; i += 8) acc = _mm256_fmadd_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i), acc);
     alignas(32) float tmp[8];

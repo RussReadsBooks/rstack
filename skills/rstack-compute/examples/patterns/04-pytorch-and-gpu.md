@@ -16,10 +16,11 @@ BUCKETS_CUDA_CG = (16, 32, 48, 64, 96, 128)   # coarse: eliminates mid-run recom
 BUCKETS_EAGER = (8, 12, 16, 24, 32, 48, 64, 80, 96, 112, 128)
 
 def bucket_len(raw_len: int, cuda_graphs: bool) -> int:
-    for b in (BUCKETS_CUDA_CG if cuda_graphs else BUCKETS_EAGER):
+    buckets = BUCKETS_CUDA_CG if cuda_graphs else BUCKETS_EAGER
+    for b in buckets:
         if raw_len <= b:
             return b
-    return BUCKETS_CUDA_CG[-1]
+    raise ValueError(f"raw_len={raw_len} exceeds largest bucket {buckets[-1]}")
 
 # Gate in unit tests: fail immediately if any edit introduces a Dynamo graph break
 torch._dynamo.config.cache_size_limit = max(64, torch._dynamo.config.cache_size_limit)
@@ -45,13 +46,14 @@ import torch
 def run_gru_done_segmented(gru_cell, x_tbd, h0, done_tb):
     """x_tbd: (T, B, D), h0: (B, H), done_tb: (T, B) float mask (1.0 on reset)."""
     T, B, _ = x_tbd.shape
-    weights = (gru_cell.weight_ih, gru_cell.weight_hh, gru_cell.bias_ih, gru_cell.bias_hh)
+    has_bias = gru_cell.bias_ih is not None
+    weights = (gru_cell.weight_ih, gru_cell.weight_hh, gru_cell.bias_ih, gru_cell.bias_hh) if has_bias else (gru_cell.weight_ih, gru_cell.weight_hh)
     # Find timesteps where ANY env resets; run fused cuDNN between reset boundaries
     resets = done_tb.any(dim=1).nonzero(as_tuple=False).flatten().tolist()
     outs, h, prev = [], h0.unsqueeze(0), 0
     for t in resets + [T]:
         if t > prev:
-            y, h = torch._VF.gru(x_tbd[prev:t], h, weights, True, 1, 0.0, gru_cell.training, False, False)
+            y, h = torch._VF.gru(x_tbd[prev:t], h, weights, has_bias, 1, 0.0, gru_cell.training, False, False)
             outs.append(y)
         if t < T:
             h = h * (1.0 - done_tb[t].view(1, B, 1))

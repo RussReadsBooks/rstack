@@ -94,6 +94,7 @@ def run_resumable(ckpt_path: Path, max_steps: int, ckpt_every_s: float = 180.0):
             last = time.time()
             if STOP:
                 return state  # exit cleanly so work queue retries from checkpoint
+    save_ckpt(ckpt_path, state)  # persist final completed state before returning
     return state
 ```
 
