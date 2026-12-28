@@ -5,7 +5,7 @@ Uses phrase-level speed modulation, targeted IPA emphasis, per-phrase gain accen
 and exact pause stitching calibrated to Russell's voice memo and micro-audio notes.
 
 Run after editing the script:
-  ~/repos/esmv-video/.tts/venv/bin/python scripts/make_vo.py [voice] [speed_scale]
+  KOKORO_DIR=/path/to/kokoro-tts python3 scripts/make_vo.py [voice] [speed_scale]
 """
 import json
 import os
@@ -17,7 +17,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TTS = pathlib.Path(os.environ.get("KOKORO_DIR", pathlib.Path.home() / "repos/esmv-video/.tts"))
+TTS = pathlib.Path(os.environ.get("KOKORO_DIR", pathlib.Path.home() / ".kokoro-tts"))
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "af_heart"
 SPEED_SCALE = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
 

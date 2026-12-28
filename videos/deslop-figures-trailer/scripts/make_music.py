@@ -1,7 +1,7 @@
 """Synthesized music and sound effects with NumPy (no licensed external audio needed).
 
 Writes public/music/{beat,tension,hit,whoosh,stamp,chime}.wav.
-Run: ~/repos/esmv-video/.tts/venv/bin/python scripts/make_music.py
+Run: python3 scripts/make_music.py
 """
 import pathlib
 import numpy as np
