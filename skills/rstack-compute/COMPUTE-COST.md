@@ -67,9 +67,9 @@ Let $\alpha = t_{1,\text{cloud}} / t_{1,\text{local}}$ be the per-core speed rat
 
 $$\frac{W_{\text{local}}}{P_{\text{local}}} \le T_{\text{stage}} + T_{\text{startup}} + \frac{P_{\text{cloud}}}{2 R_{\text{launch}}} + \frac{\alpha \, W_{\text{local}}}{P_{\text{cloud}}} + \alpha \, t_{1,\text{local}}$$
 
-Two practical rules fall straight out of this inequality:
-1. **Coarse serial jobs ($N \le 8$):** If a job cannot split past 8 tasks, $P_{\text{cloud}} \le 8$, so each cloud vCPU runs $\sim 3.5\times$ slower than your laptop core and local finishes **faster at `$0`**.
-2. **Short jobs ($N < 40$ and $T_{\text{wall,local}} < 2\text{ min}$):** Local finishes before cloud staging and cold-start overhead finish booting.
+Two practical rules of thumb on multi-core laptops ($P_{\text{local}} \ge 8$, $\alpha \approx 3.5$; always confirm with `tools/price.py` for your actual core counts and speeds):
+1. **Coarse serial jobs ($N \le 8$):** If a job cannot split past 8 tasks, $P_{\text{cloud}} \le 8$, so each cloud vCPU runs $\sim 3.5\times$ slower than a modern laptop core and local typically finishes **faster at `$0`**.
+2. **Short jobs ($N < 40$ and $T_{\text{wall,local}} < 2\text{ min}$):** Local typically finishes before cloud staging and cold-start overhead finish booting.
 
 ---
 

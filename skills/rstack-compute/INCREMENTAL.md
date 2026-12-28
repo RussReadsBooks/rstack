@@ -18,7 +18,7 @@ A **cache key** is a hash of exactly what the result depends on. It has three pa
 
 - **The stage's name and its cache version.** Step 3 covers the version.
 - **The parameters that affect the result**, written in one canonical form: sorted, with every default filled in. Leave a new parameter out of the key while it holds its default, so the results already cached keep their keys.
-- **Each input.** For raw data, hash the file's bytes, and keep each hash beside the file's path, size and modification time, so an unchanged file is not hashed again on the next launch. Hashing terabytes takes hours. For a result from an upstream stage, use that result's cache key, and never a hash of its numbers. Step 4 gives the reason.
+- **Each input.** For raw data, hash the file's bytes, and keep each hash beside the file's path, size and modification time, so an unchanged file is not hashed again on the next launch (assuming inputs are not rewritten in place with a preserved mtime; clear the memo if a tool modifies files while preserving timestamps). Hashing terabytes takes hours. For a result from an upstream stage, use that result's cache key, and never a hash of its numbers. Step 4 gives the reason.
 
 Key each unit, not each task. The chunk size then stays out of the key, and changing it invalidates nothing.
 
@@ -56,7 +56,7 @@ Done when these three checks pass, on a handful of units:
 
 In the report, give the cache hits and the cache misses as counts.
 
-In the retrospective, measure the over-invalidation: count the units that were recomputed and came out within the tolerance of the result already cached. For each, find what entered the key and should not have, and take it out.
+In the retrospective, measure the over-invalidation: count the units that were recomputed and came out within the tolerance of the result already cached. Confirm by code inspection that a field truly cannot affect any unit (not just equal outputs on a sample) before taking it out of the key.
 
 ## 6. Reuse compiled/verified build caches with periodic clean rebuilds
 

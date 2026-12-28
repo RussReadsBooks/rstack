@@ -241,11 +241,11 @@ You reply `1B`.
 - **Auto-starts, auto-restarts, and resumes across weeks.** With the `rstack-compute` standing rule enabled, any design thread runs `tools/state.py check` on start, resume, or after new commits, launching or restarting the background optimizer automatically and printing only a one-line status update:
   > Compute optimizer active in background (last win: 2.3x faster solver step, 129/129 tests passing).
 - **Attacks the math, not just the parallelism.** Works down a fine-tooth-comb ladder: delete dead work, replace iterative and trig loops with closed-form expressions or lookup tables, switch AoS to SoA, gate FP32/BF16 precision, compile C99/C++20/Accelerate/SIMD kernels, tune PyTorch CUDA Graphs, and scale out to Modal or AWS with detached `.spawn()` and speculative canary gating.
-- **Universal Python tools and clone-ready templates.** Ships thirteen zero-dependency tools (`doctor.py`, `preflight.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `land.py`, `guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `audit.py`, `modal_driver.py`), a 33-symptom [diagnosis matrix](skills/rstack-compute/DIAGNOSIS.md), seven gate-enforced [checklists](skills/rstack-compute/CHECKLISTS.md), and sanitized starter templates plus **38 battle-tested optimization patterns** in [examples](skills/rstack-compute/examples/README.md).
+- **Universal Python tools and clone-ready templates.** Ships twelve zero-dependency stdlib tools (`doctor.py`, `preflight.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `land.py`, `guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `audit.py`) plus `modal_driver.py` (invoked ephemerally via `uv run --with modal`), a 33-symptom [diagnosis matrix](skills/rstack-compute/DIAGNOSIS.md), seven gate-enforced [checklists](skills/rstack-compute/CHECKLISTS.md), and sanitized starter templates plus **38 battle-tested optimization patterns** in [examples](skills/rstack-compute/examples/README.md).
 
 See the full write-up and FAQ in [skills/rstack-compute/README.md](skills/rstack-compute/README.md), all **72 measured wins** in [skills/rstack-compute/SUCCESS-STORIES.md](skills/rstack-compute/SUCCESS-STORIES.md), the community **Field Leaderboard** in [skills/rstack-compute/FIELD-LEADERBOARD.md](skills/rstack-compute/FIELD-LEADERBOARD.md), and the Seven Levels hierarchy in [docs/GLOSSARY.md](docs/GLOSSARY.md).
 
-Needs Python 3 (Windows, Linux, and macOS; `guard.py` uses macOS/Linux POSIX locks or WSL on Windows).
+Needs Python 3.9+ (Windows, Linux, and macOS; `guard.py` uses macOS/Linux POSIX locks or WSL on Windows).
 
 </details>
 

@@ -204,7 +204,7 @@ _Also called_: sequential portion, serial part.
 _Avoid_: Serial part
 
 **Idempotent**:
-Describes a task that leaves the same result whether it is executed once or several times. An idempotent task is safe to retry.
+Describes a task whose observable effects and returned result are the same whether it is executed once or several times (for example, writing atomically under a content-addressed key rather than appending duplicate records). An idempotent task is safe to retry.
 _Pronounced_: eye-dem-POH-tent. The noun is idempotence or idempotency.
 
 **Telemetry**:
@@ -356,7 +356,7 @@ _Also called_: cluster state.
 _Avoid_: Ledger
 
 **Reserve**:
-The share of the machine's cores and memory that is kept free. For example, a reserve of 20% means all the runs together are allocated no more than 80% of the cores and 80% of the memory. A run whose memory grows past its allocation eats into the reserve first, and not into another run. While free memory is inside the reserve, the scheduler grants no new allocation.
+The share of the machine's cores and memory that is kept free under automatic sizing. For example, a reserve of 20% means automatically sized runs together are allocated no more than 80% of the cores and 80% of the memory (an explicit `--workers` override still checks the memory reserve). A run whose memory grows past its allocation eats into the reserve first, and not into another run. While free memory is inside the reserve, the scheduler grants no new allocation.
 _Also called_: headroom, reserved memory.
 _Avoid_: Margin, buffer
 

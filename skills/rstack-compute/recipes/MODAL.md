@@ -21,7 +21,7 @@ The demo runs 40 toy units in ~15 seconds for a fraction of a cent. A second run
 
 Every one of these comes from real multi-hundred-dollar production runs:
 
-- **Use `--detach` (`.spawn()` + `app.run(detach=True)`) for runs over 15 minutes.** `.map()` cancels the entire remote fleet if your laptop sleeps or Wi-Fi/DNS blinks. `--detach` spawns every task, writes `.spawn-<app>-<k>.json` (`app_id` and `call_id`s), and survives local disconnects cleanly.
+- **Use `--detach` (`.spawn()` + `app.run(detach=True)`) for runs over 15 minutes.** `.map()` cancels the entire remote fleet if your laptop sleeps or Wi-Fi/DNS blinks. `--detach` spawns every task and writes `.spawn-<app>-<k>.json` (`app_id` and `call_id`s) so remote tasks keep running across local disconnects; keep the driver up (or re-attach using the saved `call_id`s) to fold results into the local cache.
 - **Never `fork()` inside a Modal container.** Modal runs background network heartbeat threads. Forking while a thread holds a lock causes random silent 900-second heartbeat deadlocks that only appear at scale (hundreds/thousands of containers). Keep `CORES = 1.0` with more containers for Python CPU work, or use threads (`ThreadPoolExecutor` + `threadpoolctl(1)`) for GIL-releasing C/BLAS/NumPy code.
 - **Pin math threads inside the handler.** Modal overrides `OMP_NUM_THREADS` and friends to the container's core count at runtime. `modal_driver.py` pins all thread env vars and calls `threadpoolctl.threadpool_limits(1)` inside `handler()`.
 - **Multi-app fan-out raises launch rate.** Modal spawns ~3 containers/second per app. Setting `APPS = 2` to `8` multiplies launch rate for large CPU sweeps.

@@ -50,15 +50,18 @@ def successive_halving(candidates, eval_fn, n_fast=16, n_full=256, keep_frac=0.2
 ```python
 import math
 
-def safe_objectives(raw_tuple, worst=1e18):
-    return tuple(worst if (v is None or math.isnan(v) or math.isinf(v)) else float(v) for v in raw_tuple)
+def is_valid_objectives(raw_tuple):
+    return all(v is not None and math.isfinite(float(v)) for v in raw_tuple)
 
-# With Optuna (multi-objective NSGA-II / TPE) or Nevergrad:
+# With Optuna (multi-objective NSGA-II / TPE): fail invalid trials rather than faking a penalty
 # study = optuna.create_study(directions=["minimize", "minimize"])
 # trials = [study.ask() for _ in range(n_workers)]
 # results = pool.map(evaluate_design, trials)
 # for t, raw in zip(trials, results):
-#     study.tell(t, safe_objectives(raw))
+#     if is_valid_objectives(raw):
+#         study.tell(t, tuple(float(v) for v in raw))
+#     else:
+#         study.tell(t, state=optuna.trial.TrialState.FAIL)
 ```
 
 ---
@@ -93,7 +96,7 @@ def run_resumable(ckpt_path: Path, max_steps: int, ckpt_every_s: float = 180.0):
             save_ckpt(ckpt_path, state)
             last = time.time()
             if STOP:
-                return state  # exit cleanly so work queue retries from checkpoint
+                raise SystemExit(143)  # signal preemption (non-zero) so the queue requeues from checkpoint
     save_ckpt(ckpt_path, state)  # persist final completed state before returning
     return state
 ```
