@@ -1,6 +1,6 @@
 # Books and principles inverted by slop-figures
 
-`slop-figures` is an [Agent Skill](https://agentskills.io) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI, configured with `disable-model-invocation: true` so agents never trigger it by accident. It tells AI coding agents how to take ordinary, technically respectable matplotlib plots, engineering tables, and box-and-arrow diagrams and ruin their presentation so a reader cannot understand them in ten minutes.
+From the maker of [deslop-figures](../deslop-figures/SKILL.md), `slop-figures` is the evil-twin [Agent Skill](https://agentskills.io) inside [rstack](../../README.md) for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI. Configured with `disable-model-invocation: true` so agents never trigger it by accident, it pairs a drop-in matplotlib library (`slopfig`) with an inverted automated render checker (`sf.check`) to turn ordinary plots, Ashby diagrams, tables, and flowcharts into hard-to-read anti-Tufte chart crimes.
 
 The skill grew out of the same engineering memos and design reviews as [deslop-figures](../deslop-figures/SKILL.md), viewed through a funhouse mirror. Every numbered rule in [SKILL.md](SKILL.md) systematically inverts principles from the ten graphical design and statistics books on the author's shelf, keeping the underlying data real while maximizing visual pain.
 
@@ -44,13 +44,23 @@ Readers familiar with the wider data visualization literature will recognize eve
 
 Prompt-only joke instructions telling a model to "make an ugly chart" usually produce a mildly dated default matplotlib figure with a bright line or two.
 
-`slop-figures` pairs its numbered anti-rules (`W1` to `W9`, `M1` to `M11`, `S1` to `S4`, `L1` to `L4`, `D1` to `D2`) with code the agent runs:
+`slop-figures` pairs its 30 numbered anti-rules (`W1` to `W9`, `M1` to `M11`, `S1` to `S4`, `L1` to `L4`, `D1` to `D2`) with executable Python code and automated render verification:
 
-- **Drop-in matplotlib module (`slopfig`).** Loads clashing system font stacks (`Papyrus`, `Comic Sans MS`, `Courier New`, with `DejaVu` fallbacks), a cream-and-gradient style sheet with gridlines on top of the data, fake-3D cross-hatched bars, tilted 3D exploded rainbow pies, scaled 3D-shaded snowmen, yellow starburst badges, opaque shadowed legends, and intrusive watermarks. See [reference.md](reference.md).
-- **Inverted automated render check (`sf.check`).** Runs on every `sf.save` call and flags accidental readability before the user sees the figure, printing `slopfig check: certified chart crime` only when every decency check fails.
-- **Eleven runnable before-and-after pairs.** Nine pairs take real figures straight from `deslop-figures` (including the Rocket Propellants Ashby plot) and ruin them alongside two classic linear-to-snowman and budget-to-3D-pie pairs in [examples/README.md](examples/README.md).
+| Capability | Prompt-only bad-chart skills | `slop-figures` in `rstack` |
+| --- | --- | --- |
+| Typography and fonts | Leaves matplotlib on its default sans-serif font. | `sf.use()` picks three clashing fonts (`Papyrus` or `Impact`, `Comic Sans MS` or `Chalkboard SE`, and `Courier New` or `Times New Roman`, with `DejaVu` fallbacks). |
+| Matplotlib chartjunk helpers | Agent writes ad-hoc styling from scratch each run. | Ships `slopfig` and `slopfig.mplstyle` with cream and vertical-gradient backgrounds, dark gridlines above the data, fake-3D cross-hatched rainbow bars (`sf.bars_crime`), tilted 3D exploded rainbow pies (`sf.pie_3d`), scaled 3D-shaded snowmen (`sf.snowman_chart`), jagged yellow starbursts (`sf.starburst`), and opaque shadowed legends (`sf.legend_crime`). |
+| Inverted render checking | None, so plots often stay readable by accident. | Runs `sf.check()` on every `sf.save()` call and flags accidental clarity (fewer than 4 colors, no boxed legend, zero text collisions, open frame, grid behind data, white background, or missing messy stamp) until the figure passes as `certified chart crime`. |
+| Real-data boundary | Often invents fake series or flips axes. | Keeps the underlying numbers real while ruining presentation (about 90% anti-Tufte clutter, 10% playful Huff-style scaling). |
+| Reference examples | Prose prompt only. | Eleven runnable clean-to-slop pairs in [examples/README.md](examples/README.md), including nine ruined versions of real `deslop-figures` plots. |
+
+See [reference.md](reference.md) for the full `slopfig` API.
 
 ## Common questions
+
+### How does slop-figures relate to deslop-figures?
+
+Both skills are created by Russell Newman and ship together inside the free, MIT-licensed [rstack](../../README.md) plugin. `deslop-figures` runs automatically on real work to produce clean, Edward Tufte-inspired publication figures with `IBM Plex Sans`, `deslopfig`, and `fs.check()`. `slop-figures` is its manual-only parody twin (`/slop-figures`), built by inverting those same rules, helpers, and render checks.
 
 ### Is slop-figures an anti-Tufte chart-crime skill for Claude Code, Codex, Cursor, and Gemini CLI?
 
@@ -60,9 +70,13 @@ Yes. `slop-figures` follows the open [Agent Skills](https://agentskills.io) form
 
 No. `skills/slop-figures/SKILL.md` sets `disable-model-invocation: true` in its frontmatter. Agents skip it during automatic skill matching and only load it when you invoke `/slop-figures` manually. Normal figures continue to use `deslop-figures`.
 
+### How does the inverted render checker (sf.check) work?
+
+Every `sf.save()` call runs `sf.check()` before writing 200 dpi PNG and SVG files. It inspects the rendered figure for accidental readability: fewer than four distinct colors, no boxed legend, zero colliding text boxes, open top or right spines, gridlines drawn behind the data, a plain white background, or a missing `EXCEL_CHART_3` footer stamp. It prints `slopfig check: certified chart crime` only after every decency check fails.
+
 ### What plotting libraries does slop-figures support?
 
-`slop-figures` targets static figures in Python and matplotlib, covering line plots, spectra, scatter clouds, fake-3D hatched bar charts, tilted 3D exploded pies, scaled 3D snowmen, neon verdict matrices, and clipart box-and-arrow diagrams.
+`slop-figures` targets static figures in Python and matplotlib, covering line plots, spectra, scatter clouds, anti-Ashby trade-space plots, fake-3D hatched bar charts, tilted 3D exploded pies, scaled 3D snowmen, neon verdict matrices, and clipart box-and-arrow diagrams.
 
 ### Does slop-figures fabricate data or commit statistical fraud?
 
