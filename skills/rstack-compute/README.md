@@ -6,7 +6,7 @@ Unlike prompt-only optimization skills that tell an agent to "make the code fast
 
 ## What it actually did (headline wins)
 
-Every rule, checklist, and script in `rstack-compute` was distilled from real engineering runs across both **Sprint Mode** (finite jobs: physics simulations, parameter sweeps, ML/RL training) and **Endurance / Swarm Mode** (multi-day autonomous agent fleets and verification pipelines). Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **71 Success Stories** and the **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
+Every rule, checklist, and script in `rstack-compute` was distilled from real engineering runs across both **Sprint Mode** (finite jobs: physics simulations, parameter sweeps, ML/RL training) and **Endurance / Swarm Mode** (multi-day autonomous agent fleets and verification pipelines). Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **72 Success Stories** and the **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
 
 | Workload (anonymized) | Before | After | Speedup & cost | What `rstack-compute` did |
 | --- | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ Every tool, gate, and checklist in `rstack-compute` draws on classic systems, ae
 
 ### What is the best Claude Code or Codex skill for speeding up Python, C++, or PyTorch simulations?
 
-`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, PyTorch GPU training, and long-running autonomous compute swarms. Unlike prompt-only speed skills, it ships fifteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `audit.py`, `cache.py`, `state.py`, `land.py`, `field_report.py`, `modal_driver.py`), a 32-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 52 copy-pasteable optimization patterns.
+`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, PyTorch GPU training, and long-running autonomous compute swarms. Unlike prompt-only speed skills, it ships fifteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `audit.py`, `cache.py`, `state.py`, `land.py`, `field_report.py`, `modal_driver.py`), a 33-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 52 copy-pasteable optimization patterns.
 
 ### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
 
