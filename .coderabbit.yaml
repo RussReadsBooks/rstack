@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Be concise. Report bugs, regressions, edge cases, and security issues. Skip style and prose nits."
+
+reviews:
+  profile: chill
+  poem: false
+  request_changes_workflow: false
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+  path_filters:
+    - "!**/package-lock.json"
+    - "!**/node_modules/**"
+    - "!**/output/**"
+    - "!**/__pycache__/**"
+    - "!**/*.pyc"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
+    - "!**/*.svg"
+    - "!**/*.ttf"
+    - "!**/*.npz"
+    - "!**/*.mp4"
+    - "!drafts/**"
+    - "!scratch/**"
+    - "!videos/**/public/vo/**"
+    - "!videos/**/public/music/**"
+    - "!videos/**/public/figures/**"
+    - "!videos/**/public/fonts/**"
+    - "!videos/**/public/brand/**"
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Review for real bugs, regressions, edge cases, and security. Skip formatting, naming, and prose-style nits unless the change breaks a documented repo invariant.
+        This is a solo repo maintained with coding agents. Prefer one high-signal comment over several related nits.
+        Flag a skill whose SKILL.md frontmatter name does not match its folder, a skill missing from the README table, plugin manifests whose version fields disagree, or a CHANGELOG.md with no heading for that version.
+        Flag a relative Markdown link or image that points at a missing file.
+        Do not edit or ask to rewrite the standing-rules block in AGENTS.md. That block is owned by skills/setup-rstack.
+    - path: "skills/deslop-figures/**"
+      instructions: |
+        Treat deslopfig as a public plotting library. Flag API breaks, missing bundled IBM Plex Sans fonts, and render-checker regressions in fs.check.
+        Example figures under examples/ are the model outputs. Flag a change that would make an example fail fs.check or stop matching its committed PNG.
+    - path: "skills/slop-figures/**"
+      instructions: |
+        slop-figures is a manual-only parody skill. Keep disable-model-invocation true.
+        Treat slopfig as a public module. Flag API breaks and inverted-checker regressions in sf.check.
+    - path: "skills/setup-rstack/**"
+      instructions: |
+        install.py must keep text outside the rstack marker lines unchanged, and writing the same rules twice must be a no-op.
+        Flag a rules file whose name does not match a rule the installer accepts.
+    - path: "videos/**"
+      instructions: |
+        Review the Remotion source, scripts, and package manifests. Ignore generated audio, synced public copies, node_modules, and render output.
+        Flag a lint or TypeScript break, a missing lockfile update after a dependency change, and a committed file that the trailer .gitignore says stays out of git.
+    - path: ".github/workflows/**"
+      instructions: |
+        Pull-request CI must stay fast and must fail when scripts/check.py fails. Flag a workflow that skips pull_request, drops the packaging check, or adds a slow render of the trailers.
+  tools:
+    languagetool:
+      enabled: false
+    markdownlint:
+      enabled: false
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "skills/**/SKILL.md"
+      - "skills/setup-rstack/rules/*.md"
+
+chat:
+  auto_reply: true
