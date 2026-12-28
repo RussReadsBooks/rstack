@@ -135,19 +135,31 @@ def main():
         if rc != 0:
             verdict = "NOISE" if rc == 1 else "REVERT"
             if a.auto_revert:
-                restore_cmd = ["git", "restore", "--source=HEAD", "--staged", "--worktree", "--", *(a.files if a.files else ["."])]
-                rrc = run(restore_cmd, check=False)
-                if rrc != 0:
-                    sys.exit(f"ERROR ({verdict}): git restore failed (exit {rrc}); refusing to log false revert.")
+                if a.files:
+                    tracked, untracked = [], []
+                    for f in a.files:
+                        is_tr = subprocess.run(["git", "ls-files", "--error-unmatch", "--", f], capture_output=True).returncode == 0
+                        (tracked if is_tr else untracked).append(f)
+                    if tracked:
+                        rrc = run(["git", "restore", "--source=HEAD", "--staged", "--worktree", "--", *tracked], check=False)
+                        if rrc != 0:
+                            sys.exit(f"ERROR ({verdict}): git restore failed (exit {rrc}); refusing to log false revert.")
+                    for uf in untracked:
+                        Path(uf).unlink(missing_ok=True)
+                else:
+                    rrc = run(["git", "restore", "--source=HEAD", "--staged", "--worktree", "--", "."], check=False)
+                    if rrc != 0:
+                        sys.exit(f"ERROR ({verdict}): git restore failed (exit {rrc}); refusing to log false revert.")
                 log_dead_end(a.msg, f"ab_bench {verdict}")
                 sys.exit(f"AUTO-REVERTED ({verdict}): restored candidate files from HEAD and logged in RSTACK-COMPUTE.md.")
             sys.exit(f"ABORTED ({verdict}): A/B benchmark did not return KEEP. Revert changes and log under Reverted dead ends.")
 
-    print("=== All gates passed: committing ===", flush=True)
+    ran_gates = ["Tier 1"] + (["Tier 2"] if a.tier2 else []) + (["Tier 3"] if a.tier3 else []) + (["A/B KEEP"] if a.bench_a else [])
+    print(f"=== Gates passed ({', '.join(ran_gates)}): committing ===", flush=True)
     if a.files:
         run(["git", "add", "--", *a.files])
     else:
-        run(["git", "add", "-u"])
+        run(["git", "add", "-A"])
     run(["git", "commit", "-m", a.msg])
     sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
 

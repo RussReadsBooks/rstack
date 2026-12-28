@@ -31,7 +31,7 @@ if (within) { /* ... */ }
 **Why it wins:** Hoisting invariants to `static const` arrays and replacing smooth bounded nonlinearities with Horner polynomials or Padé rationals cuts inner-loop cycles 3x to 4x with `< 1e-6` error.
 
 ```cpp
-// Fast Padé [5/4] tanh approximation (exact at 0, max error < 1e-4 on [-3, 3], bounded in [-1, 1])
+// Fast Padé [5/4] tanh approximation (exact at 0, max error < 4e-4 on [-3, 3], bounded in [-1, 1])
 inline float fast_tanh(float x) {
     float xc = std::clamp(x, -4.5f, 4.5f);
     float x2 = xc * xc;

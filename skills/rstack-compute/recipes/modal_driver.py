@@ -10,6 +10,7 @@ under its cache key, records telemetry, stops every app on a circuit breaker, re
 its end, retries the units left without a result one unit a task while the workers are warm, and
 checks at the end that every unit of the scope is accounted for.
 """
+import contextlib
 import hashlib
 import importlib.util
 import json
@@ -500,9 +501,10 @@ if __name__ == "__main__":
     if "--check-orphans" in sys.argv:
         sys.exit(0 if check_orphans() else 1)
     if "--demo" in sys.argv:
-        APP, CACHE = "rstack-compute-demo", Path("/tmp/rstack-compute-demo-cache")
+        APP, CACHE = "rstack-compute-demo", Path.home() / ".cache" / "rstack-compute-demo"
     try:
-        run(detach="--detach" in sys.argv)
+        summary = run(detach="--detach" in sys.argv)
+        sys.exit(1 if summary["failed"] else 0)
     except CircuitBreaker as e:
         print(f"CIRCUIT BREAKER: {e}\nEvery app has stopped. Fix the cause and run again. Cached results stay.",
               flush=True)

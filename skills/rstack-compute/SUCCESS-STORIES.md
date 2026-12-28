@@ -1,6 +1,6 @@
-# Field Leaderboard and Success Stories
+# Field leaderboard and success stories
 
-## Field Leaderboard (user-submitted wins)
+## Field leaderboard (user-submitted wins)
 
 Ran `rstack-compute` on your own workload, ported legacy Fortran/Python/MATLAB to a GPU, or uncovered a cloud or compiler trap that belongs in `tools/preflight.py` or the pattern cookbook?
 
@@ -12,7 +12,7 @@ Ran `rstack-compute` on your own workload, ported legacy Fortran/Python/MATLAB t
 
 ---
 
-## Success Stories (Russell Newman)
+## Success stories (Russell Newman)
 
 These 72 measured before-and-after wins are Russell Newman's own runs that built `rstack-compute` 1.0, anonymized to remove project names, dates, file paths, and private data. Together they show what happens when an autonomous Level 4 compute orchestrator works down the fine-tooth-comb ladder behind three-tier parity gates.
 

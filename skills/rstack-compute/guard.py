@@ -498,7 +498,7 @@ def allocate(a):
                 time.sleep(POLL_S)
                 continue
             why = (f"{len(ahead)} earlier run(s) are pending, and runs are granted first come, first served"
-                   if ahead else f"one {a.task_gb:g} GB task does not fit now")
+                   if ahead else (f"one {a.task_gb:g} GB task does not fit now" if a.task_gb else "no idle core or memory reserve is available right now"))
             if not a.wait:
                 for line in describe(s) if s else []:
                     say(line)
@@ -566,7 +566,7 @@ def _watch(a, watch, got, env, run):
             got["pgid"] = pgid
             write_record("allocations", got)
     except BaseException:
-        end_run(pgid, pids)
+        end_run(child, pgid, pids)
         raise
 
     def forward(signum, _frame):

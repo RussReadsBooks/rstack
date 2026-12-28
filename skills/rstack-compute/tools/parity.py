@@ -47,6 +47,8 @@ def fmt_path(path):
 def run_tolerance(args):
     ref = flatten(json.loads(Path(args.ref).read_text(encoding="utf-8")))
     cand = flatten(json.loads(Path(args.cand).read_text(encoding="utf-8")))
+    if not ref and not cand:
+        sys.exit("FAIL: no numeric values found in either input")
 
     missing = sorted(set(ref) - set(cand))
     extra = sorted(set(cand) - set(ref))

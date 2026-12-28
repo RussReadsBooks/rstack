@@ -104,8 +104,11 @@ def safe_worker(unit):
 import math, statistics
 
 def welch_z(xs, ys):
-    se = math.sqrt(statistics.variance(xs) / len(xs) + statistics.variance(ys) / len(ys))
-    return 0.0 if se == 0 else (statistics.fmean(ys) - statistics.fmean(xs)) / se
+    m1, m2 = statistics.fmean(xs), statistics.fmean(ys)
+    se = math.hypot(statistics.stdev(xs) / math.sqrt(len(xs)), statistics.stdev(ys) / math.sqrt(len(ys)))
+    if se == 0.0:
+        return 0.0 if m1 == m2 else float("inf")
+    return (m2 - m1) / se
 
 def two_stage_parity(run_ref, run_cand, z_fast=1.8, z_final=2.5):
     r1, c1 = run_ref(64), run_cand(64)
