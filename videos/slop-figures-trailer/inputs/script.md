@@ -1,8 +1,8 @@
 # slop-figures: launch trailer (v1.0)
 
-An evil-twin ~38-second launch trailer for `slop-figures` inside `rstack`, mirroring `videos/deslop-figures-trailer/` scene for scene. Deadpan delivery sells pure anti-Tufte chart crimes while keeping every underlying number real.
+An evil-twin ~36-second launch trailer for `slop-figures` inside `rstack`, mirroring `videos/deslop-figures-trailer/` scene for scene. Deadpan delivery sells pure anti-Tufte chart crimes while keeping every underlying number real.
 
-Target runtime: ~37 to 39 seconds at 1920x1080 and 30 fps.
+Target runtime: ~35 to 37 seconds at 1920x1080 and 30 fps.
 
 ## 1. Hero clean-to-slop leader
 
@@ -32,9 +32,9 @@ Source: `skills/slop-figures/influences.md`; `skills/slop-figures/SKILL.md`.
 
 ## 4. Call to action
 
-> slop-figures is a free, MIT-licensed skill inside the rstack plugin, working offline in every major coding agent.
-> Install Russell Newman's rstack, and ruin a figure on purpose.
+> Both slop-figures and deslop-figures are free in Russell Newman's rstack.
+> Grab rstack, and ruin a figure on purpose.
 
-Visual: beat hit. `rstack` mark + `slop-figures` header above the one-row platform strip (`Claude Code`, `Codex`, `GitHub Copilot`, `Gemini CLI`, `Cursor`, `skills.sh`, `FREE · MIT`), glowing install terminal typing the Claude Code and `npx skills add` commands and confirming `slopfig check: certified chart crime`. Then Phase 2 transitions into the clean big `rstack` finale billboard with `github.com/RussReadsBooks/rstack`, the animated GitHub Star click, and `russellnewman.com`.
+Visual: beat hit straight into the clean `rstack` finale billboard: big `rstack` mark and wordmark, `deslop-figures & slop-figures · free & open source (MIT)`, `github.com/RussReadsBooks/rstack`, the animated GitHub Star click, and `russellnewman.com` underneath.
 
 Source: `README.md`, "Install", "Skills", and "License".

@@ -49,11 +49,10 @@ LINE_BLUEPRINTS = {
         ("while keeping your underlying data real.", 1.16, 0, [], 0.0),
     ],
     ("4", 0): [
-        ("slop-figures is a free, MIT-licensed skill inside the rstack plugin,", 1.24, 220, [], 0.0),
-        ("working offline in every major coding agent.", 1.28, 0, [], 0.0),
+        ("Both slop-figures and deslop-figures are free in Russell Newman's rstack.", 1.18, 0, [(r"ɹˈʌsəl nˈuːmənz", "ɹˌʌsəlnˈuːmənz")], 0.0, 35),
     ],
     ("4", 1): [
-        ("Install Russell Newman's rstack,", 1.14, 220, [(r"ɹˈʌsəl nˈuːmənz", "ɹˌʌsəlnˈuːmənz")], 0.0, 35),
+        ("Grab rstack,", 1.16, 180, [], 0.0),
         ("and ruin a figure on purpose.", 1.08, 0, [], 0.0),
     ],
 }

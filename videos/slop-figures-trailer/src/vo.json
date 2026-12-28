@@ -32,14 +32,14 @@
  ],
  "4": [
   {
-   "text": "slop-figures is a free, MIT-licensed skill inside the rstack plugin, working offline in every major coding agent.",
+   "text": "Both slop-figures and deslop-figures are free in Russell Newman's rstack.",
    "file": "vo/s04-00.wav",
-   "sec": 6.606
+   "sec": 3.439
   },
   {
-   "text": "Install Russell Newman's rstack, and ruin a figure on purpose.",
+   "text": "Grab rstack, and ruin a figure on purpose.",
    "file": "vo/s04-01.wav",
-   "sec": 3.402
+   "sec": 2.544
   }
  ]
 }

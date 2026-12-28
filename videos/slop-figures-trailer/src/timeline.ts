@@ -37,8 +37,8 @@ export const T = {
   // Extra beat before "Zero overlapping labels..."
   slideshow: timing("2", { lead: 3, gap: 3, tail: 6, holds: { 0: 9 } }),
   books: timing("3", { lead: 3, gap: 3, tail: 10 }),
-  // Extra beat right before "Install rstack in one command..."
-  cta: timing("4", { lead: 3, gap: 3, tail: 30, holds: { 0: 11 } }),
+  // Short beat right before "Grab rstack, and ruin a figure on purpose."
+  cta: timing("4", { lead: 3, gap: 3, tail: 34, holds: { 0: 8 } }),
 };
 
 export type SceneKey = keyof typeof T;

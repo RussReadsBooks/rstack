@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { lin } from "./anim";
 import { FontFaceStyles } from "./components/kit";
 import { BOOKS_CONVERGE_FRAME, Books } from "./scenes/Books";
-import { CTA, FINALE_AT, STAR_CLICK_FRAME } from "./scenes/CTA";
+import { CTA, STAR_CLICK_FRAME } from "./scenes/CTA";
 import { FLAW_FRAMES, HERO_WIPE_START, HeroWipe, PRO_FRAMES } from "./scenes/HeroWipe";
 import { Slideshow, WIPE_AUDIO_FRAMES } from "./scenes/Slideshow";
 import { BG, FONT, MUTED, TEXT } from "./theme";
@@ -144,11 +144,6 @@ const Soundtrack: React.FC = () => {
       {/* Upward energy riser leading into the Books skill card lock-in */}
       <Sequence from={Math.max(0, at("books", BOOKS_CONVERGE_FRAME - 16))} durationInFrames={20}>
         <Audio src={staticFile("music/riser.wav")} volume={0.26} />
-      </Sequence>
-
-      {/* Soft whoosh transitioning from Phase 1 terminal into the clean big rstack finale card */}
-      <Sequence from={at("cta", FINALE_AT)} durationInFrames={16}>
-        <Audio src={staticFile("music/whoosh.wav")} volume={0.16} />
       </Sequence>
 
       {/* Tactile mechanical mouse click + warm golden sparkle bloom for GitHub Star */}
