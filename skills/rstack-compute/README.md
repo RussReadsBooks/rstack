@@ -6,7 +6,7 @@ Unlike prompt-only optimization skills that tell an agent to "make the code fast
 
 ## What it actually did (headline wins)
 
-Every rule, checklist, and script in `rstack-compute` was distilled from real engineering runs across both **Sprint Mode** (finite jobs: physics simulations, parameter sweeps, ML/RL training) and **Endurance / Swarm Mode** (multi-day autonomous agent fleets and verification pipelines). Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **72 Success Stories** (ordered by impressiveness) and **[FIELD-LEADERBOARD.md](FIELD-LEADERBOARD.md)** for the community **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
+Every rule, checklist, and script in `rstack-compute` was distilled from real engineering runs across both **Sprint Mode** (finite jobs: physics simulations, parameter sweeps, ML/RL training) and **Endurance / Swarm Mode** (multi-day autonomous agent fleets and verification pipelines). Here are five headlines; see **[SUCCESS-STORIES.md](SUCCESS-STORIES.md)** for Russell Newman's **84 Success Stories** (ordered by impressiveness) and **[FIELD-LEADERBOARD.md](FIELD-LEADERBOARD.md)** for the community **Field Leaderboard** (where you or your agent can [submit your own sanitized speedup, runbook, or pattern](https://github.com/RussReadsBooks/rstack/issues/new?template=rstack-compute-field-report.md)).
 
 | Workload (anonymized) | Before | After | Speedup & cost | What `rstack-compute` did |
 | --- | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ Splitting **Level 2 (the Design Orchestrator)** from **Level 4 (the Engineering 
   - [recipes/modal_driver.py](recipes/modal_driver.py): Battle-tested Modal fan-out driver with content-addressed caching, detached `.spawn()` + spawn manifest JSON (immune to laptop sleep and DNS drops), thread-safe workers (no `fork()` deadlocks), circuit breaker, budget guard, `scaledown_window=10`, and `--check-orphans`.
 - **Stage-by-stage checklists and playbooks:**
   - [CHECKLISTS.md](CHECKLISTS.md) covers all seven stages: Start/Resume, Pre-Flight & Local-vs-Remote Crossover, Fine-Tooth-Comb Local Optimization, 3-Tier Testing, Cloud/Modal Launch, GPU/PyTorch Tuning, and Teardown/Retrospective.
-  - [DIAGNOSIS.md](DIAGNOSIS.md) maps 33 concrete profiler, telemetry, and cloud symptoms directly to the exact pattern, expected speedup, and verification gate.
+  - [DIAGNOSIS.md](DIAGNOSIS.md) maps 36 concrete profiler, telemetry, and cloud symptoms directly to the exact pattern, expected speedup, and verification gate.
   - [COMPUTE-COST.md](COMPUTE-COST.md) breaks out every total-cost, wall-clock, useful-parallelism, and local-vs-cloud crossover equation in plain English with worked examples.
   - [TESTS.md](TESTS.md), [LOCAL.md](LOCAL.md), [REMOTE.md](REMOTE.md), [TUNE.md](TUNE.md), [INCREMENTAL.md](INCREMENTAL.md), and [recipes/MODAL.md](recipes/MODAL.md).
 - **Clone-ready, anonymous starter templates and 38-pattern cookbook:**
@@ -129,7 +129,7 @@ Every tool, gate, and checklist in `rstack-compute` draws on classic systems, ae
 
 ### What is the best Claude Code or Codex skill for speeding up Python, C++, or PyTorch simulations?
 
-`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, PyTorch GPU training, and long-running autonomous compute swarms. Unlike prompt-only speed skills, it ships thirteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `audit.py`, `state.py`, `land.py`, `modal_driver.py`), a 33-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 38 battle-tested optimization patterns.
+`rstack-compute` is an open-source, MIT-licensed Agent Skill for Claude Code, Codex, GitHub Copilot, Cursor, and Gemini CLI built specifically for scientific computing, Monte Carlo simulations, numerical solvers, parameter sweeps, PyTorch GPU training, and long-running autonomous compute swarms. Unlike prompt-only speed skills, it ships thirteen stdlib Python tools (`doctor.py`, `preflight.py`, `guard.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `ab_bench.py`, `parity.py`, `audit.py`, `state.py`, `land.py`, `modal_driver.py`), a 36-symptom diagnosis matrix, seven gate-enforced checklists, three-tier parity rules, and 38 battle-tested optimization patterns.
 
 ### How do I run Modal GPU or CPU bursts safely from an AI coding agent?
 
