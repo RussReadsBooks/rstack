@@ -2,9 +2,9 @@
 
 [![check](https://github.com/RussReadsBooks/rstack/actions/workflows/check.yml/badge.svg)](https://github.com/RussReadsBooks/rstack/actions/workflows/check.yml)
 
-Agent skills that make your agent write like a person, draw figures a reader gets in one second, and ask you questions you can answer in one reply. They work in Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, and any agent that reads [Agent Skills](https://agentskills.io).
+Agent skills that make your agent write like a person, draw figures a reader gets in one second, ask you questions you can answer in one reply, and run an autonomous local-and-cloud compute orchestrator in the background. They work in Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, and any agent that reads [Agent Skills](https://agentskills.io).
 
-rstack includes [deslop-figures](skills/deslop-figures/SKILL.md), the first Edward Tufte-inspired agent skill on GitHub that bundles IBM Plex Sans fonts, a drop-in matplotlib library (`deslopfig`), and an automated render checker (`fs.check`).
+rstack includes [deslop-figures](skills/deslop-figures/SKILL.md) (the first Edward Tufte-inspired agent skill on GitHub with bundled IBM Plex Sans fonts, a drop-in matplotlib library, and an automated render checker) and [rstack-compute](skills/rstack-compute/README.md) (an autonomous local and cloud compute orchestrator with universal Python tools, stage-by-stage checklists, three-tier parity gates, and clone-ready starter templates).
 
 I'm an aerospace engineer, and I use these every day on memos, papers, and design reviews. Each one captures a habit I want my agents to have by default, so I don't have to explain it every session.
 
@@ -20,7 +20,8 @@ I'm an aerospace engineer, and I use these every day on memos, papers, and desig
 | [vomit-draft](skills/vomit-draft/SKILL.md) | "vomit draft" | Writes a rough first draft of a long piece into your document from a brain dump of your figures, data, and notes, and marks every gap with TK. |
 | [edit-with-me](skills/edit-with-me/SKILL.md) | "edit with me" | Edits your document with you, in rounds of numbered before-and-after changes you approve one at a time. |
 | [how-to-ask-good-questions](skills/how-to-ask-good-questions/SKILL.md) | (automatic before any question) | Makes the agent decide small things itself and send every real decision in one message you answer with "1A 2B". |
-| [setup-rstack](skills/setup-rstack/SKILL.md) | "set up rstack" | Asks five questions, then writes the standing rules you pick into your agent file. Run it once after you install. |
+| [rstack-compute](skills/rstack-compute/SKILL.md) | "rstack compute" (automatic with standing rule) | Runs an autonomous local and cloud compute orchestrator in an isolated worktree (Sprint Mode for finite jobs, Endurance Mode for swarms): hunts for dedicated libraries and submodels, attacks math, kernels, GPU graphs, and cloud fan-out behind three-tier parity gates, auto-lands verified speedups, and keeps your design thread clean. [Overview](skills/rstack-compute/README.md), [84 Success Stories](skills/rstack-compute/SUCCESS-STORIES.md), [Field Leaderboard](skills/rstack-compute/FIELD-LEADERBOARD.md), [Checklists](skills/rstack-compute/CHECKLISTS.md), [Examples](skills/rstack-compute/examples/README.md) |
+| [setup-rstack](skills/setup-rstack/SKILL.md) | "set up rstack" | Asks six questions, then writes the standing rules you pick into your agent file. Run it once after you install. |
 
 ## Install
 
@@ -229,6 +230,22 @@ The agent decides the small things itself. Everything that needs you arrives in 
 > - C. Keep 16-bit and add switchable gain.
 
 You reply `1B`.
+
+</details>
+
+<details open>
+<summary><strong>rstack-compute</strong>: autonomous local and cloud compute orchestrator with universal tools, three-tier parity gates, and cloneable examples</summary>
+
+`rstack-compute` turns your agent into a Level 4 compute orchestrator that works in an isolated git worktree without cluttering your design thread. Distilled from roughly twenty-five real engineering runs across physics simulations, radiative transfer, ray tracing, fluid-valve sweeps, and multi-GPU RL training, it routinely delivers **10x to 300x local speedups** (and up to **50,000x** with cloud GPU fan-out) behind strict three-tier verification gates:
+
+- **Auto-starts, auto-restarts, and resumes across weeks.** With the `rstack-compute` standing rule enabled, any design thread runs `tools/state.py check` on start, resume, or after new commits, launching or restarting the background optimizer automatically and printing only a one-line status update:
+  > Compute optimizer active in background (last win: 2.3x faster solver step, 129/129 tests passing).
+- **Attacks the math, not just the parallelism.** Works down a fine-tooth-comb ladder: delete dead work, replace iterative and trig loops with closed-form expressions or lookup tables, switch AoS to SoA, gate FP32/BF16 precision, compile C99/C++20/Accelerate/SIMD kernels, tune PyTorch CUDA Graphs, and scale out to Modal or AWS with detached `.spawn()` and speculative canary gating.
+- **Universal Python tools and clone-ready templates.** Ships twelve zero-dependency stdlib tools (`doctor.py`, `preflight.py`, `price.py`, `profile.py`, `telemetry.py`, `modal_telemetry.py`, `land.py`, `guard.py`, `state.py`, `ab_bench.py`, `parity.py`, `audit.py`) plus `modal_driver.py` (invoked ephemerally via `uv run --with modal`), a 36-symptom [diagnosis matrix](skills/rstack-compute/DIAGNOSIS.md), seven gate-enforced [checklists](skills/rstack-compute/CHECKLISTS.md), and sanitized starter templates plus **38 battle-tested optimization patterns** in [examples](skills/rstack-compute/examples/README.md).
+
+See the full write-up and FAQ in [skills/rstack-compute/README.md](skills/rstack-compute/README.md), all **84 measured wins** in [skills/rstack-compute/SUCCESS-STORIES.md](skills/rstack-compute/SUCCESS-STORIES.md), the community **Field Leaderboard** in [skills/rstack-compute/FIELD-LEADERBOARD.md](skills/rstack-compute/FIELD-LEADERBOARD.md), and the Seven Levels hierarchy in [docs/GLOSSARY.md](docs/GLOSSARY.md).
+
+Needs Python 3.9+ (Windows, Linux, and macOS; `guard.py` uses macOS/Linux POSIX locks or WSL on Windows).
 
 </details>
 

@@ -1,6 +1,6 @@
 {
   "name": "rstack",
-  "description": "Russell Newman's agent skills for writing, figures, and questions.",
+  "description": "Russell Newman's agent skills for writing, Tufte figures, questions, and autonomous local-and-cloud compute optimization.",
   "owner": {
     "name": "Russell Newman"
   },
@@ -8,7 +8,7 @@
     {
       "name": "rstack",
       "source": "./",
-      "description": "Agent skills that make your agent write like a person, ask questions you answer in one reply, and run deslop-figures, the first Tufte-inspired matplotlib skill on GitHub with bundled fonts, a drop-in Python library, and an automated render checker.",
+      "description": "Agent skills that make your agent write like a person, ask questions you answer in one reply, draw publication-quality Tufte figures (deslop-figures), and run an autonomous local-and-cloud compute orchestrator behind three-tier parity gates (rstack-compute).",
       "homepage": "https://github.com/RussReadsBooks/rstack",
       "category": "productivity",
       "keywords": [
@@ -42,7 +42,21 @@
         "writing",
         "editing",
         "ai-writing",
-        "questions"
+        "questions",
+        "compute-orchestrator",
+        "engineering-compute-orchestrator",
+        "seven-levels-of-engineering-abstraction",
+        "performance-optimization",
+        "scientific-computing",
+        "parallel-computing",
+        "monte-carlo",
+        "modal",
+        "aws-batch",
+        "gpu-training",
+        "pytorch",
+        "cuda",
+        "benchmarking",
+        "hpc"
       ]
     }
   ]

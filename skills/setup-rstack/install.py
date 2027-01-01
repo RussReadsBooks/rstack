@@ -3,7 +3,9 @@
 
     install.py FILE                                say which rules FILE holds
     install.py --rules tk,questions --show         print the block, write nothing
-    install.py FILE --rules tk,questions           write the block
+    install.py FILE --rules tk,questions           write the block (replaces list)
+    install.py FILE --add rstack-compute           add rule(s) while keeping & refreshing existing ones
+    install.py FILE --refresh                      refresh existing rules in place to latest text
     install.py FILE --remove                       take the block out
 
 Everything outside the markers stays as it was. Writing again replaces the
@@ -16,7 +18,7 @@ from pathlib import Path
 
 RULES_DIR = Path(__file__).resolve().parent / "rules"
 ORDER = ["deslop-writing", "questions", "tk", "voice-transcription",
-         "american-spelling", "british-spelling"]
+         "american-spelling", "british-spelling", "rstack-compute"]
 NOTE = ("<!-- Standing rules from rstack. The setup-rstack skill writes this block and "
         "overwrites any edit made inside it. Run the skill again to change the rules. -->")
 END = "<!-- rstack:end -->"
@@ -78,14 +80,15 @@ def headings_outside(outside, names):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("file", nargs="?")
-    p.add_argument("--rules", help="comma-separated rule names")
+    p.add_argument("--rules", help="comma-separated rule names (replaces existing list)")
+    p.add_argument("--add", help="comma-separated rule names to add while keeping existing rules")
+    p.add_argument("--refresh", action="store_true", help="refresh existing rules in place to latest text")
     p.add_argument("--show", action="store_true", help="print the block and write nothing")
     p.add_argument("--remove", action="store_true", help="take the rstack block out of the file")
     a = p.parse_args()
 
-    names = [] if a.remove or a.rules is None else parse_rules(a.rules)
-
-    if a.show:
+    if a.show and not a.file:
+        names = [] if a.remove or a.rules is None else parse_rules(a.rules)
         print(build(names) if names else "(no rules chosen)")
         return
     if not a.file:
@@ -102,17 +105,51 @@ def main():
         crlf = "\r\n" in raw
         text = raw.replace("\r\n", "\n")
     found = find_block(text, path)
-    block = build(names) if names else ""
+    had = [n for n in (found[2] if found else []) if n in ORDER]
 
-    if a.rules is None and not a.remove:
+    if a.remove:
+        names = []
+    elif a.rules is not None:
+        names = parse_rules(a.rules)
+    elif a.add is not None:
+        added = parse_rules(a.add)
+        merged = list(had)
+        for n in added:
+            if n == "american-spelling" and "british-spelling" in merged:
+                merged.remove("british-spelling")
+            elif n == "british-spelling" and "american-spelling" in merged:
+                merged.remove("american-spelling")
+            if n not in merged:
+                merged.append(n)
+        names = [n for n in ORDER if n in merged]
+    elif a.refresh:
+        if not had:
+            print(f"{path} holds no rstack rules to refresh.")
+            return
+        names = [n for n in ORDER if n in had]
+    else:
+        if a.show:
+            print(build(had) if had else "(no rules chosen)")
+            return
         if found:
             print(f"{path} holds these rstack rules: {', '.join(found[2]) or 'none named'}")
+            missing = [n for n in ORDER if n not in found[2] and not (
+                n in ("american-spelling", "british-spelling")
+                and any(s in found[2] for s in ("american-spelling", "british-spelling"))
+            )]
+            print("Not yet enabled: " + (", ".join(missing) or "none"))
         elif path.exists():
             print(f"{path} holds no rstack rules.")
         else:
             print(f"{path} does not exist yet.")
         print(f"The rules are: {', '.join(ORDER)}")
         return
+
+    if a.show:
+        print(build(names) if names else "(no rules chosen)")
+        return
+
+    block = build(names) if names else ""
 
     if found:
         before, after = text[:found[0]], text[found[1]:]

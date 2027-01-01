@@ -1,5 +1,5 @@
 {
   "name": "rstack",
-  "version": "0.5.0",
-  "description": "Agent skills that make your agent write like a person, ask questions you answer in one reply, and run deslop-figures, the first Tufte-inspired matplotlib skill on GitHub with bundled fonts, a drop-in Python library, and an automated render checker."
+  "version": "0.6.0",
+  "description": "Agent skills that make your agent write like a person, ask questions you answer in one reply, draw publication-quality Tufte figures (deslop-figures), and run an autonomous local-and-cloud compute orchestrator behind three-tier parity gates (rstack-compute)."
 }
